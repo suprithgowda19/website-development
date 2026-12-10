@@ -1,0 +1,1987 @@
+/* ==========================================================================
+   Connected Digital Universe — Edify-Extracted Card & Color Architecture
+   Extracted Tokens:
+   - Ground: #f4f6fb | White Card: #ffffff | Ice Card: #f7f8fc | Border: #e6e9f2
+   - Navy: #101f4d | Deep Navy: #0b1636 | Sky: #2f8fd6 | Orange: #f37021 (#b84a05 label)
+   - Typography: Plus Jakarta Sans (Display/Body), Caveat (Script), Geist Mono (Labels)
+   ========================================================================== */
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-tint: #f7f8fc;
+  --navy: #101f4d;
+  --navy-deep: #0b1636;
+  --sky: #2f8fd6;
+  --orange: #f37021;
+  --orange-label: #b84a05;
+  --green: #16a34a;
+  --teal: #f37021;
+  --indigo: #2f8fd6;
+  --text: #101f4d;
+  --muted: #5b6475;
+  --border: #e6e9f2;
+  --border-strong: #d3d9e7;
+  --card-shadow: 0 18px 44px -22px rgba(16, 31, 77, 0.28);
+  --card-shadow-hover: 0 28px 56px -22px rgba(16, 31, 77, 0.42);
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --wrap: min(1240px, calc(100% - 2 * clamp(18px, 4vw, 48px)));
+  --nav-h: 72px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--orange);
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  border-radius: var(--r-sm);
+}
+
+/* Full-Page Ambient Edify 3D Depth Field (#h3d-bg) */
+#h3d-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+main,
+.nav,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Section 01 — Edify-Style Crisp White Floating Navigation Bar
+   ========================================================================== */
+.nav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--wrap);
+  height: 66px;
+  z-index: 100;
+  border-radius: 16px;
+  border: 1px solid #eef1f7;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(16, 31, 77, 0.1);
+  overflow: hidden;
+  transition: box-shadow 240ms var(--ease), background 240ms var(--ease);
+}
+
+/* Edify top signature dual-tone stripe */
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #064a75 0% 55%, var(--orange));
+}
+
+.nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18px 42px -14px rgba(16, 31, 77, 0.22);
+}
+
+.nav__bar {
+  height: 100%;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.brand-core {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(243, 112, 33, 0.35);
+  background: linear-gradient(135deg, #101f4d, #064a75);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav__link {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 180ms var(--ease), background 180ms var(--ease);
+  white-space: nowrap;
+}
+.nav__link:hover,
+.nav__link:focus-visible {
+  color: var(--orange);
+  background: rgba(243, 112, 33, 0.08);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav__toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-tint);
+  color: var(--navy);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(16, 31, 77, 0.98);
+  color: #fff;
+  padding: 96px 24px 32px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.mobile-drawer.is-open {
+  display: flex;
+}
+.mobile-drawer a {
+  padding: 14px 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   Buttons & Edify Gradient Pill Micro-interactions
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), filter 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  white-space: nowrap;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: linear-gradient(90deg, #ff8a1f, #ff4d0a);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(243, 112, 33, 0.72);
+}
+.btn--primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  background: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(16, 31, 77, 0.06);
+}
+.btn--secondary:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Dark-surface overrides for secondary button */
+.hero .btn--secondary,
+.section--navy .btn--secondary,
+.final-cta .btn--secondary,
+.demo-box .btn--secondary,
+.modal-panel .btn--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow: none;
+}
+.hero .btn--secondary:hover,
+.section--navy .btn--secondary:hover,
+.final-cta .btn--secondary:hover,
+.demo-box .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+
+.btn--sm {
+  height: 36px;
+  padding: 0 18px;
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   Section 02 — Edify Dark-Navy 3D Hero (.h3d)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: max(620px, 100svh);
+  padding: 102px 0 60px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #0b1636 0%, #101f4d 58%, #0c265e 100%);
+  color: #ffffff;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.84);
+  --border: rgba(255, 255, 255, 0.18);
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 74% 50%, rgba(47, 143, 214, 0.36) 0%, rgba(47, 143, 214, 0.12) 36%, transparent 66%),
+    radial-gradient(circle at 14% 22%, rgba(243, 112, 33, 0.16) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(11, 22, 54, 0.94) 0%, rgba(13, 26, 62, 0.72) 48%, rgba(16, 31, 77, 0.18) 100%);
+}
+
+.hero__grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 72% 48%, #000 18%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 72% 48%, #000 18%, transparent 70%);
+}
+
+.hero__path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__orbit-pulse {
+  stroke-dasharray: 220 980;
+  stroke-dashoffset: 1200;
+  animation: heroOrbitDash 6.5s linear infinite;
+}
+
+@keyframes heroOrbitDash {
+  to { stroke-dashoffset: 0; }
+}
+
+.hero-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-ch {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Exact Edify .h3d__badge Crisp White Pill with #16a34a Dot & Sheen */
+.hero__pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  transition: transform 200ms var(--ease);
+}
+.hero__pill:hover {
+  transform: translateY(-2px);
+}
+.hero__pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(243, 112, 33, 0.28) 50%, transparent 70%);
+  transform: translateX(-130%);
+  animation: pillSheen 4.8s ease-in-out 2.2s infinite;
+  pointer-events: none;
+}
+.hero__pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65);
+  animation: dotPulse 2s infinite;
+  flex: none;
+}
+@keyframes pillSheen {
+  0%, 60% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+@keyframes dotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65); }
+  70% { box-shadow: 0 0 0 9px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.hero__wrap {
+  position: relative;
+  z-index: 2;
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffd9bf;
+  margin: 0 0 10px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.9vw, 68px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 10px;
+  text-shadow: 0 6px 34px rgba(0, 0, 0, 0.35);
+}
+
+.hero__line {
+  display: block;
+  overflow: visible;
+}
+.hero__line > span {
+  display: inline-block;
+}
+.hero__line--accent {
+  color: var(--orange);
+}
+
+.hero__script {
+  font-family: var(--font-script);
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.hero__sub {
+  max-width: 52ch;
+  font-size: clamp(15.5px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 22px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hero__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.node-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), background 180ms var(--ease);
+  cursor: pointer;
+}
+.node-tag:hover,
+.node-tag.is-active {
+  border-color: var(--orange);
+  background: rgba(243, 112, 33, 0.22);
+  color: #ffffff;
+}
+
+.hero__stage {
+  min-height: 440px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.hero__stage-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(11, 22, 54, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.scroll-cue__line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(var(--orange), transparent);
+  transform-origin: top center;
+  animation: scrollDrip 2.2s ease-in-out infinite;
+}
+@keyframes scrollDrip {
+  0% { transform: scaleY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ==========================================================================
+   Section Base, Alternating Edify Light vs Navy Surfaces & Typography
+   ========================================================================== */
+.section {
+  padding: clamp(68px, 8vw, 108px) 0;
+  position: relative;
+  background: rgba(244, 246, 251, 0.34);
+}
+
+/* Edify .h3n Signature Deep Navy Gradient Panel */
+.section--navy {
+  background: linear-gradient(135deg, rgba(11, 22, 54, 0.94), rgba(6, 74, 117, 0.92));
+  color: #ffffff;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.84);
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.section--navy::before {
+  content: "";
+  position: absolute;
+  left: -8%;
+  top: -30%;
+  width: min(55vw, 540px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 112, 33, 0.32), transparent 66%);
+  z-index: -1;
+  pointer-events: none;
+}
+.section--navy::after {
+  content: "";
+  position: absolute;
+  right: -10%;
+  bottom: -35%;
+  width: min(60vw, 600px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 143, 214, 0.36), transparent 66%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.section-head {
+  max-width: 68ch;
+  margin-bottom: 44px;
+}
+
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange-label);
+  margin: 0 0 12px;
+}
+.section--navy .section-eyebrow,
+.final-cta .section-eyebrow {
+  color: #ffd9bf;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 14px;
+}
+.section--navy .section-head h2 {
+  color: #ffffff;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 16.5px;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Section 03 — Technology Ecosystem Marquee (Edify Clean Light Pills)
+   ========================================================================== */
+.marquee-band {
+  padding: 34px 0;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.78);
+  overflow: hidden;
+}
+
+.marquee-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.tech-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(16, 31, 77, 0.06);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.tech-item img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.tech-item .ic-wide {
+  width: auto;
+  height: 15px;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Section 04 — 9-Card Service Highlight Grid + JakartaRun Kinetic Motion
+   ========================================================================== */
+.services-catalog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.services-catalog-bar__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -10px rgba(16, 31, 77, 0.25);
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease), background 180ms var(--ease);
+}
+.btn-replay:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  transform: translateY(-1px);
+}
+.btn-replay span {
+  display: inline-block;
+  transition: transform 360ms var(--ease);
+}
+.btn-replay:hover span {
+  transform: rotate(-180deg);
+}
+
+.services-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.service-pill-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 24px 22px 20px;
+  box-shadow: 0 12px 30px -18px rgba(16, 31, 77, 0.24);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 240ms var(--ease), box-shadow 260ms var(--ease), transform 280ms var(--ease);
+}
+
+/* Dynamic JakartaRun corner glow + cursor spotlight */
+.service-pill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--mx, 88%) var(--my, 12%),
+    rgba(243, 112, 33, 0.11),
+    rgba(47, 143, 214, 0.05) 45%,
+    transparent 70%
+  );
+  opacity: 0.7;
+  transition: opacity 260ms var(--ease);
+}
+.service-pill-card--featured::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 88%) var(--my, 12%),
+    rgba(243, 112, 33, 0.16),
+    rgba(47, 143, 214, 0.06) 45%,
+    transparent 72%
+  );
+  opacity: 1;
+}
+.service-pill-card:hover::before,
+.service-pill-card:focus-visible::before {
+  opacity: 1;
+}
+
+/* Corner SVG route trace inspired by JakartaRun 10K path draw */
+.service-pill-card__trace {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 96px;
+  height: 44px;
+  color: rgba(47, 143, 214, 0.24);
+  pointer-events: none;
+  transition: color 260ms var(--ease), transform 320ms var(--ease);
+}
+.service-pill-card__trace path {
+  stroke-dasharray: 125;
+  stroke-dashoffset: 0;
+}
+.service-pill-card:hover .service-pill-card__trace,
+.service-pill-card:focus-visible .service-pill-card__trace {
+  color: var(--orange);
+  transform: translate3d(-2px, 1px, 0);
+}
+.service-pill-card:hover .service-pill-card__trace path {
+  animation: jkRouteDraw 750ms var(--ease) both;
+}
+
+.service-pill-card:hover,
+.service-pill-card:focus-visible {
+  border-color: var(--orange);
+  box-shadow: var(--card-shadow-hover);
+}
+.service-pill-card--featured {
+  border-color: rgba(243, 112, 33, 0.34);
+}
+.service-pill-card.is-picked {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.2), var(--card-shadow-hover);
+}
+
+.service-pill-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.service-pill-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background 220ms, color 220ms, border-color 220ms, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.service-pill-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.service-pill-card--featured .service-pill-card__icon {
+  background: rgba(243, 112, 33, 0.14);
+  color: var(--orange);
+  border-color: rgba(243, 112, 33, 0.3);
+}
+.service-pill-card:hover .service-pill-card__icon,
+.service-pill-card:focus-visible .service-pill-card__icon {
+  background: var(--orange);
+  color: #ffffff;
+  border-color: var(--orange);
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.service-pill-card h3 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.jk-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 2px;
+}
+.jk-clip > span {
+  display: inline-block;
+}
+
+.service-pill-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Expanding JakartaRun bottom action pill + arrow circle */
+.service-pill-card__action {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 8px 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  transform-origin: left center;
+  transition: background 240ms var(--ease), color 240ms var(--ease), border-color 240ms var(--ease);
+}
+.service-pill-card__chip {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.service-pill-card__arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1;
+  flex: none;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background 220ms, color 220ms, border-color 220ms;
+}
+.service-pill-card:hover .service-pill-card__action,
+.service-pill-card:focus-visible .service-pill-card__action {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+.service-pill-card:hover .service-pill-card__arrow,
+.service-pill-card:focus-visible .service-pill-card__arrow {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+  transform: translateX(3px) scale(1.06);
+}
+
+/* JakartaRun Multi-Beat Staggered Reveal Keyframes */
+.services-catalog.is-jk-armed .service-pill-card {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.94);
+}
+.services-catalog.is-jk-armed .service-pill-card__icon,
+.services-catalog.is-jk-armed .service-pill-card__arrow {
+  opacity: 0;
+  transform: scale(0.25);
+}
+.services-catalog.is-jk-armed .jk-clip > span {
+  opacity: 0;
+  transform: translateY(115%);
+}
+.services-catalog.is-jk-armed .service-pill-card p {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.services-catalog.is-jk-armed .service-pill-card__action {
+  opacity: 0;
+  transform: scaleX(0.25);
+}
+.services-catalog.is-jk-armed .service-pill-card__chip {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+.services-catalog.is-jk-armed .service-pill-card__trace path {
+  stroke-dashoffset: 125;
+}
+
+.services-catalog.is-jk-animate .service-pill-card {
+  animation: jkCardShell 620ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--jk-i, 0) * 85ms) both;
+}
+.services-catalog.is-jk-animate .service-pill-card__icon {
+  animation: jkCirclePop 540ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--jk-i, 0) * 85ms + 110ms) both;
+}
+.services-catalog.is-jk-animate .jk-clip > span {
+  animation: jkMaskRise 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--jk-i, 0) * 85ms + 170ms) both;
+}
+.services-catalog.is-jk-animate .service-pill-card p {
+  animation: jkFadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--jk-i, 0) * 85ms + 240ms) both;
+}
+.services-catalog.is-jk-animate .service-pill-card__action {
+  animation: jkBarExpand 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--jk-i, 0) * 85ms + 300ms) both;
+}
+.services-catalog.is-jk-animate .service-pill-card__chip {
+  animation: jkChipSlide 420ms ease-out calc(var(--jk-i, 0) * 85ms + 370ms) both;
+}
+.services-catalog.is-jk-animate .service-pill-card__arrow {
+  animation: jkCirclePop 460ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--jk-i, 0) * 85ms + 410ms) both;
+}
+.services-catalog.is-jk-animate .service-pill-card__trace path {
+  animation: jkRouteDraw 850ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--jk-i, 0) * 85ms + 220ms) both;
+}
+
+@keyframes jkCardShell {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.94); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes jkCirclePop {
+  0% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes jkMaskRise {
+  0% { opacity: 0; transform: translateY(115%); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0%); }
+}
+@keyframes jkFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes jkBarExpand {
+  from { opacity: 0; transform: scaleX(0.24); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes jkChipSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes jkRouteDraw {
+  from { stroke-dashoffset: 125; }
+  to { stroke-dashoffset: 0; }
+}
+
+.services-demos-heading {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange-label);
+  margin: 0 0 18px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bento-card {
+  grid-column: span 4;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: var(--card-shadow);
+  transform-style: preserve-3d;
+  transition: border-color 240ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.bento-card--span7 { grid-column: span 7; }
+.bento-card--span5 { grid-column: span 5; }
+.bento-card--span6 { grid-column: span 6; }
+
+.bento-card:hover {
+  border-color: var(--orange);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.bento-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--orange-label);
+  margin-bottom: 10px;
+}
+
+.bento-card h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.bento-card p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Interactive Code / UI Sandbox Inset inside White Edify Card */
+.demo-box {
+  background: var(--navy-deep);
+  color: #f8fafc;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(16, 31, 77, 0.25);
+  border-radius: var(--r-md);
+  padding: 16px;
+}
+
+.demo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mini-tabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.mini-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color 180ms, background 180ms, color 180ms;
+}
+.mini-btn.is-active {
+  border-color: var(--orange);
+  color: #ffffff;
+  background: var(--orange);
+}
+
+.browser-preview {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 12px;
+  background: #101f4d;
+  transition: width 260ms var(--ease);
+  margin-inline: auto;
+  width: 100%;
+}
+.browser-preview.is-mobile {
+  width: 210px;
+}
+
+.mini-form-grid {
+  display: grid;
+  gap: 8px;
+}
+.mini-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #101f4d;
+  color: #ffffff;
+  font-size: 13px;
+}
+.mini-json {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background: #071029;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+}
+
+.pay-card-sim {
+  border: 1px solid rgba(243, 112, 33, 0.45);
+  border-radius: 12px;
+  padding: 14px;
+  background: linear-gradient(135deg, #0b1636, #101f4d);
+}
+
+/* ==========================================================================
+   Section 05 — Live 8-Node Playground (Edify .h3n Glassmorphic Navy Cards)
+   ========================================================================== */
+.playground-shell {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--r-lg);
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.45);
+}
+
+.playground-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.demo-badge {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffd9bf;
+}
+
+.workflow-nodes {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.wf-node {
+  position: relative;
+  padding: 16px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+  transition: border-color 220ms var(--ease), background 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.wf-node.is-running {
+  border-color: var(--sky);
+  background: rgba(47, 143, 214, 0.28);
+  transform: translateY(-3px);
+}
+.wf-node.is-done {
+  border-color: var(--orange);
+  background: rgba(243, 112, 33, 0.24);
+}
+
+.wf-node__step {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ffd9bf;
+  display: block;
+  margin-bottom: 6px;
+}
+.wf-node.is-done .wf-node__step {
+  color: #ffffff;
+}
+
+.wf-node strong {
+  font-size: 13px;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.wf-node__status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.playground-output {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.console-pane {
+  background: #071029;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  min-height: 180px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Section 06 — Scroll-Driven Storytelling (Edify White + Navy Topology)
+   ========================================================================== */
+.story-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.story-step {
+  padding: 24px 20px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 12px 30px -18px rgba(16, 31, 77, 0.25);
+  transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease);
+  cursor: pointer;
+}
+
+.story-step:hover,
+.story-step.is-active {
+  border-color: var(--orange);
+  box-shadow: var(--card-shadow);
+  transform: translateY(-4px);
+}
+
+.story-step__num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--orange-label);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.story-step h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.story-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Section 07 — Selected Projects (Exact Edify .h3i__card White Showcase Cards)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--card-shadow);
+  transform-style: preserve-3d;
+  transition: border-color 240ms var(--ease), box-shadow 300ms var(--ease);
+}
+.project-card:hover {
+  border-color: var(--orange);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.project-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--navy-deep);
+}
+.project-card__media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+.project-card:hover .project-card__media img {
+  transform: scale(1.06);
+}
+
+.project-card__body {
+  padding: 24px 24px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.project-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-label);
+}
+
+.project-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+
+.project-dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.project-dl dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.project-dl dd {
+  margin: 2px 0 0;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.project-card .btn--secondary {
+  background: linear-gradient(90deg, #ff8a1f, #ff4d0a);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 8px 18px -8px rgba(243, 112, 33, 0.65);
+}
+.project-card .btn--secondary:hover {
+  filter: brightness(1.06);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Section 08 — Why Choose Us (Exact Edify .drs-why .feature Cards!)
+   ========================================================================== */
+.section--white {
+  background: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.outcome-card {
+  background: #f7f8fc;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease, background 280ms ease;
+}
+
+.outcome-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 36px rgba(16, 31, 77, 0.14);
+  border-color: var(--orange);
+  background: #ffffff;
+}
+
+.outcome-card__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(16, 31, 77, 0.1);
+  color: var(--navy);
+  margin-bottom: 6px;
+  animation: drsIconFloat 3.6s ease-in-out infinite;
+  transition: background-color 280ms ease, color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+.outcome-card:nth-child(2n) .outcome-card__icon { animation-delay: 0.6s; }
+.outcome-card:nth-child(3n) .outcome-card__icon { animation-delay: 1.2s; }
+
+.outcome-card__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.outcome-card:hover .outcome-card__icon {
+  animation-play-state: paused;
+  background: var(--orange);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(243, 112, 33, 0.4);
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@keyframes drsIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.outcome-card h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+  transition: color 250ms ease;
+}
+.outcome-card:hover h3 {
+  color: var(--orange);
+}
+
+.outcome-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  transition: color 250ms ease;
+}
+.outcome-card:hover p {
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Section 09 — 5-Stage Process Timeline (Edify .h3f Crisp Cards)
+   ========================================================================== */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 36px;
+}
+
+.timeline__rail {
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border-strong);
+}
+.timeline__fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--orange), var(--sky));
+  transform-origin: top center;
+  transform: scaleY(0.15);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 22px 26px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 14px 34px -22px rgba(16, 31, 77, 0.25);
+  transition: border-color 220ms var(--ease);
+}
+.timeline-item:hover {
+  border-color: var(--orange);
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 28px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--orange);
+}
+.timeline-item__num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--orange-label);
+}
+.timeline-item h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 4px 0 6px;
+}
+.timeline-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* ==========================================================================
+   Section 10 — Interactive 5-Step Project Enquiry (Edify .drs-form-card)
+   ========================================================================== */
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.enquiry-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--card-shadow);
+}
+
+.progress-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.p5-step {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background 240ms var(--ease);
+}
+.p5-step.is-active {
+  background: var(--sky);
+}
+.p5-step.is-done {
+  background: var(--orange);
+}
+
+.form-panel {
+  display: none;
+}
+.form-panel.is-active {
+  display: block;
+}
+
+.choice-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 24px;
+}
+
+.choice-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease);
+}
+.choice-btn.is-selected {
+  border-color: var(--orange);
+  background: rgba(243, 112, 33, 0.12);
+  color: var(--orange-label);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--navy);
+  font-size: 15px;
+}
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid var(--orange);
+  border-color: transparent;
+  background: #ffffff;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  min-height: 18px;
+}
+
+.step-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.enquiry-summary-box {
+  display: none;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(243, 112, 33, 0.4);
+  background: #fff7f2;
+  color: var(--navy);
+}
+.enquiry-summary-box.is-visible {
+  display: block;
+}
+.enquiry-summary-box .mini-json {
+  background: var(--navy-deep);
+  color: #f8fafc;
+}
+
+/* ==========================================================================
+   Section 11 & 12 — Edify Dark-Navy Final 3D CTA & Footer
+   ========================================================================== */
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(88px, 10vw, 136px) 0;
+  background: linear-gradient(160deg, #0a1431 0%, #101f4d 55%, #1a2d6a 100%);
+  color: #ffffff;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.84);
+}
+
+.final-cta__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.final-cta__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.final-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.final-cta__sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
+  margin: 0 0 28px;
+  max-width: 48ch;
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 56px 0 36px;
+  background: #08112b;
+  color: rgba(255, 255, 255, 0.72);
+  --navy: #ffffff;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer h4 {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.footer a:hover {
+  color: var(--orange);
+}
+
+.footer__bottom {
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+/* Modal for Project Case Studies / Legal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(11, 22, 54, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.is-open {
+  display: flex;
+}
+.modal-panel {
+  width: min(640px, 100%);
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--card-shadow-hover);
+}
+.modal-panel .btn--secondary {
+  background: var(--surface-tint);
+  color: var(--navy);
+  border-color: var(--border-strong);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1280, 1024, 768, 390, 360)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .workflow-nodes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .services-catalog,
+  .story-stages,
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .hero__grid,
+  .enquiry-layout,
+  .playground-output {
+    grid-template-columns: 1fr;
+  }
+  .hero__stage {
+    display: none;
+  }
+  .bento-card,
+  .bento-card--span7,
+  .bento-card--span5,
+  .bento-card--span6 {
+    grid-column: span 6;
+  }
+  .outcomes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav__links,
+  .nav__actions .btn {
+    display: none;
+  }
+  .nav__toggle {
+    display: inline-flex;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-card,
+  .bento-card--span7,
+  .bento-card--span5,
+  .bento-card--span6 {
+    grid-column: span 1;
+  }
+  .workflow-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .services-catalog,
+  .story-stages,
+  .projects-grid,
+  .outcomes-grid,
+  .field-grid,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Optional explicit motion-off hook rather than overriding Windows system defaults */
+html[data-motion="reduced"] .marquee-track,
+html[data-motion="reduced"] .outcome-card__icon,
+html[data-motion="reduced"] .scroll-cue__line,
+html[data-motion="reduced"] .hero__pill::after,
+html[data-motion="reduced"] .hero__orbit-pulse,
+html[data-motion="reduced"] .services-catalog.is-jk-animate *,
+html[data-motion="reduced"] .service-pill-card:hover .service-pill-card__trace path {
+  animation: none;
+}
