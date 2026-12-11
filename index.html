@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050507'/%3E%3Cpolygon points='16,5 26,11 26,21 16,27 6,21 6,11' fill='none' stroke='%23d4a359' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f4f1ea'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=lux4">
+  <link rel="stylesheet" href="styles.css?v=lux6">
 
   <script type="importmap">
   {
@@ -50,7 +50,7 @@
         <span class="nav__brand">Twinfold Studio</span>
       </a>
 
-      <span class="nav__descriptor mono-label">BUILD &middot; CONNECT &middot; AUTOMATE &middot; SCALE</span>
+      <span class="nav__descriptor mono-label">WE BUILD SYSTEMS THAT MOVE AS ONE.</span>
 
       <nav class="nav__links" aria-label="Primary navigation">
         <a class="nav__link" href="#services">Services</a>
@@ -86,7 +86,7 @@
 
   <main id="main">
     <!-- ==================================================================
-         SECTION 02 — CINEMATIC LIQUID-CHROME HERO (#top)
+         SECTION 02 — ARCHITECTURAL 3D INSTALLATION HERO (#top)
          ================================================================== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
@@ -94,7 +94,7 @@
 
       <div class="wrap hero__wrap">
         <div class="hero__copy">
-          <p class="mono-label hero__eyebrow">DIGITAL ARCHITECTURE &amp; CONNECTED SYSTEMS</p>
+          <p class="mono-label hero__eyebrow">TWINFOLD STUDIO &middot; EVERYTHING CONNECTED</p>
 
           <h1 id="hero-title" class="hero__title">
             <span class="hero__row"><span class="hero__reveal">We Build.</span></span>
@@ -109,14 +109,15 @@
 
             <div class="hero__actions">
               <a class="btn btn--ivory" href="#contact" data-magnetic>Start a Project</a>
-              <a class="btn btn--editorial-ghost" href="#work" data-magnetic>Explore Our Work <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn--bracket" href="#work" data-magnetic>Explore Our Work</a>
             </div>
           </div>
         </div>
 
         <div class="hero__meta-bar">
-          <span class="mono-label">(00) STUDIO EDITION &middot; 2026</span>
-          <a class="hero__scroll-cue mono-label" href="#statement">(SCROLL TO UNLOCK)</a>
+          <span class="mono-label">ESTD 2026</span>
+          <span class="hero__meta-line" aria-hidden="true"></span>
+          <a class="hero__scroll-cue mono-label" href="#statement">EXPLORE THE SYSTEM &darr;</a>
           <a class="scroll-stamp" href="#work" aria-label="Scroll to selected work">
             <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
               <defs>
@@ -133,23 +134,22 @@
     </section>
 
     <!-- ==================================================================
-         EDITORIAL INTERLUDE — OVERSIZED TYPOGRAPHY STATEMENT (NO CARDS)
+         TYPOGRAPHY-LED INTERLUDE — MONUMENTAL MANIFESTO
          ================================================================== -->
     <section class="section--statement" id="statement" aria-label="Studio thesis">
       <div class="wrap">
         <div class="statement-strip">
           <span class="mono-label">THESIS &middot; EVERYTHING CONNECTED</span>
-          <span class="mono-label">04 STAGES &middot; BUILD &rarr; CONNECT &rarr; AUTOMATE &rarr; SCALE</span>
+          <span class="mono-label">BUILD &rarr; CONNECT &rarr; AUTOMATE &rarr; SCALE</span>
         </div>
         <p class="statement-mega" data-reveal-text>
-          Websites, payments &amp; messaging <em>moving</em> as one living system.
+          One digital core where websites, payments &amp; messaging <em>move</em> together.
         </p>
       </div>
     </section>
 
     <!-- ==================================================================
-         SECTION 03 — EXPERIMENTAL SERVICES INDEX (#services)
-         Compact, individually crafted interactive views + asymmetric ledger
+         SECTION 03 — EXPERIMENTAL CAPABILITIES STAGE (#services)
          ================================================================== -->
     <section class="section section--dark" id="services" aria-labelledby="services-h">
       <div class="wrap">
@@ -200,6 +200,7 @@
           </div>
 
           <div class="exp-stage" id="exp-stage" aria-live="polite">
+            <span class="exp-stage__ghost-num" id="exp-stage-ghost" aria-hidden="true">01</span>
             <div class="exp-stage__chrome">
               <span class="mono-label" id="exp-stage-code">01 / 07</span>
               <span class="exp-stage__title" id="exp-stage-title">Website Development</span>
@@ -212,8 +213,8 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 04 — CALM ALABASTER ASYMMETRIC SHOWCASE GALLERY (#work)
-         Inspired by ATIO + Lustre monumental light-paper contrast
+         SECTION 04 — WARM ALABASTER EDITORIAL GALLERY (#work)
+         3 Distinct Showcase Compositions (Overlap -> Asymmetric Duo -> Horizontal Split)
          ================================================================== -->
     <section class="section section--alabaster" id="work" aria-labelledby="work-h">
       <div class="wrap">
@@ -225,29 +226,26 @@
           <h2 id="work-h" class="work-banner__display">
             BUILT TO SOLVE.<br><em>Designed to stand out.</em>
           </h2>
-          <p class="work-banner__lead">
-            Where expressive digital craft meets frictionless payments, structured intake, and operational clarity.
-          </p>
         </div>
 
         <div class="gallery-stack">
-          <article class="gallery-item gallery-item--lead">
-            <div class="gallery-item__rule">
+          <!-- Composition 01: Overlapping Monumental Heading across Full-Bleed Frame -->
+          <article class="gallery-item gallery-item--overlap">
+            <div class="gallery-item__overlap-head">
               <span class="mono-label">01 &middot; 3D STOREFRONT &amp; CHECKOUT</span>
-              <span class="mono-label">DEMONSTRATION ARCHITECTURE</span>
+              <h3 class="overlap-title">3D Flagship <em>Storefront</em></h3>
             </div>
             <div class="gallery-item__media" data-parallax-media data-cursor="view">
               <img src="assets/img/showcase-3d-web.jpg" alt="3D animated flagship website and integrated checkout preview" width="1280" height="720" decoding="async">
             </div>
-            <div class="gallery-item__meta">
-              <h3>3D Flagship Storefront &amp; Instant Checkout</h3>
-              <div class="gallery-item__right">
-                <p>Interactive product inspection wired directly into instant checkout and WhatsApp confirmation.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="3D Flagship Storefront & Instant Checkout (Demonstration)" data-case-detail="Demonstrates real-time WebGL product inspection, native Razorpay/Stripe checkout settlement, and instant automated WhatsApp receipts in one seamless flow.">Inspect Architecture &rarr;</button>
-              </div>
+            <div class="gallery-item__strip">
+              <span class="mono-label">DEMONSTRATION EDITION</span>
+              <p>Interactive 3D product inspection wired directly into instant checkout settlement and automated WhatsApp confirmation.</p>
+              <button type="button" class="link-editorial" data-case-study data-case-title="3D Flagship Storefront & Instant Checkout (Demonstration)" data-case-detail="Demonstrates real-time WebGL product inspection, native Razorpay/Stripe checkout settlement, and instant automated WhatsApp receipts in one seamless flow.">Inspect Architecture &rarr;</button>
             </div>
           </article>
 
+          <!-- Composition 02 + 03: Asymmetric Vertical Offset Duo -->
           <div class="gallery-pair gallery-pair--asym">
             <article class="gallery-item gallery-item--tall">
               <div class="gallery-item__rule">
@@ -258,7 +256,7 @@
                 <img src="assets/img/showcase-wordpress.jpg" alt="Custom editorial website and dynamic booking wizard" width="1280" height="720" decoding="async">
               </div>
               <div class="gallery-item__meta gallery-item__meta--compact">
-                <h3>Editorial CMS &amp; Guided Booking Wizard</h3>
+                <h3>Editorial CMS &amp; Guided Booking</h3>
                 <p>Self-editable publishing paired with multi-step scoping and instant deposit collection.</p>
                 <button type="button" class="link-editorial" data-case-study data-case-title="Editorial CMS & Guided Booking Wizard (Demonstration)" data-case-detail="Allows teams to manage site pages effortlessly while guided conditional forms collect deposits cleanly through integrated gateways.">Inspect Architecture &rarr;</button>
               </div>
@@ -273,27 +271,23 @@
                 <img src="assets/img/showcase-gis.jpg" alt="Location-aware portal and operations software dashboard" width="1280" height="720" decoding="async">
               </div>
               <div class="gallery-item__meta gallery-item__meta--compact">
-                <h3>Custom Portal &amp; Geospatial Operations Hub</h3>
+                <h3>Portal &amp; Geospatial Operations</h3>
                 <p>Service-boundary lookup connected straight into client records, quoting, and team controls.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="Custom Portal & Geospatial Operations Hub (Demonstration)" data-case-detail="Combines interactive map zone lookup with custom CRM records and administrative status controls inside one unified workspace.">Inspect Architecture &rarr;</button>
+                <button type="button" class="link-editorial" data-case-study data-case-title="Portal & Geospatial Operations Hub (Demonstration)" data-case-detail="Combines interactive map zone lookup with custom CRM records and administrative status controls inside one unified workspace.">Inspect Architecture &rarr;</button>
               </div>
             </article>
           </div>
 
-          <article class="gallery-item gallery-item--lead gallery-item--indented">
-            <div class="gallery-item__rule">
+          <!-- Composition 04: Asymmetric Horizontal Split Feature -->
+          <article class="gallery-item gallery-item--split">
+            <div class="gallery-item__split-copy">
               <span class="mono-label">04 &middot; LEAD-TO-PAYMENT &amp; MESSAGING</span>
-              <span class="mono-label">DEMONSTRATION ARCHITECTURE</span>
+              <h3>Campaign Lead-to-Payment Pipeline</h3>
+              <p>Turns form capture into tracked client records, instant payment links, PDF receipts, and real-time WhatsApp &amp; email updates.</p>
+              <button type="button" class="link-editorial" data-case-study data-case-title="Campaign Lead-to-Payment Pipeline (Demonstration)" data-case-detail="Connects high-intent campaign landing pages directly to CRM tracking, instant payment links, email receipts, and WhatsApp confirmations.">Inspect Architecture &rarr;</button>
             </div>
             <div class="gallery-item__media" data-parallax-media data-cursor="view">
               <img src="assets/img/showcase-automation.jpg" alt="Lead-to-payment and WhatsApp automation dashboard" width="1280" height="720" decoding="async">
-            </div>
-            <div class="gallery-item__meta">
-              <h3>Campaign Lead-to-Payment Pipeline</h3>
-              <div class="gallery-item__right">
-                <p>Turns form capture into tracked client records, payment links, and real-time WhatsApp &amp; email updates.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="Campaign Lead-to-Payment Pipeline (Demonstration)" data-case-detail="Connects high-intent campaign landing pages directly to CRM tracking, instant payment links, email receipts, and WhatsApp confirmations.">Inspect Architecture &rarr;</button>
-              </div>
             </div>
           </article>
         </div>
@@ -302,7 +296,7 @@
 
     <!-- ==================================================================
          SECTION 05 — SIGNATURE ECOSYSTEM EXPERIENCE (#ecosystem)
-         "See everything work together." — Architectural Frameless Flow
+         "See everything work together."
          ================================================================== -->
     <section class="section section--ecosystem" id="ecosystem" aria-labelledby="eco-h">
       <div class="wrap">
@@ -374,19 +368,20 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 06 — CALM MINIMALIST PROCESS STRIP (#process)
+         SECTION 06 — MONUMENTAL TYPOGRAPHIC BREAK + PROCESS (#process)
          "From complexity to clarity."
          ================================================================== -->
     <section class="section section--alabaster section--process" id="process" aria-labelledby="proc-h">
       <div class="wrap">
-        <div class="proc-head">
-          <div>
+        <div class="proc-monumental">
+          <span class="proc-giant" aria-hidden="true">FIVE</span>
+          <div class="proc-monumental__copy">
             <p class="mono-label">04 &middot; METHODOLOGY</p>
             <h2 id="proc-h" class="display-h2">From complexity<br><em>to clarity.</em></h2>
+            <p class="editorial-lead">
+              Build &rarr; Connect &rarr; Automate &rarr; Scale across five measured studio phases.
+            </p>
           </div>
-          <p class="editorial-lead">
-            Build &rarr; Connect &rarr; Automate &rarr; Scale across five measured phases.
-          </p>
         </div>
 
         <div class="process-list" id="process-rail">
@@ -422,7 +417,7 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 07 — MEMORABLE CLOSING & PROJECT BRIEF DESK (#contact)
+         SECTION 07 — COPPER SILK CLOSING & PROJECT BRIEF DESK (#contact)
          "Let's build what's next."
          ================================================================== -->
     <section class="section section--contact" id="contact" aria-labelledby="contact-h">
@@ -440,7 +435,7 @@
 
             <div class="hero__actions" style="margin-bottom:44px">
               <a class="btn btn--ivory" href="#enquiry-form" id="focus-enquiry-btn" data-magnetic>Start a Project</a>
-              <a class="btn btn--editorial-ghost" href="mailto:hello@twinfold.example?subject=Project%20Enquiry">Quick Enquiry &rarr;</a>
+              <a class="btn btn--bracket" href="mailto:hello@twinfold.example?subject=Project%20Enquiry">Quick Enquiry</a>
             </div>
 
             <div class="contact-meta-row">
@@ -592,8 +587,8 @@
     </div>
   </div>
 
-  <script src="./js/motion.min.js?v=lux4"></script>
-  <script type="module" src="./js/motion-scroll.js?v=lux4"></script>
-  <script type="module" src="./js/interactive.js?v=lux4"></script>
+  <script src="./js/motion.min.js?v=lux6"></script>
+  <script type="module" src="./js/motion-scroll.js?v=lux6"></script>
+  <script type="module" src="./js/interactive.js?v=lux6"></script>
 </body>
 </html>

@@ -21,6 +21,7 @@
   // =========================================================================
   const stageCode = document.getElementById('exp-stage-code');
   const stageTitle = document.getElementById('exp-stage-title');
+  const stageGhost = document.getElementById('exp-stage-ghost');
   const stageViewport = document.getElementById('exp-stage-viewport');
   const stageSummary = document.getElementById('exp-stage-summary');
   const svcRows = Array.from(document.querySelectorAll('[data-svc]'));
@@ -229,6 +230,7 @@
       row.setAttribute('aria-selected', String(match));
     });
     if (stageCode) stageCode.textContent = cap.code;
+    if (stageGhost) stageGhost.textContent = cap.code.slice(0, 2);
     if (stageTitle) stageTitle.textContent = cap.title;
     if (stageSummary) stageSummary.textContent = cap.summary;
     if (stageViewport) cap.render(stageViewport);

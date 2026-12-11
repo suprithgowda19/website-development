@@ -1,7 +1,7 @@
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm';
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
 import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js';
-import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux4';
+import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux6';
 
 (function initMotionAndScroll() {
   const reduceMotion = Boolean(window.__reduceMotion || document.documentElement.dataset.motion === 'reduced');
@@ -228,6 +228,42 @@ import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js
         );
       }
     });
+
+    const overlapHead = document.querySelector('.gallery-item__overlap-head');
+    if (overlapHead) {
+      gsap.fromTo(
+        overlapHead,
+        { y: 18 },
+        {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: overlapHead.closest('.gallery-item'),
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    }
+
+    const procGiant = document.querySelector('.proc-giant');
+    if (procGiant) {
+      gsap.fromTo(
+        procGiant,
+        { y: 24 },
+        {
+          y: -16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: procGiant.closest('#process'),
+            start: 'top bottom',
+            end: 'center center',
+            scrub: true,
+          },
+        }
+      );
+    }
   }
 
   const procRail = document.getElementById('process-rail');
