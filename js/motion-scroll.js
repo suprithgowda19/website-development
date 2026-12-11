@@ -1,7 +1,7 @@
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm';
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
 import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js';
-import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux2';
+import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux4';
 
 (function initMotionAndScroll() {
   const reduceMotion = Boolean(window.__reduceMotion || document.documentElement.dataset.motion === 'reduced');
@@ -59,58 +59,100 @@ import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js
     const target = document.querySelector(hash);
     if (!target) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: -70 });
+    if (lenis) lenis.scrollTo(target, { offset: -64 });
     else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
-  // 3. Lazy-Mount Three.js Liquid Chrome & Contact Copper Surfaces
+  // 3. Subtle Desktop Atelier Cursor Ring
+  const cursorRing = document.getElementById('cursor-ring');
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (cursorRing && canHoverFine && !reduceMotion) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    let activeLoop = false;
+
+    const tickCursor = () => {
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      const offset = cursorRing.classList.contains('is-view') ? 34 : cursorRing.classList.contains('is-active') ? 20 : 9;
+      cursorRing.style.transform = `translate3d(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px, 0)`;
+      if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) requestAnimationFrame(tickCursor);
+      else activeLoop = false;
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!cursorRing.classList.contains('is-visible')) {
+        cx = tx;
+        cy = ty;
+        cursorRing.classList.add('is-visible');
+      }
+      if (!activeLoop) {
+        activeLoop = true;
+        requestAnimationFrame(tickCursor);
+      }
+
+      const viewTarget = e.target.closest('[data-cursor="view"]');
+      const interactiveTarget = e.target.closest('a, button, [data-magnetic]');
+      if (viewTarget) {
+        cursorRing.classList.add('is-view');
+        cursorRing.classList.remove('is-active');
+        cursorRing.textContent = 'VIEW';
+      } else if (interactiveTarget) {
+        cursorRing.classList.add('is-active');
+        cursorRing.classList.remove('is-view');
+        cursorRing.textContent = '';
+      } else {
+        cursorRing.classList.remove('is-active', 'is-view');
+        cursorRing.textContent = '';
+      }
+    }, { passive: true });
+  }
+
+  // 4. Lazy-Mount Three.js Obsidian Chrome & Contact Copper Surfaces
   const heroEl = document.getElementById('top');
   const heroCanvas = document.getElementById('hero-canvas');
   let heroApi = null;
 
   const mount3D = () => {
-    if (heroEl && heroCanvas) {
-      heroApi = initHeroSculpture(heroCanvas, heroEl);
-    }
+    if (heroEl && heroCanvas) heroApi = initHeroSculpture(heroCanvas, heroEl);
     const contactEl = document.getElementById('contact');
     const contactCanvas = document.getElementById('contact-canvas');
-    if (contactEl && contactCanvas) {
-      initContactCopperSurface(contactCanvas, contactEl);
-    }
+    if (contactEl && contactCanvas) initContactCopperSurface(contactCanvas, contactEl);
   };
-  if ('requestIdleCallback' in window) requestIdleCallback(mount3D, { timeout: 600 });
+  if ('requestIdleCallback' in window) requestIdleCallback(mount3D, { timeout: 550 });
   else setTimeout(mount3D, 90);
 
-  // 4. Staggered Architectural Hero Entrance + Magnetic Buttons
+  // 5. Staggered Architectural Hero Entrance + Magnetic Buttons
   if (!reduceMotion) {
     const M = window.Motion;
     const reveals = Array.from(document.querySelectorAll('.hero__reveal'));
     const eyebrowEl = document.querySelector('.hero__eyebrow');
     const subEl = document.querySelector('.hero__sub');
     const actionsEl = document.querySelector('.hero__actions');
-    const stampEl = document.querySelector('.scroll-stamp');
+    const metaBarEl = document.querySelector('.hero__meta-bar');
 
     if (M && M.animate && reveals.length) {
-      if (eyebrowEl) M.animate(eyebrowEl, { opacity: [0, 1], y: [-12, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
+      if (eyebrowEl) M.animate(eyebrowEl, { opacity: [0, 1], y: [-10, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
       reveals.forEach((el, idx) => {
         el.style.transform = 'translateY(112%)';
         M.animate(
           el,
           { transform: ['translateY(112%)', 'translateY(0%)'] },
-          { duration: 0.72, delay: 0.08 + idx * 0.11, ease: [0.16, 1, 0.3, 1] }
+          { duration: 0.78, delay: 0.06 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }
         );
       });
-      if (subEl) M.animate(subEl, { opacity: [0, 1], y: [16, 0] }, { duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] });
-      if (actionsEl) M.animate(actionsEl, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: 0.48, ease: [0.22, 1, 0.36, 1] });
-      if (stampEl) M.animate(stampEl, { opacity: [0, 1] }, { duration: 0.6, delay: 0.56, ease: 'easeOut' });
+      if (subEl) M.animate(subEl, { opacity: [0, 1], y: [14, 0] }, { duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] });
+      if (actionsEl) M.animate(actionsEl, { opacity: [0, 1], y: [12, 0] }, { duration: 0.5, delay: 0.46, ease: [0.22, 1, 0.36, 1] });
+      if (metaBarEl) M.animate(metaBarEl, { opacity: [0, 1] }, { duration: 0.6, delay: 0.54, ease: 'easeOut' });
     }
 
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (canHoverFine) {
       document.querySelectorAll('[data-magnetic]').forEach((btn) => {
         btn.addEventListener('pointermove', (e) => {
           const r = btn.getBoundingClientRect();
-          const x = (e.clientX - r.left - r.width / 2) * 0.2;
-          const y = (e.clientY - r.top - r.height / 2) * 0.2;
+          const x = (e.clientX - r.left - r.width / 2) * 0.18;
+          const y = (e.clientY - r.top - r.height / 2) * 0.18;
           btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
         });
         btn.addEventListener('pointerleave', () => {
@@ -120,7 +162,7 @@ import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js
     }
   }
 
-  // 5. Hero Scroll-Driven Depth Transition
+  // 6. Coordinated Scroll Choreography (Hero depth + Gallery reveal & parallax + Statement + Process)
   if (heroEl && !reduceMotion) {
     ScrollTrigger.create({
       trigger: heroEl,
@@ -133,27 +175,61 @@ import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js
     });
   }
 
-  // 6. Portfolio Image Subtle Vertical Parallax (Desktop)
+  const statementEl = document.querySelector('[data-reveal-text]');
+  if (statementEl && !reduceMotion) {
+    gsap.fromTo(
+      statementEl,
+      { y: 24, opacity: 0.25 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: statementEl,
+          start: 'top 86%',
+          once: true,
+        },
+      }
+    );
+  }
+
   if (!reduceMotion && window.innerWidth > 960) {
-    document.querySelectorAll('[data-parallax-media] img').forEach((img) => {
+    document.querySelectorAll('[data-parallax-media]').forEach((frame) => {
       gsap.fromTo(
-        img,
-        { yPercent: -3.5 },
+        frame,
+        { clipPath: 'inset(6% 0% 0% 0%)' },
         {
-          yPercent: 3.5,
-          ease: 'none',
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.9,
+          ease: 'power3.out',
           scrollTrigger: {
-            trigger: img.closest('.gallery-item'),
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
+            trigger: frame,
+            start: 'top 84%',
+            once: true,
           },
         }
       );
+      const img = frame.querySelector('img');
+      if (img) {
+        gsap.fromTo(
+          img,
+          { yPercent: -3.5 },
+          {
+            yPercent: 3.5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: frame.closest('.gallery-item'),
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
     });
   }
 
-  // 7. Process Horizontal Progress Bar
   const procRail = document.getElementById('process-rail');
   const procFill = document.getElementById('process-rail-fill');
   if (procRail && procFill && !reduceMotion) {

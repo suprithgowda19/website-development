@@ -17,7 +17,7 @@
   }
 
   // =========================================================================
-  // 2. Section 03: Consolidated Experimental Services Stage (7 Capabilities)
+  // 2. Section 03: Compact, Bespoke Capabilities Stage (7 Disciplines)
   // =========================================================================
   const stageCode = document.getElementById('exp-stage-code');
   const stageTitle = document.getElementById('exp-stage-title');
@@ -27,55 +27,55 @@
 
   const CAPABILITIES = {
     website: {
-      code: 'CAPABILITY 01 / 07',
+      code: '01 / 07',
       title: 'Website Development',
-      summary: 'Editorial web architecture progressively assembling clean structure, responsive typography, and custom interactive motion.',
+      summary: 'Expressive editorial layouts assembling clean hierarchy, motion, and conversion-focused storefronts.',
       render(root) {
-        let step = 2;
+        let step = 3;
+        const copy = {
+          1: { head: 'Structural Grid', box: 'GRID ARCH' },
+          2: { head: 'Typography Hierarchy', box: 'SERIF + SANS' },
+          3: { head: 'We Build. Connected.', box: 'WEBGL READY' },
+        };
         const draw = () => {
           root.innerHTML = `
             <div class="stage-tabs">
-              <button type="button" class="stage-tab ${step === 1 ? 'is-active' : ''}" data-ws="1">1. Structure</button>
-              <button type="button" class="stage-tab ${step === 2 ? 'is-active' : ''}" data-ws="2">2. Typography</button>
-              <button type="button" class="stage-tab ${step === 3 ? 'is-active' : ''}" data-ws="3">3. Connected Live</button>
+              <button type="button" class="stage-tab ${step === 1 ? 'is-active' : ''}" data-ws="1">Grid</button>
+              <button type="button" class="stage-tab ${step === 2 ? 'is-active' : ''}" data-ws="2">Typography</button>
+              <button type="button" class="stage-tab ${step === 3 ? 'is-active' : ''}" data-ws="3">Live Motion</button>
             </div>
-            <div class="stage-wireframe">
-              <div class="sw-bar" style="width:${step === 1 ? '45%' : '82%'};background:${step >= 2 ? 'var(--ink-light)' : ''}"></div>
-              <div class="sw-bar" style="width:${step >= 2 ? '58%' : '35%'}"></div>
-              <div class="sw-grid">
-                <div class="sw-box ${step >= 2 ? 'is-lit' : ''}">${step === 1 ? 'GRID FRAME' : step === 2 ? 'TYPOGRAPHY SYSTEM' : 'LIVE STOREFRONT READY'}</div>
-                <div class="sw-box ${step === 3 ? 'is-lit' : ''}">${step === 3 ? '3D CORE ACTIVE' : 'MEDIA SLOT'}</div>
+            <div class="demo-browser">
+              <div class="demo-browser__dots"><span></span><span></span><span></span></div>
+              <div class="demo-browser__hero">
+                <div class="demo-browser__headline">${copy[step].head}</div>
+                <div class="demo-browser__block">${copy[step].box}</div>
               </div>
             </div>`;
           root.querySelectorAll('[data-ws]').forEach((b) => {
-            b.addEventListener('click', () => {
-              step = Number(b.getAttribute('data-ws'));
-              draw();
-            });
+            b.addEventListener('click', () => { step = Number(b.getAttribute('data-ws')); draw(); });
           });
         };
         draw();
       },
     },
     payments: {
-      code: 'CAPABILITY 02 / 07',
+      code: '02 / 07',
       title: 'Payment Integration',
-      summary: 'Seamless checkout orchestration across Razorpay, PayU, Stripe, PayPal, and UPI with instant receipt dispatch.',
+      summary: 'Native checkout orchestration across Razorpay, PayU, Stripe, and UPI with instant receipt dispatch.',
       render(root) {
         let stage = 0;
-        const labels = ['Idle — Test ₹24,000 Demo Flow', 'Authorizing Payment Token...', '✓ Settled ₹24,000 · Receipt Ready (Simulated)'];
+        const pct = stage === 0 ? 18 : stage === 1 ? 62 : 100;
+        const labels = ['Ready — Simulate Checkout Settlement', 'Authorizing Payment Token...', '✓ Settled ₹24,000 · Instant Confirmation (Demo)'];
         const draw = () => {
+          const width = stage === 0 ? 18 : stage === 1 ? 62 : 100;
           root.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:22px;font-weight:500">&#8377;24,000</strong>
+            <div class="demo-pay-card">
+              <div>
+                <span class="mono-label">CHECKOUT DEPOSIT</span>
+                <div class="demo-pay-amount">&#8377;24,000</div>
+              </div>
               <button type="button" class="btn btn--gold btn--sm" id="exp-pay-run">${stage === 1 ? 'Settling...' : 'Run Payment'}</button>
-            </div>
-            <div class="stage-rail">
-              <span class="sr-node is-on">UPI / Card</span>
-              <span class="sr-wire"></span>
-              <span class="sr-node ${stage >= 1 ? 'is-on' : ''}">Gateway</span>
-              <span class="sr-wire"></span>
-              <span class="sr-node ${stage === 2 ? 'is-on' : ''}">Settled</span>
+              <div class="demo-pay-bar"><div class="demo-pay-fill" style="width:${width}%"></div></div>
             </div>
             <span class="mono-label" style="color:${stage === 2 ? 'var(--gold-bright)' : 'var(--ink-light-muted)'}">${labels[stage]}</span>`;
           const btn = root.querySelector('#exp-pay-run');
@@ -83,25 +83,26 @@
             btn.addEventListener('click', () => {
               stage = 1;
               draw();
-              setTimeout(() => { stage = 2; draw(); }, 580);
+              setTimeout(() => { stage = 2; draw(); }, 520);
             });
           }
         };
+        void pct;
         draw();
       },
     },
     forms: {
-      code: 'CAPABILITY 03 / 07',
+      code: '03 / 07',
       title: 'Dynamic Forms',
-      summary: 'Interactive intake wizards, conditional pricing inputs, and validation pipelines converting input into clean business records.',
+      summary: 'Guided multi-step intake and pricing selectors transforming input directly into structured client records.',
       render(root) {
         root.innerHTML = `
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
             <input class="stage-input" id="exp-fm-name" type="text" value="Aarav Nair" aria-label="Demo client name">
             <select class="stage-input" id="exp-fm-type" aria-label="Demo project type">
-              <option>Custom Site + Payments</option>
-              <option>Automation Workflow</option>
-              <option>Operations Portal</option>
+              <option>Flagship Site + Payments</option>
+              <option>Workflow Automation</option>
+              <option>Custom Client Portal</option>
             </select>
           </div>
           <div class="stage-record" id="exp-fm-out"></div>`;
@@ -118,25 +119,25 @@
       },
     },
     apis: {
-      code: 'CAPABILITY 04 / 07',
+      code: '04 / 07',
       title: 'API Integrations',
-      summary: 'Connect storefronts directly to CRMs, inventory ledgers, billing tools, and third-party services through clean event sync.',
+      summary: 'Real-time pathways synchronizing storefronts, inventory ledgers, and external tools without manual exports.',
       render(root) {
         let mode = 'order';
         const draw = () => {
           root.innerHTML = `
             <div class="stage-tabs">
               <button type="button" class="stage-tab ${mode === 'order' ? 'is-active' : ''}" data-ap="order">Order Event</button>
-              <button type="button" class="stage-tab ${mode === 'stock' ? 'is-active' : ''}" data-ap="stock">Stock Delta</button>
+              <button type="button" class="stage-tab ${mode === 'stock' ? 'is-active' : ''}" data-ap="stock">Inventory Sync</button>
             </div>
             <div class="stage-rail">
               <span class="sr-node is-on">Website</span>
               <span class="sr-wire"></span>
-              <span class="sr-node is-on">API Bridge</span>
+              <span class="sr-node is-on">Pathway</span>
               <span class="sr-wire"></span>
               <span class="sr-node is-on">CRM &amp; ERP</span>
             </div>
-            <span class="mono-label" style="color:var(--gold-bright)">${mode === 'order' ? '✓ Paid order record synchronized cleanly (Demo)' : '✓ Inventory count reconciled across storefronts (Demo)'}</span>`;
+            <span class="mono-label" style="color:var(--gold-bright)">${mode === 'order' ? '✓ Paid order synced cleanly across systems (Demo)' : '✓ Live inventory reconciled automatically (Demo)'}</span>`;
           root.querySelectorAll('[data-ap]').forEach((b) => {
             b.addEventListener('click', () => { mode = b.getAttribute('data-ap'); draw(); });
           });
@@ -145,15 +146,15 @@
       },
     },
     comms: {
-      code: 'CAPABILITY 05 / 07',
+      code: '05 / 07',
       title: 'Communication Integration',
-      summary: 'Unified WhatsApp confirmations, formatted email invoices, and team SMS lead alerts triggered automatically from one event.',
+      summary: 'WhatsApp updates, branded email receipts, and instant SMS alerts triggered from one customer event.',
       render(root) {
         let ch = 'WhatsApp';
         const copy = {
-          WhatsApp: '"Hi Aarav, your booking #TF-409 is confirmed. Payment link & schedule enclosed."',
-          Email: 'Subject: Booking Confirmation & Tax Invoice #INV-209 · Status: Dispatched',
-          SMS: 'Studio Alert: Verified priority lead submitted on Website (Demo)',
+          WhatsApp: '"Hi Aarav — booking #TF-409 is confirmed. Your calendar slot & invoice are attached."',
+          Email: 'Subject: Booking Confirmation & Invoice #INV-209 · Delivered Automatically',
+          SMS: 'Team Alert: Verified priority scope submitted & deposit settled (Demo)',
         };
         const draw = () => {
           root.innerHTML = `
@@ -169,18 +170,23 @@
       },
     },
     automation: {
-      code: 'CAPABILITY 06 / 07',
+      code: '06 / 07',
       title: 'Business Automation',
-      summary: 'Collapse manual CSV exports, delayed follow-ups, and fragmented spreadsheets into streamlined hands-free pipelines.',
+      summary: 'Replace manual copy-paste tasks and delayed follow-ups with self-running operational pipelines.',
       render(root) {
         let auto = true;
         const draw = () => {
           root.innerHTML = `
             <div class="stage-tabs">
-              <button type="button" class="stage-tab ${!auto ? 'is-active' : ''}" data-au="0">Manual Tasks</button>
-              <button type="button" class="stage-tab ${auto ? 'is-active' : ''}" data-au="1">Automated Flow</button>
+              <button type="button" class="stage-tab ${!auto ? 'is-active' : ''}" data-au="0">Manual Friction</button>
+              <button type="button" class="stage-tab ${auto ? 'is-active' : ''}" data-au="1">Connected Flow</button>
             </div>
-            <div class="stage-record">${auto ? 'Form Capture → CRM Sync → Payment Link → WhatsApp Receipt (0 Manual Touchpoints)' : 'Manual Spreadsheet Copy · Delayed Email · Missed Reminder · Separate Billing'}</div>`;
+            <div class="demo-auto-bars">
+              <div class="demo-auto-row ${auto ? 'is-highlight' : ''}">
+                <span>${auto ? 'CAPTURE → CRM → PAYMENT → WHATSAPP' : 'MANUAL CSV EXPORT · DELAYED FOLLOW-UP'}</span>
+                <span>${auto ? '0 TOUCHPOINTS' : '4 MANUAL STEPS'}</span>
+              </div>
+            </div>`;
           root.querySelectorAll('[data-au]').forEach((b) => {
             b.addEventListener('click', () => { auto = b.getAttribute('data-au') === '1'; draw(); });
           });
@@ -189,18 +195,23 @@
       },
     },
     apps: {
-      code: 'CAPABILITY 07 / 07',
+      code: '07 / 07',
       title: 'Custom Applications',
-      summary: 'Tailor-made client portals, operations dashboards, booking consoles, and geospatial service trackers designed around your team.',
+      summary: 'Dedicated client portals, executive dashboards, and service-boundary tools tailored to your workflow.',
       render(root) {
         let tab = 'ops';
         const draw = () => {
           root.innerHTML = `
             <div class="stage-tabs">
-              <button type="button" class="stage-tab ${tab === 'ops' ? 'is-active' : ''}" data-apv="ops">Operations View</button>
+              <button type="button" class="stage-tab ${tab === 'ops' ? 'is-active' : ''}" data-apv="ops">Operations Desk</button>
               <button type="button" class="stage-tab ${tab === 'geo' ? 'is-active' : ''}" data-apv="geo">Service Zones</button>
             </div>
-            <div class="stage-record">${tab === 'ops' ? 'Active Portals: 3 · Sync Latency: Real-Time · Role Permissions: Enforced' : 'Coverage Rules: 18 Regions Mapped · Auto-Dispatch: Active'}</div>`;
+            <div class="demo-auto-bars">
+              <div class="demo-auto-row is-highlight">
+                <span>${tab === 'ops' ? 'ACTIVE CLIENT PORTALS · REAL-TIME SYNC' : '18 COVERAGE ZONES · AUTO-DISPATCH'}</span>
+                <span>LIVE</span>
+              </div>
+            </div>`;
           root.querySelectorAll('[data-apv]').forEach((b) => {
             b.addEventListener('click', () => { tab = b.getAttribute('data-apv'); draw(); });
           });
@@ -230,7 +241,7 @@
   selectService('website');
 
   // =========================================================================
-  // 3. Section 05: Consolidated Interactive Ecosystem ("See everything work together.")
+  // 3. Section 05: Signature Interactive Ecosystem ("See everything work together.")
   // =========================================================================
   const ecoNodes = Array.from(document.querySelectorAll('.eco-node'));
   const ecoRunBtn = document.getElementById('eco-run-btn');
@@ -241,13 +252,14 @@
   const ecoPayVal = document.getElementById('eco-pay-val');
   const ecoDashVal = document.getElementById('eco-dash-val');
   const reactorLine = document.getElementById('reactor-progress-line');
+  const reactorPulse = document.getElementById('reactor-pulse-dot');
 
   const ECO_STEPS = [
-    { log: '[01] Customer submits form -> Validated intent captured cleanly.', lead: 'Drafting #TF-409', pay: 'Pending', dash: '1 New Input' },
-    { log: '[02] Lead created -> CRM entry #TF-409 stored & routed.', lead: 'Lead #TF-409 Saved', pay: 'Checkout Ready', dash: 'Lead Active' },
+    { log: '[01] Form submitted -> Validated customer request captured.', lead: 'Drafting #TF-409', pay: 'Pending', dash: '1 New Input' },
+    { log: '[02] Lead created -> Structured CRM profile stored.', lead: 'Lead #TF-409 Saved', pay: 'Checkout Ready', dash: 'Lead Active' },
     { log: '[03] Payment processed -> Gateway verification settled (Demo).', lead: 'Lead #TF-409 Paid', pay: 'Settled (Demo)', dash: 'Revenue Logged' },
-    { log: '[04] Confirmation delivered -> WhatsApp, Email & Team SMS sent.', lead: 'Client Confirmed', pay: 'Receipt Sent', dash: '3 Dispatches Sent' },
-    { log: '[05] Dashboard updated -> Live metrics reflect unified completion.', lead: 'Onboarded ✓', pay: 'Verified (Demo)', dash: 'All Systems Connected ✓' },
+    { log: '[04] Confirmation delivered -> WhatsApp, Email & SMS sent.', lead: 'Client Confirmed', pay: 'Receipt Sent', dash: '3 Dispatches Sent' },
+    { log: '[05] Dashboard updates -> Unified operations synced live.', lead: 'Onboarded ✓', pay: 'Verified (Demo)', dash: 'Connected ✓' },
   ];
 
   let ecoTimers = [];
@@ -259,9 +271,13 @@
     ecoRunning = false;
     ecoNodes.forEach((n) => n.classList.remove('is-running', 'is-done'));
     if (reactorLine) reactorLine.style.strokeDashoffset = '840';
+    if (reactorPulse) {
+      reactorPulse.setAttribute('cx', '80');
+      reactorPulse.classList.remove('is-active');
+    }
     if (ecoProg) ecoProg.textContent = 'STANDBY · SIMULATED FLOW';
-    if (ecoLog) ecoLog.innerHTML = 'Press <strong>Run Connected Flow</strong> or click any stage to trace live data.';
-    if (ecoLeadVal) ecoLeadVal.textContent = 'Awaiting submission';
+    if (ecoLog) ecoLog.innerHTML = 'Press <strong>Run Connected Flow</strong> or click any stage to inspect the handoff.';
+    if (ecoLeadVal) ecoLeadVal.textContent = 'Awaiting input';
     if (ecoPayVal) ecoPayVal.textContent = 'Pending';
     if (ecoDashVal) ecoDashVal.textContent = 'Standby';
     if (ecoRunBtn) ecoRunBtn.disabled = false;
@@ -272,9 +288,11 @@
       n.classList.remove('is-running');
       n.classList.toggle('is-done', i <= idx);
     });
-    if (reactorLine) {
-      const pct = (idx + 1) / ECO_STEPS.length;
-      reactorLine.style.strokeDashoffset = String(Math.round(840 * (1 - pct)));
+    const pct = (idx + 1) / ECO_STEPS.length;
+    if (reactorLine) reactorLine.style.strokeDashoffset = String(Math.round(840 * (1 - pct)));
+    if (reactorPulse) {
+      reactorPulse.setAttribute('cx', String(Math.round(80 + 840 * pct)));
+      reactorPulse.classList.add('is-active');
     }
     const info = ECO_STEPS[idx];
     if (ecoProg) ecoProg.textContent = `STAGE 0${idx + 1} / 05 · CONNECTED`;
@@ -292,10 +310,11 @@
       ecoRunBtn.disabled = true;
 
       ECO_STEPS.forEach((_, idx) => {
-        const t0 = idx * 620;
+        const t0 = idx * 600;
         ecoTimers.push(setTimeout(() => {
           if (ecoNodes[idx]) ecoNodes[idx].classList.add('is-running');
           if (ecoProg) ecoProg.textContent = `RUNNING STAGE 0${idx + 1} / 05...`;
+          if (reactorPulse) reactorPulse.classList.add('is-active');
         }, t0));
         ecoTimers.push(setTimeout(() => {
           applyEcoStep(idx);
@@ -303,7 +322,7 @@
             ecoRunning = false;
             ecoRunBtn.disabled = false;
           }
-        }, t0 + 440));
+        }, t0 + 420));
       });
     });
   }

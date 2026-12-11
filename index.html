@@ -13,9 +13,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Cpolygon points='16,5 26,11 26,21 16,27 6,21 6,11' fill='none' stroke='%23d4a359' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050507'/%3E%3Cpolygon points='16,5 26,11 26,21 16,27 6,21 6,11' fill='none' stroke='%23d4a359' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f4f1ea'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=lux2">
+  <link rel="stylesheet" href="styles.css?v=lux4">
 
   <script type="importmap">
   {
@@ -37,17 +37,20 @@
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ==================================================================
-       SECTION 01 — MINIMAL STUDIO NAVIGATION
+       SECTION 01 — MINIMAL FLOATING STUDIO NAVIGATION
        ================================================================== -->
   <header class="nav" id="site-nav">
     <div class="nav__bar">
-      <a class="nav__logo" href="#top">
+      <a class="nav__logo" href="#top" data-cursor="pill">
         <span class="nav__mark" aria-hidden="true">TF</span>
         <span class="nav__brand">Twinfold Studio</span>
       </a>
+
+      <span class="nav__descriptor mono-label">BUILD &middot; CONNECT &middot; AUTOMATE &middot; SCALE</span>
 
       <nav class="nav__links" aria-label="Primary navigation">
         <a class="nav__link" href="#services">Services</a>
@@ -58,7 +61,7 @@
       </nav>
 
       <div class="nav__actions">
-        <a class="btn btn--outline-light btn--sm" href="#contact" data-magnetic>Start a Project</a>
+        <a class="btn btn--pill-outline btn--sm" href="#contact" data-magnetic>Start a Project</a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
           <span></span>
           <span></span>
@@ -69,7 +72,7 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__inner">
-      <p class="mono-label">DIRECTORY</p>
+      <p class="mono-label">STUDIO INDEX</p>
       <nav class="mobile-drawer__links" aria-label="Mobile navigation">
         <a href="#services"><span>01</span> Services</a>
         <a href="#work"><span>02</span> Our Work</a>
@@ -91,7 +94,7 @@
 
       <div class="wrap hero__wrap">
         <div class="hero__copy">
-          <p class="mono-label hero__eyebrow">TWINFOLD STUDIO &middot; BUILD &rarr; CONNECT &rarr; AUTOMATE &rarr; SCALE</p>
+          <p class="mono-label hero__eyebrow">DIGITAL ARCHITECTURE &amp; CONNECTED SYSTEMS</p>
 
           <h1 id="hero-title" class="hero__title">
             <span class="hero__row"><span class="hero__reveal">We Build.</span></span>
@@ -99,46 +102,62 @@
             <span class="hero__row"><span class="hero__reveal">We <em>Automate.</em></span></span>
           </h1>
 
-          <p class="hero__sub">
-            We create digital experiences and intelligent systems that connect businesses, simplify operations and accelerate growth.
-          </p>
+          <div class="hero__bottom-grid">
+            <p class="hero__sub">
+              We create digital experiences and intelligent systems that connect businesses, simplify operations and accelerate growth.
+            </p>
 
-          <div class="hero__actions">
-            <a class="btn btn--ivory" href="#contact" data-magnetic>Start a Project</a>
-            <a class="btn btn--outline-light" href="#work" data-magnetic>Explore Our Work</a>
+            <div class="hero__actions">
+              <a class="btn btn--ivory" href="#contact" data-magnetic>Start a Project</a>
+              <a class="btn btn--editorial-ghost" href="#work" data-magnetic>Explore Our Work <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </div>
         </div>
 
-        <a class="scroll-stamp" href="#work" aria-label="Scroll to selected work">
-          <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
-            <defs>
-              <path id="stampCircle" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
-            </defs>
-            <text fill="currentColor" font-size="10.5" letter-spacing="3.1">
-              <textPath href="#stampCircle">SELECTED WORKS &middot; EXPLORE &middot; </textPath>
-            </text>
-          </svg>
-          <span class="scroll-stamp__arrow" aria-hidden="true">&darr;</span>
-        </a>
+        <div class="hero__meta-bar">
+          <span class="mono-label">(00) STUDIO EDITION &middot; 2026</span>
+          <a class="hero__scroll-cue mono-label" href="#statement">(SCROLL TO UNLOCK)</a>
+          <a class="scroll-stamp" href="#work" aria-label="Scroll to selected work">
+            <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
+              <defs>
+                <path id="stampCircle" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text fill="currentColor" font-size="10.2" letter-spacing="3.2">
+                <textPath href="#stampCircle">SELECTED WORKS &middot; EXPLORE &middot; </textPath>
+              </text>
+            </svg>
+            <span class="scroll-stamp__arrow" aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         EDITORIAL INTERLUDE — OVERSIZED TYPOGRAPHY STATEMENT (NO CARDS)
+         ================================================================== -->
+    <section class="section--statement" id="statement" aria-label="Studio thesis">
+      <div class="wrap">
+        <div class="statement-strip">
+          <span class="mono-label">THESIS &middot; EVERYTHING CONNECTED</span>
+          <span class="mono-label">04 STAGES &middot; BUILD &rarr; CONNECT &rarr; AUTOMATE &rarr; SCALE</span>
+        </div>
+        <p class="statement-mega" data-reveal-text>
+          Websites, payments &amp; messaging <em>moving</em> as one living system.
+        </p>
       </div>
     </section>
 
     <!-- ==================================================================
          SECTION 03 — EXPERIMENTAL SERVICES INDEX (#services)
-         Asymmetric editorial selector + unified live preview frame (No 7 identical cards)
+         Compact, individually crafted interactive views + asymmetric ledger
          ================================================================== -->
     <section class="section section--dark" id="services" aria-labelledby="services-h">
       <div class="wrap">
-        <div class="editorial-head">
-          <div>
-            <p class="mono-label">01 &middot; CAPABILITIES</p>
-            <h2 id="services-h" class="display-h2">
-              Digital capabilities.<br><em>Limitless possibilities.</em>
-            </h2>
-          </div>
-          <p class="editorial-lead">
-            Disconnected software slows momentum. Select any discipline below to inspect how we unify design, transactions, data capture, messaging, and custom applications into one system.
-          </p>
+        <div class="services-intro">
+          <p class="mono-label">01 &middot; CAPABILITIES</p>
+          <h2 id="services-h" class="display-h2">
+            Digital capabilities.<br><em>Limitless possibilities.</em>
+          </h2>
         </div>
 
         <div class="exp-services">
@@ -151,17 +170,17 @@
             <button type="button" class="svc-row" role="tab" aria-selected="false" data-svc="payments">
               <span class="svc-row__num">02</span>
               <span class="svc-row__name">Payment Integration</span>
-              <span class="svc-row__tag">Razorpay · PayU · Stripe</span>
+              <span class="svc-row__tag">Global Checkout</span>
             </button>
             <button type="button" class="svc-row" role="tab" aria-selected="false" data-svc="forms">
               <span class="svc-row__num">03</span>
               <span class="svc-row__name">Dynamic Forms</span>
-              <span class="svc-row__tag">Validated Structured Data</span>
+              <span class="svc-row__tag">Guided Intake</span>
             </button>
             <button type="button" class="svc-row" role="tab" aria-selected="false" data-svc="apis">
               <span class="svc-row__num">04</span>
               <span class="svc-row__name">API Integrations</span>
-              <span class="svc-row__tag">Storefront ↔ ERP Bridge</span>
+              <span class="svc-row__tag">Connected Systems</span>
             </button>
             <button type="button" class="svc-row" role="tab" aria-selected="false" data-svc="comms">
               <span class="svc-row__num">05</span>
@@ -171,7 +190,7 @@
             <button type="button" class="svc-row" role="tab" aria-selected="false" data-svc="automation">
               <span class="svc-row__num">06</span>
               <span class="svc-row__name">Business Automation</span>
-              <span class="svc-row__tag">Zero Manual Handoffs</span>
+              <span class="svc-row__tag">Zero Manual Friction</span>
             </button>
             <button type="button" class="svc-row" role="tab" aria-selected="false" data-svc="apps">
               <span class="svc-row__num">07</span>
@@ -182,7 +201,7 @@
 
           <div class="exp-stage" id="exp-stage" aria-live="polite">
             <div class="exp-stage__chrome">
-              <span class="mono-label" id="exp-stage-code">CAPABILITY 01 / 07</span>
+              <span class="mono-label" id="exp-stage-code">01 / 07</span>
               <span class="exp-stage__title" id="exp-stage-title">Website Development</span>
             </div>
             <div class="exp-stage__viewport" id="exp-stage-viewport"></div>
@@ -193,78 +212,87 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 04 — CALM ALABASTER PORTFOLIO GALLERY (#work)
-         Generous negative space + visually dominant work showcases
+         SECTION 04 — CALM ALABASTER ASYMMETRIC SHOWCASE GALLERY (#work)
+         Inspired by ATIO + Lustre monumental light-paper contrast
          ================================================================== -->
     <section class="section section--alabaster" id="work" aria-labelledby="work-h">
       <div class="wrap">
-        <div class="editorial-head editorial-head--paper">
-          <div>
-            <p class="mono-label">02 &middot; SELECTED ARCHITECTURE</p>
-            <h2 id="work-h" class="display-h2">
-              Built to solve.<br><em>Designed to stand out.</em>
-            </h2>
+        <div class="work-banner">
+          <div class="work-banner__top">
+            <span class="mono-label">02 &middot; SELECTED ARCHITECTURE</span>
+            <span class="mono-label">DEMONSTRATION EDITIONS</span>
           </div>
-          <p class="editorial-lead">
-            Architectural demonstrations illustrating how elevated visual presentation pairs directly with real payment flows, portals, and messaging logic.
+          <h2 id="work-h" class="work-banner__display">
+            BUILT TO SOLVE.<br><em>Designed to stand out.</em>
+          </h2>
+          <p class="work-banner__lead">
+            Where expressive digital craft meets frictionless payments, structured intake, and operational clarity.
           </p>
         </div>
 
         <div class="gallery-stack">
           <article class="gallery-item gallery-item--lead">
-            <div class="gallery-item__media" data-parallax-media>
+            <div class="gallery-item__rule">
+              <span class="mono-label">01 &middot; 3D STOREFRONT &amp; CHECKOUT</span>
+              <span class="mono-label">DEMONSTRATION ARCHITECTURE</span>
+            </div>
+            <div class="gallery-item__media" data-parallax-media data-cursor="view">
               <img src="assets/img/showcase-3d-web.jpg" alt="3D animated flagship website and integrated checkout preview" width="1280" height="720" decoding="async">
             </div>
             <div class="gallery-item__meta">
-              <div class="gallery-item__left">
-                <span class="mono-label">DEMONSTRATION ARCHITECTURE &middot; 01</span>
-                <h3>3D Flagship Storefront &amp; Instant Checkout</h3>
-              </div>
+              <h3>3D Flagship Storefront &amp; Instant Checkout</h3>
               <div class="gallery-item__right">
-                <p>Interactive 3D product inspection integrated natively with UPI/Card checkout and immediate WhatsApp confirmation—built to replace flat product catalogs.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="3D Flagship Storefront & Instant Checkout (Demonstration)" data-case-detail="Demonstrates real-time WebGL product inspection, native Razorpay/Stripe checkout settlement, and instant automated WhatsApp receipts in one flow.">Inspect Architecture &rarr;</button>
+                <p>Interactive product inspection wired directly into instant checkout and WhatsApp confirmation.</p>
+                <button type="button" class="link-editorial" data-case-study data-case-title="3D Flagship Storefront & Instant Checkout (Demonstration)" data-case-detail="Demonstrates real-time WebGL product inspection, native Razorpay/Stripe checkout settlement, and instant automated WhatsApp receipts in one seamless flow.">Inspect Architecture &rarr;</button>
               </div>
             </div>
           </article>
 
-          <div class="gallery-pair">
-            <article class="gallery-item">
-              <div class="gallery-item__media" data-parallax-media>
+          <div class="gallery-pair gallery-pair--asym">
+            <article class="gallery-item gallery-item--tall">
+              <div class="gallery-item__rule">
+                <span class="mono-label">02 &middot; EDITORIAL CMS &amp; WIZARD</span>
+                <span class="mono-label">DEMO</span>
+              </div>
+              <div class="gallery-item__media" data-parallax-media data-cursor="view">
                 <img src="assets/img/showcase-wordpress.jpg" alt="Custom editorial website and dynamic booking wizard" width="1280" height="720" decoding="async">
               </div>
               <div class="gallery-item__meta gallery-item__meta--compact">
-                <span class="mono-label">DEMONSTRATION ARCHITECTURE &middot; 02</span>
                 <h3>Editorial CMS &amp; Guided Booking Wizard</h3>
-                <p>Custom WordPress publishing paired with multi-step scoping and integrated deposit collection.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="Editorial CMS & Guided Booking Wizard (Demonstration)" data-case-detail="Allows non-technical teams to manage site pages while dynamic conditional quote forms collect deposits cleanly through PayU or Razorpay.">Inspect Architecture &rarr;</button>
+                <p>Self-editable publishing paired with multi-step scoping and instant deposit collection.</p>
+                <button type="button" class="link-editorial" data-case-study data-case-title="Editorial CMS & Guided Booking Wizard (Demonstration)" data-case-detail="Allows teams to manage site pages effortlessly while guided conditional forms collect deposits cleanly through integrated gateways.">Inspect Architecture &rarr;</button>
               </div>
             </article>
 
-            <article class="gallery-item">
-              <div class="gallery-item__media" data-parallax-media>
+            <article class="gallery-item gallery-item--offset">
+              <div class="gallery-item__rule">
+                <span class="mono-label">03 &middot; PORTAL &amp; GEOSPATIAL HUB</span>
+                <span class="mono-label">DEMO</span>
+              </div>
+              <div class="gallery-item__media" data-parallax-media data-cursor="view">
                 <img src="assets/img/showcase-gis.jpg" alt="Location-aware portal and operations software dashboard" width="1280" height="720" decoding="async">
               </div>
               <div class="gallery-item__meta gallery-item__meta--compact">
-                <span class="mono-label">DEMONSTRATION ARCHITECTURE &middot; 03</span>
                 <h3>Custom Portal &amp; Geospatial Operations Hub</h3>
-                <p>Live service-boundary lookup wired directly into client records, quoting logic, and team controls.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="Custom Portal & Geospatial Operations Hub (Demonstration)" data-case-detail="Combines interactive map zone validation with custom CRM records and administrative status views inside one unified interface.">Inspect Architecture &rarr;</button>
+                <p>Service-boundary lookup connected straight into client records, quoting, and team controls.</p>
+                <button type="button" class="link-editorial" data-case-study data-case-title="Custom Portal & Geospatial Operations Hub (Demonstration)" data-case-detail="Combines interactive map zone lookup with custom CRM records and administrative status controls inside one unified workspace.">Inspect Architecture &rarr;</button>
               </div>
             </article>
           </div>
 
-          <article class="gallery-item gallery-item--lead">
-            <div class="gallery-item__media" data-parallax-media>
+          <article class="gallery-item gallery-item--lead gallery-item--indented">
+            <div class="gallery-item__rule">
+              <span class="mono-label">04 &middot; LEAD-TO-PAYMENT &amp; MESSAGING</span>
+              <span class="mono-label">DEMONSTRATION ARCHITECTURE</span>
+            </div>
+            <div class="gallery-item__media" data-parallax-media data-cursor="view">
               <img src="assets/img/showcase-automation.jpg" alt="Lead-to-payment and WhatsApp automation dashboard" width="1280" height="720" decoding="async">
             </div>
             <div class="gallery-item__meta">
-              <div class="gallery-item__left">
-                <span class="mono-label">DEMONSTRATION ARCHITECTURE &middot; 04</span>
-                <h3>Campaign Lead-to-Payment &amp; Messaging Pipeline</h3>
-              </div>
+              <h3>Campaign Lead-to-Payment Pipeline</h3>
               <div class="gallery-item__right">
-                <p>Converts landing page submissions into CRM records, payment links, PDF invoices, and real-time WhatsApp &amp; email follow-ups automatically.</p>
-                <button type="button" class="link-editorial" data-case-study data-case-title="Campaign Lead-to-Payment & Messaging Pipeline (Demonstration)" data-case-detail="Connects high-intent campaign landing pages directly to CRM tracking, instant Razorpay payment links, email invoices, and WhatsApp Business confirmations.">Inspect Architecture &rarr;</button>
+                <p>Turns form capture into tracked client records, payment links, and real-time WhatsApp &amp; email updates.</p>
+                <button type="button" class="link-editorial" data-case-study data-case-title="Campaign Lead-to-Payment Pipeline (Demonstration)" data-case-detail="Connects high-intent campaign landing pages directly to CRM tracking, instant payment links, email receipts, and WhatsApp confirmations.">Inspect Architecture &rarr;</button>
               </div>
             </div>
           </article>
@@ -273,8 +301,8 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 05 — CONSOLIDATED IMMERSIVE ECOSYSTEM (#ecosystem)
-         "See everything work together." — Single Signature Connected Experience
+         SECTION 05 — SIGNATURE ECOSYSTEM EXPERIENCE (#ecosystem)
+         "See everything work together." — Architectural Frameless Flow
          ================================================================== -->
     <section class="section section--ecosystem" id="ecosystem" aria-labelledby="eco-h">
       <div class="wrap">
@@ -285,20 +313,20 @@
           </div>
           <div class="eco-controls">
             <button type="button" class="btn btn--gold" id="eco-run-btn" data-magnetic>Run Connected Flow</button>
-            <button type="button" class="btn btn--outline-light" id="eco-replay-btn">Reset</button>
+            <button type="button" class="btn btn--pill-outline btn--sm" id="eco-replay-btn">Reset</button>
           </div>
         </div>
 
         <p class="eco-subtitle">
-          Trace one simulated customer journey from form submission through payment verification, instant messaging, and live operational dashboards. Safe demonstration data only.
+          Trace one simulated customer journey end-to-end across capture, payment, instant messaging, and live operational clarity. Safe demonstration only.
         </p>
 
         <div class="reactor-board" id="eco-lab">
-          <!-- Architectural Radial Conduit Visualizer (inspired by Reference 3) -->
           <div class="reactor-conduit-wrap" aria-hidden="true">
-            <svg class="reactor-svg" viewBox="0 0 1000 120" preserveAspectRatio="none">
-              <line class="r-beam" x1="80" y1="60" x2="920" y2="60" />
-              <line class="r-beam-active" id="reactor-progress-line" x1="80" y1="60" x2="920" y2="60" />
+            <svg class="reactor-svg" viewBox="0 0 1000 60" preserveAspectRatio="none">
+              <line class="r-beam" x1="80" y1="30" x2="920" y2="30" />
+              <line class="r-beam-active" id="reactor-progress-line" x1="80" y1="30" x2="920" y2="30" />
+              <circle class="r-pulse" id="reactor-pulse-dot" cx="80" cy="30" r="4.5" />
             </svg>
           </div>
 
@@ -311,17 +339,17 @@
             <button type="button" class="eco-node" data-eco-step="1">
               <span class="mono-label">02</span>
               <strong>Lead Created</strong>
-              <span class="eco-node__meta">CRM record structured</span>
+              <span class="eco-node__meta">Record structured</span>
             </button>
             <button type="button" class="eco-node" data-eco-step="2">
               <span class="mono-label">03</span>
               <strong>Payment Processed</strong>
-              <span class="eco-node__meta">Gateway deposit settled</span>
+              <span class="eco-node__meta">Deposit settled (Demo)</span>
             </button>
             <button type="button" class="eco-node" data-eco-step="3">
               <span class="mono-label">04</span>
               <strong>Confirmation Sent</strong>
-              <span class="eco-node__meta">WhatsApp, Email &amp; SMS</span>
+              <span class="eco-node__meta">WhatsApp · Email · SMS</span>
             </button>
             <button type="button" class="eco-node" data-eco-step="4">
               <span class="mono-label">05</span>
@@ -333,10 +361,10 @@
           <div class="eco-readout">
             <div class="eco-readout__log">
               <span class="mono-label" id="eco-progress-text">STANDBY &middot; SIMULATED FLOW</span>
-              <p id="eco-log-feed">Press <strong>Run Connected Flow</strong> or click any stage to trace live data.</p>
+              <p id="eco-log-feed">Press <strong>Run Connected Flow</strong> or click any stage to inspect the handoff.</p>
             </div>
             <div class="eco-readout__metrics">
-              <div><span class="mono-label">RECORD</span><strong id="eco-lead-val">Awaiting submission</strong></div>
+              <div><span class="mono-label">RECORD</span><strong id="eco-lead-val">Awaiting input</strong></div>
               <div><span class="mono-label">PAYMENT (DEMO)</span><strong id="eco-pay-val">Pending</strong></div>
               <div><span class="mono-label">SYSTEM STATE</span><strong id="eco-dash-val">Standby</strong></div>
             </div>
@@ -351,13 +379,13 @@
          ================================================================== -->
     <section class="section section--alabaster section--process" id="process" aria-labelledby="proc-h">
       <div class="wrap">
-        <div class="editorial-head editorial-head--paper">
+        <div class="proc-head">
           <div>
             <p class="mono-label">04 &middot; METHODOLOGY</p>
             <h2 id="proc-h" class="display-h2">From complexity<br><em>to clarity.</em></h2>
           </div>
           <p class="editorial-lead">
-            Build &rarr; Connect &rarr; Automate &rarr; Scale, delivered through five disciplined engineering stages.
+            Build &rarr; Connect &rarr; Automate &rarr; Scale across five measured phases.
           </p>
         </div>
 
@@ -367,27 +395,27 @@
           <article class="proc-step">
             <span class="proc-step__num">01</span>
             <h3>Discover</h3>
-            <p>Audit operational bottlenecks, technical APIs, and revenue conversion targets before writing code.</p>
+            <p>Map operational friction, revenue touchpoints, and integration requirements first.</p>
           </article>
           <article class="proc-step">
             <span class="proc-step__num">02</span>
             <h3>Design</h3>
-            <p>Establish editorial hierarchy, expressive typography, responsive compositions, and 3D direction.</p>
+            <p>Shape expressive typography, asymmetric pacing, and tactile 3D direction.</p>
           </article>
           <article class="proc-step">
             <span class="proc-step__num">03</span>
             <h3>Develop</h3>
-            <p>Engineer responsive websites, custom applications, dynamic intake flows, and interactive WebGL.</p>
+            <p>Craft responsive websites, custom applications, dynamic forms, and interactive WebGL.</p>
           </article>
           <article class="proc-step">
             <span class="proc-step__num">04</span>
             <h3>Connect</h3>
-            <p>Wire Razorpay, PayU, Stripe, WhatsApp, Email, SMS, and CRM webhooks end to end.</p>
+            <p>Wire checkout gateways, WhatsApp, Email, SMS, and CRM pipelines seamlessly.</p>
           </article>
           <article class="proc-step">
             <span class="proc-step__num">05</span>
             <h3>Launch</h3>
-            <p>Verify performance across devices, test edge cases, and hand over clean production control.</p>
+            <p>Verify real-device speed, refine motion choreography, and hand over cleanly.</p>
           </article>
         </div>
       </div>
@@ -407,12 +435,12 @@
             <p class="mono-label">05 &middot; COMMISSION WORK</p>
             <h2 id="contact-h" class="contact-title">Let&rsquo;s build<br><em>what&rsquo;s next.</em></h2>
             <p class="contact-sub">
-              Whether launching a flagship 3D site or wiring payments, CRM sync, and WhatsApp automation—prepare your scope right here for direct studio handoff.
+              From flagship interactive websites to connected payment, CRM, and messaging workflows—shape your scope below for direct studio handoff.
             </p>
 
-            <div class="hero__actions" style="margin-bottom:40px">
+            <div class="hero__actions" style="margin-bottom:44px">
               <a class="btn btn--ivory" href="#enquiry-form" id="focus-enquiry-btn" data-magnetic>Start a Project</a>
-              <a class="btn btn--outline-light" href="mailto:hello@twinfold.example?subject=Project%20Enquiry">Quick Enquiry</a>
+              <a class="btn btn--editorial-ghost" href="mailto:hello@twinfold.example?subject=Project%20Enquiry">Quick Enquiry &rarr;</a>
             </div>
 
             <div class="contact-meta-row">
@@ -466,7 +494,7 @@
                   <button type="button" class="choice-btn" data-eq-budget="$15,000+">$15,000+</button>
                 </div>
                 <div class="step-controls">
-                  <button type="button" class="btn btn--outline-light btn--sm" data-eq-prev="1">&larr; Back</button>
+                  <button type="button" class="btn btn--pill-outline btn--sm" data-eq-prev="1">&larr; Back</button>
                   <button type="button" class="btn btn--ivory btn--sm" data-eq-next="3">Next: Timeline &rarr;</button>
                 </div>
               </div>
@@ -480,7 +508,7 @@
                   <button type="button" class="choice-btn" data-eq-timeline="Flexible">Flexible</button>
                 </div>
                 <div class="step-controls">
-                  <button type="button" class="btn btn--outline-light btn--sm" data-eq-prev="2">&larr; Back</button>
+                  <button type="button" class="btn btn--pill-outline btn--sm" data-eq-prev="2">&larr; Back</button>
                   <button type="button" class="btn btn--ivory btn--sm" data-eq-next="4">Next: Scope &rarr;</button>
                 </div>
               </div>
@@ -489,10 +517,10 @@
                 <span class="mono-label">STEP 04 / 05 &middot; PROJECT BRIEF</span>
                 <div class="field-box">
                   <label for="eq-description">Outline goals or integrations</label>
-                  <textarea id="eq-description" placeholder="Example: We want a custom 3D website wired to Razorpay checkout, CRM records, and automated WhatsApp updates."></textarea>
+                  <textarea id="eq-description" placeholder="Example: We want a custom 3D website wired to payment checkout, CRM sync, and automated WhatsApp confirmations."></textarea>
                 </div>
                 <div class="step-controls">
-                  <button type="button" class="btn btn--outline-light btn--sm" data-eq-prev="3">&larr; Back</button>
+                  <button type="button" class="btn btn--pill-outline btn--sm" data-eq-prev="3">&larr; Back</button>
                   <button type="button" class="btn btn--ivory btn--sm" data-eq-next="5">Next: Contact &rarr;</button>
                 </div>
               </div>
@@ -514,7 +542,7 @@
                   </div>
                 </div>
                 <div class="step-controls">
-                  <button type="button" class="btn btn--outline-light btn--sm" data-eq-prev="4">&larr; Back</button>
+                  <button type="button" class="btn btn--pill-outline btn--sm" data-eq-prev="4">&larr; Back</button>
                   <button type="submit" class="btn btn--gold btn--sm">Prepare Project Brief</button>
                 </div>
               </div>
@@ -528,8 +556,8 @@
               <pre class="mini-console" id="eq-summary-text"></pre>
               <div class="summary-actions">
                 <a class="btn btn--gold btn--sm" id="eq-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
-                <a class="btn btn--outline-light btn--sm" id="eq-mailto" href="mailto:hello@twinfold.example">Send via Email</a>
-                <button type="button" class="btn btn--outline-light btn--sm" id="eq-copy">Copy Brief</button>
+                <a class="btn btn--pill-outline btn--sm" id="eq-mailto" href="mailto:hello@twinfold.example">Send via Email</a>
+                <button type="button" class="btn btn--pill-outline btn--sm" id="eq-copy">Copy Brief</button>
               </div>
             </div>
           </div>
@@ -558,14 +586,14 @@
     <div class="modal-panel">
       <div class="modal-panel__head">
         <h3 id="modal-title">Architecture</h3>
-        <button type="button" class="btn btn--outline-light btn--sm" id="modal-close">Close</button>
+        <button type="button" class="btn btn--pill-outline btn--sm" id="modal-close">Close</button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
 
-  <script src="./js/motion.min.js?v=lux2"></script>
-  <script type="module" src="./js/motion-scroll.js?v=lux2"></script>
-  <script type="module" src="./js/interactive.js?v=lux2"></script>
+  <script src="./js/motion.min.js?v=lux4"></script>
+  <script type="module" src="./js/motion-scroll.js?v=lux4"></script>
+  <script type="module" src="./js/interactive.js?v=lux4"></script>
 </body>
 </html>
