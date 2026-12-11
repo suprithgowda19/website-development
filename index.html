@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Twinfold Studio — Digital Engineering &amp; Intelligent Integrations</title>
-  <meta name="description" content="Custom websites, full-stack web apps, smart forms, payment gateway integrations, WhatsApp/Email/SMS automation, and business workflows engineered as one connected ecosystem.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Twinfold Studio — Everything Connected. Build · Connect · Automate · Scale</title>
+  <meta name="description" content="Twinfold Studio crafts custom websites, web applications, dynamic forms, payment integrations, API pathways, messaging systems, and automated business operations.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Twinfold Studio — We Build. We Connect. We Automate.">
-  <meta property="og:description" content="Powerful websites, seamless integrations and intelligent automation engineered for high-growth businesses.">
+  <meta property="og:description" content="Digital experiences and intelligent systems that connect businesses, simplify operations and accelerate growth.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101f4d'/%3E%3Cpolygon points='16,5 26,11 26,21 16,27 6,21 6,11' fill='none' stroke='%23f37021' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=cdu20">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306080d'/%3E%3Cpolygon points='16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5' fill='none' stroke='%23f37021' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=twf3">
 
   <script type="importmap">
   {
@@ -29,888 +31,502 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Twinfold Studio",
-    "description": "Digital engineering studio specializing in custom websites, payment gateway integrations, API orchestration, and communication automation."
+    "description": "Digital development and business automation studio building custom websites, web applications, payment integrations, API bridges, and automated operations."
   }
   </script>
 </head>
 <body>
+  <div class="grain-overlay" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
-  <canvas id="h3d-bg" aria-hidden="true"></canvas>
 
   <!-- ==================================================================
-       SECTION 01 — MINIMAL FLOATING NAVIGATION BAR
+       SECTION 01 — MINIMAL NAVIGATION
        ================================================================== -->
-  <header class="nav">
+  <header class="nav" id="site-nav">
     <div class="nav__bar">
       <a class="nav__logo" href="#top">
-        <span class="brand-core" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
-            <line x1="12" y1="22" x2="12" y2="15.5"/>
-            <polyline points="22 8.5 12 15.5 2 8.5"/>
+        <span class="nav__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 7.5 22 16.5 12 22 2 16.5 2 7.5 12 2"/>
+            <line x1="12" y1="22" x2="12" y2="12"/>
+            <polyline points="22 7.5 12 12 2 7.5"/>
           </svg>
         </span>
-        Twinfold
+        <span class="nav__brand">Twinfold Studio</span>
       </a>
 
-      <nav class="nav__links" aria-label="Main navigation">
+      <nav class="nav__links" aria-label="Primary navigation">
         <a class="nav__link" href="#services">Services</a>
         <a class="nav__link" href="#work">Our Work</a>
         <a class="nav__link" href="#process">Process</a>
-        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#contact">Contact</a>
       </nav>
 
       <div class="nav__actions">
-        <a class="btn btn--primary btn--sm" href="#enquiry" data-magnetic>Start a Project</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M4 7h16M4 17h16"/>
-          </svg>
+        <a class="btn btn--primary btn--sm" href="#contact" data-magnetic>Start a Project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a href="#services">Services</a>
-    <a href="#playground">Integration Playground</a>
-    <a href="#work">Our Work</a>
-    <a href="#process">Process</a>
-    <a href="#about">About</a>
-    <a href="#enquiry">Start a Project</a>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <p class="eyebrow-mono">NAVIGATE — TWINFOLD STUDIO</p>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        <a href="#services"><span>01</span> Services</a>
+        <a href="#work"><span>02</span> Our Work</a>
+        <a href="#process"><span>03</span> Process</a>
+        <a href="#contact"><span>04</span> Contact</a>
+      </nav>
+      <a class="btn btn--primary mobile-drawer__cta" href="#contact">Start a Project &rarr;</a>
+    </div>
   </div>
 
   <main id="main">
     <!-- ==================================================================
-         SECTION 02 — CINEMATIC 3D HERO
+         SECTION 02 — CINEMATIC HERO INSTALLATION
          ================================================================== -->
-    <section class="hero" id="top" data-h3d-tone="dark" aria-labelledby="hero-title">
-      <canvas class="hero__canvas" aria-hidden="true"></canvas>
-      <div class="hero__grid-bg" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hero__grid-lines" aria-hidden="true"></div>
 
-      <!-- Subtle SVG Orbital & Telemetry Motion Path -->
-      <svg class="hero__path-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="heroPathGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stop-color="#2f8fd6" stop-opacity="0"/>
-            <stop offset="45%" stop-color="#f37021" stop-opacity="0.65"/>
-            <stop offset="85%" stop-color="#2f8fd6" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#f37021" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="hero__orbit-guide" d="M 520 760 C 700 640, 740 240, 1060 220 C 1270 205, 1380 390, 1280 560 C 1180 730, 860 720, 720 820" fill="none" stroke="rgba(47,143,214,0.22)" stroke-width="1.25" stroke-dasharray="5 9"/>
-        <path class="hero__orbit-pulse" d="M 520 760 C 700 640, 740 240, 1060 220 C 1270 205, 1380 390, 1280 560 C 1180 730, 860 720, 720 820" fill="none" stroke="url(#heroPathGrad)" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
+      <div class="wrap hero__wrap">
+        <div class="hero__layout">
+          <div class="hero__copy">
+            <div class="hero__meta">
+              <span class="pulse-beacon" aria-hidden="true"></span>
+              <span>EVERYTHING CONNECTED · BUILD → CONNECT → AUTOMATE → SCALE</span>
+            </div>
 
-      <div class="hero__wrap">
-        <div class="hero__grid">
-          <div>
-            <a class="hero__pill" href="#enquiry">
-              <span class="hero__pill-dot" aria-hidden="true"></span>
-              <span>Accepting Client Projects &middot; Engineering + Meta Ads</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-            <p class="hero__eyebrow">DIGITAL ENGINEERING &amp; INTELLIGENT INTEGRATIONS</p>
             <h1 id="hero-title" class="hero__title">
-              <span class="hero__line"><span>We Build.</span></span>
-              <span class="hero__line"><span>We Connect.</span></span>
-              <span class="hero__line hero__line--accent"><span>We Automate.</span></span>
+              <span class="hero__row"><span class="hero__reveal">We Build.</span></span>
+              <span class="hero__row"><span class="hero__reveal">We Connect.</span></span>
+              <span class="hero__row hero__row--accent"><span class="hero__reveal">We Automate.</span></span>
             </h1>
-            <p class="hero__script">Crafted as one connected digital universe.</p>
+
             <p class="hero__sub">
-              Powerful websites, seamless integrations and intelligent automation. Everything your business needs to operate as one connected digital ecosystem.
+              We create digital experiences and intelligent systems that connect businesses, simplify operations and accelerate growth.
             </p>
+
             <div class="hero__actions">
-              <a class="btn btn--primary" href="#enquiry" data-magnetic>Start Your Project</a>
-              <a class="btn btn--secondary" href="#services">Explore Our Solutions</a>
-            </div>
-
-            <div class="hero__nodes" aria-label="Connected service nodes">
-              <button type="button" class="node-tag" data-node="websites">Websites</button>
-              <button type="button" class="node-tag" data-node="payments">Payments</button>
-              <button type="button" class="node-tag" data-node="forms">Smart Forms</button>
-              <button type="button" class="node-tag" data-node="apis">APIs</button>
-              <button type="button" class="node-tag" data-node="whatsapp">WhatsApp</button>
-              <button type="button" class="node-tag" data-node="email">Email</button>
-              <button type="button" class="node-tag" data-node="sms">SMS</button>
+              <a class="btn btn--primary" href="#contact" data-magnetic>Start a Project</a>
+              <a class="btn btn--ghost" href="#work" data-magnetic>Explore Our Work</a>
             </div>
           </div>
 
-          <div class="hero__stage" aria-hidden="true">
-            <div class="hero__stage-readout">Core 3D Ecosystem · Hover a node tag to inspect</div>
+          <div class="hero__inspect" aria-label="Interactive ecosystem node inspection">
+            <span class="hero__inspect-label">INSPECT 3D CORE NODES</span>
+            <div class="hero__node-bar">
+              <button type="button" class="hero-node-btn is-active" data-hero-node="websites">Websites</button>
+              <button type="button" class="hero-node-btn" data-hero-node="payments">Payments</button>
+              <button type="button" class="hero-node-btn" data-hero-node="forms">Forms</button>
+              <button type="button" class="hero-node-btn" data-hero-node="messaging">Communication</button>
+              <button type="button" class="hero-node-btn" data-hero-node="automation">Automation</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <span class="scroll-cue__line"></span>
-      </div>
+      <a class="scroll-indicator" href="#story" aria-label="Scroll to story">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-indicator__line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <!-- ==================================================================
-         SECTION 03 — CORE SERVICES & INTEGRATIONS MARQUEE
+         SECTION 03 — CONTINUOUS STORYTELLING & CONNECTED SYSTEM ARCHITECTURE
+         Build → Connect → Automate → Scale + Visual Hub
          ================================================================== -->
-    <section class="marquee-band" aria-label="Services and integrations we build">
+    <section class="section section--story" id="story" aria-labelledby="story-h">
       <div class="wrap">
-        <p class="marquee-label">What We Build &amp; Integrate For Your Business</p>
-      </div>
-      <div class="marquee-viewport">
-        <div class="marquee-track">
-          <span class="tech-item"><img src="assets/icons/threedotjs.svg" alt="" width="20" height="20">3D Animated Websites</span>
-          <span class="tech-item"><img src="assets/icons/ui-layers.svg" alt="" width="20" height="20">Custom Websites &amp; WordPress</span>
-          <span class="tech-item"><img src="assets/icons/ui-check.svg" alt="" width="20" height="20">Complex Dynamic Forms</span>
-          <span class="tech-item"><img src="assets/icons/razorpay.svg" alt="" width="18" height="20">Razorpay Integrations</span>
-          <span class="tech-item"><img src="assets/icons/stripe.svg" alt="" width="34" height="15" class="ic-wide">PayU &amp; Payment Gateways</span>
-          <span class="tech-item"><img src="assets/icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp Integrations</span>
-          <span class="tech-item"><img src="assets/icons/resend-icon.svg" alt="" width="20" height="20">Email &amp; SMS Alerts</span>
-          <span class="tech-item"><img src="assets/icons/ui-code-xml.svg" alt="" width="20" height="20">Third-Party Integrations</span>
-          <span class="tech-item"><img src="assets/icons/mapbox-icon.svg" alt="" width="20" height="20">Custom Business Software</span>
-          <span class="tech-item"><img src="assets/icons/shopify.svg" alt="" width="20" height="20">Business Automation</span>
-          <span class="tech-item"><img src="assets/icons/meta.svg" alt="" width="20" height="20">Meta Ads Landing Funnels</span>
+        <div class="section__eyebrow">01 · EVERYTHING CONNECTED</div>
+        <h2 id="story-h" class="section__title section__title--wide">
+          One unified architecture.<br>Four stages of transformation.
+        </h2>
 
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/threedotjs.svg" alt="" width="20" height="20">3D Animated Websites</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/ui-layers.svg" alt="" width="20" height="20">Custom Websites &amp; WordPress</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/ui-check.svg" alt="" width="20" height="20">Complex Dynamic Forms</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/razorpay.svg" alt="" width="18" height="20">Razorpay Integrations</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/stripe.svg" alt="" width="34" height="15" class="ic-wide">PayU &amp; Payment Gateways</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp Integrations</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/resend-icon.svg" alt="" width="20" height="20">Email &amp; SMS Alerts</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/ui-code-xml.svg" alt="" width="20" height="20">Third-Party Integrations</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/mapbox-icon.svg" alt="" width="20" height="20">Custom Business Software</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/shopify.svg" alt="" width="20" height="20">Business Automation</span>
-          <span class="tech-item" aria-hidden="true"><img src="assets/icons/meta.svg" alt="" width="20" height="20">Meta Ads Landing Funnels</span>
-        </div>
-      </div>
-    </section>
+        <div class="story-split">
+          <div class="story-chapters" id="story-chapters">
+            <article class="story-chapter is-active" data-story-stage="1" tabindex="0">
+              <span class="story-chapter__index">STAGE 01 · BUILD</span>
+              <h3>Digital Storefront &amp; Custom Software</h3>
+              <p>Disconnected tools fail when the front door is weak. We begin by engineering bespoke websites, portals, and dynamic capture experiences tuned for clarity and speed.</p>
+            </article>
 
-    <!-- ==================================================================
-         SECTION 04 — INTERACTIVE SERVICES BENTO GRID (6 CARDS)
-         ================================================================== -->
-    <section class="section" id="services" aria-labelledby="services-h">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">01 · What We Do For You</p>
-          <h2 id="services-h">Websites, 3D Design, Software &amp; Integrations built to grow your business.</h2>
-          <p>Everything you need under one roof—clear services you can launch quickly, then test in our live previews right below.</p>
-        </div>
+            <article class="story-chapter" data-story-stage="2" tabindex="0">
+              <span class="story-chapter__index">STAGE 02 · CONNECT</span>
+              <h3>Payments, Forms &amp; External Systems</h3>
+              <p>Checkouts, quotes, CRM records, and accounting tools stop living in isolated tabs. Every customer interaction binds cleanly into structured business pathways.</p>
+            </article>
 
-        <div class="services-catalog-bar">
-          <span class="services-catalog-bar__label">Hover or click any card · Interactive showcase motion</span>
-          <button type="button" class="btn-replay" id="replay-catalog-btn" aria-label="Replay card animation">
-            <span aria-hidden="true">↻</span> Replay Card Animation
-          </button>
-        </div>
+            <article class="story-chapter" data-story-stage="3" tabindex="0">
+              <span class="story-chapter__index">STAGE 03 · AUTOMATE</span>
+              <h3>Instant Replies &amp; Hands-Free Operations</h3>
+              <p>Payment confirmation triggers WhatsApp receipts, email invoices, and SMS alerts in milliseconds—removing manual handoffs and copy-pasting.</p>
+            </article>
 
-        <!-- Highlight Grid: All 9 Core Offerings -->
-        <div class="services-catalog" id="services-catalog">
-          <article class="service-pill-card" data-service-target="Custom Website Development" style="--jk-i:0" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-              <span class="project-tag">01 · CUSTOM WEBSITES</span>
-            </div>
-            <h3><span class="jk-clip"><span>Custom Website Development</span></span></h3>
-            <p>Tailor-made business websites and high-converting Meta Ads landing pages engineered cleanly for speed and trust.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Launch fast landing pages</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
+            <article class="story-chapter" data-story-stage="4" tabindex="0">
+              <span class="story-chapter__index">STAGE 04 · SCALE</span>
+              <h3>Real-Time Command &amp; Visibility</h3>
+              <p>Live dashboards reflect revenue, lead volume, and automated workflows in real time so your business scales without adding operational friction.</p>
+            </article>
+          </div>
 
-          <article class="service-pill-card" data-service-target="3D Animated Website" style="--jk-i:1" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg></span>
-              <span class="project-tag">02 · 3D EXPERIENCES</span>
-            </div>
-            <h3><span class="jk-clip"><span>3D Animated Websites</span></span></h3>
-            <p>Eye-catching interactive 3D visuals, scroll storytelling, and smooth motion design that keep visitors hooked.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Interactive 3D &amp; motion</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card" data-service-target="WordPress Website" style="--jk-i:2" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.5 9.5h15"/><path d="M4.5 14.5h15"/></svg></span>
-              <span class="project-tag">03 · EASY TO EDIT</span>
-            </div>
-            <h3><span class="jk-clip"><span>WordPress Websites</span></span></h3>
-            <p>Custom-styled WordPress &amp; WooCommerce sites where your team can easily edit pages, blogs, and products anytime.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Edit pages &amp; store anytime</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card" data-service-target="Complex Dynamic Forms" style="--jk-i:3" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-              <span class="project-tag">04 · SMART CAPTURE</span>
-            </div>
-            <h3><span class="jk-clip"><span>Complex Dynamic Forms</span></span></h3>
-            <p>Multi-step booking wizards, live price calculators, conditional questions, file uploads, and verified lead capture.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Multi-step booking wizards</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card" data-service-target="Custom Software / GIS" style="--jk-i:4" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
-              <span class="project-tag">05 · WEB APPS &amp; GIS</span>
-            </div>
-            <h3><span class="jk-clip"><span>Custom Business Software</span></span></h3>
-            <p>Client portals, booking dashboards, inventory systems, and map-based GIS tools built around your workflow.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Portals, maps &amp; dashboards</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card service-pill-card--featured" data-service-target="Business Automation" style="--jk-i:5" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              <span class="project-tag">06 · HANDS-FREE FLOW</span>
-            </div>
-            <h3><span class="jk-clip"><span>Business Automation</span></span></h3>
-            <p>Connect forms to Google Sheets, PDF invoices, calendars, and sales pipelines so nothing falls through the cracks.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Zero manual follow-ups</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card" data-service-target="Razorpay / PayU / Payment Gateway" style="--jk-i:6" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-              <span class="project-tag">07 · RAZORPAY &amp; PAYU</span>
-            </div>
-            <h3><span class="jk-clip"><span>Payment Gateway Integrations</span></span></h3>
-            <p>Seamless Razorpay, PayU, Stripe, PayPal, and UPI checkouts, subscriptions, payment links, and instant receipts.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Razorpay, PayU &amp; UPI ready</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card" data-service-target="WhatsApp & Email Integration" style="--jk-i:7" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <span class="project-tag">08 · AUTO REPLIES</span>
-            </div>
-            <h3><span class="jk-clip"><span>Email, WhatsApp &amp; SMS Integrations</span></span></h3>
-            <p>Instant WhatsApp confirmations, automated invoice emails, OTP checks, and owner SMS lead alerts.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Instant WhatsApp alerts</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-
-          <article class="service-pill-card" data-service-target="Third-Party Integration" style="--jk-i:8" tabindex="0">
-            <svg class="service-pill-card__trace" viewBox="0 0 120 56" fill="none" aria-hidden="true">
-              <path d="M10 44 L44 44 L62 18 L108 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="108" cy="18" r="3.5" fill="currentColor"/>
-            </svg>
-            <div class="service-pill-card__head">
-              <span class="service-pill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-              <span class="project-tag">09 · APP SYNC</span>
-            </div>
-            <h3><span class="jk-clip"><span>Third-Party Integrations</span></span></h3>
-            <p>Link your website cleanly to CRMs, shipping partners, accounting tools, calendars, and external platforms.</p>
-            <div class="service-pill-card__action">
-              <span class="service-pill-card__chip">Connect CRM &amp; tools</span>
-              <span class="service-pill-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </article>
-        </div>
-
-        <p class="services-demos-heading">Interactive Previews — Click below to test how these features work</p>
-
-        <div class="bento-grid">
-          <!-- Card 1: Website Development -->
-          <article class="bento-card bento-card--span7">
-            <div>
-              <div class="bento-card__meta"><span>01 · WEBSITES &amp; STORES</span><span>Phone &amp; Laptop Ready</span></div>
-              <h3>Custom Business Websites &amp; 3D Design</h3>
-              <p>Eye-catching websites built to turn visitors from Meta Ads and Google into paying enquiries.</p>
-            </div>
-            <div class="demo-box">
-              <div class="demo-toolbar">
-                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">Screen Preview</span>
-                <div class="mini-tabs">
-                  <button type="button" class="mini-btn is-active" data-viewport-mode="desktop">Laptop View</button>
-                  <button type="button" class="mini-btn" data-viewport-mode="mobile">Phone View</button>
-                </div>
+          <div class="story-stage-panel">
+            <div class="constellation-frame" id="constellation-viz" data-active-stage="1">
+              <div class="constellation-hud">
+                <span class="eyebrow-mono" id="constellation-stage-label">STAGE 01 · BUILD FOUNDATION</span>
+                <span class="status-pill-dot"><i aria-hidden="true"></i> LIVE ARCHITECTURE</span>
               </div>
-              <div class="browser-preview" id="demo-browser-frame">
-                <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-family:var(--font-mono);font-size:11px;color:#ffd9bf">
-                  <span>yourbusiness.com</span>
-                  <span>Fast Loading · Ad Ready</span>
-                </div>
-                <div style="height:10px;width:62%;background:#ffffff;border-radius:4px;margin-bottom:8px;opacity:.9"></div>
-                <div style="height:8px;width:85%;background:#cbd5e1;border-radius:4px;margin-bottom:12px;opacity:.4"></div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                  <div style="height:36px;border-radius:6px;background:rgba(243,112,33,0.22);border:1px solid rgba(243,112,33,0.55)"></div>
-                  <div style="height:36px;border-radius:6px;background:rgba(47,143,214,0.22);border:1px solid rgba(47,143,214,0.55)"></div>
-                </div>
-              </div>
-            </div>
-          </article>
 
-          <!-- Card 2: Smart Forms -->
-          <article class="bento-card bento-card--span5">
-            <div>
-              <div class="bento-card__meta"><span>02 · SMART FORMS</span><span>No More Messy Leads</span></div>
-              <h3>Dynamic Booking &amp; Quote Forms</h3>
-              <p>Type a name or pick a service below to see how customer enquiries arrive cleanly organized for your team.</p>
-            </div>
-            <div class="demo-box">
-              <div class="mini-form-grid">
-                <input class="mini-input" id="bento-form-name" type="text" value="Aarav Nair" aria-label="Demo customer name">
-                <select class="mini-input" id="bento-form-service" aria-label="Demo service">
-                  <option>Website + Razorpay</option>
-                  <option>WhatsApp + CRM Sync</option>
-                  <option>Full Automation Stack</option>
-                </select>
-              </div>
-              <pre class="mini-json" id="bento-form-json"></pre>
-            </div>
-          </article>
+              <!-- 7 Connected Pillars orbiting central Twinfold Core -->
+              <svg class="constellation-svg" viewBox="0 0 640 500" aria-hidden="true">
+                <defs>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f37021" stop-opacity="0.38"/>
+                    <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#06080d" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="320" cy="250" r="190" fill="url(#coreGlow)"/>
+                <circle cx="320" cy="250" r="165" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6"/>
+                <circle cx="320" cy="250" r="102" fill="none" stroke="rgba(56,189,248,0.16)"/>
 
-          <!-- Card 3: Payment Integrations -->
-          <article class="bento-card bento-card--span5">
-            <div>
-              <div class="bento-card__meta"><span>03 · ONLINE PAYMENTS</span><span>Razorpay · Stripe · PayPal</span></div>
-              <h3>Accept UPI, Card &amp; Subscription Payments</h3>
-              <p>Let customers book appointments, pay deposits, or buy products right on your site with instant receipts.</p>
-            </div>
-            <div class="demo-box">
-              <div class="pay-card-sim">
-                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;margin-bottom:10px">
-                  <span style="color:#ffd9bf">SAMPLE PAYMENT CHECKOUT</span>
-                  <span>UPI / Card</span>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                  <strong style="font-family:var(--font-mono);font-size:18px">$1,200.00</strong>
-                  <button type="button" class="btn btn--primary btn--sm" id="bento-pay-btn">Test Payment</button>
-                </div>
-                <p id="bento-pay-status" style="margin:10px 0 0;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">Ready to test (no real money charged)</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: App Connections -->
-          <article class="bento-card bento-card--span7">
-            <div>
-              <div class="bento-card__meta"><span>04 · CONNECT YOUR TOOLS</span><span>Sheets · CRM · Billing</span></div>
-              <h3>Send New Orders &amp; Leads Where You Work</h3>
-              <p>Automatically send website enquiries, bookings, and paid invoices straight into Google Sheets, your CRM, or billing apps.</p>
-            </div>
-            <div class="demo-box">
-              <div class="demo-toolbar">
-                <div class="mini-tabs">
-                  <button type="button" class="mini-btn is-active" data-api-route="crm">New Customer Enquiry</button>
-                  <button type="button" class="mini-btn" data-api-route="erp">Paid Order Sync</button>
-                </div>
-                <span style="font-family:var(--font-mono);font-size:11px;color:#ffd9bf">Auto-Synced</span>
-              </div>
-              <svg viewBox="0 0 420 68" width="100%" height="68" aria-hidden="true">
-                <rect x="6" y="14" width="100" height="40" rx="8" fill="#101f4d" stroke="#f37021"/>
-                <text x="56" y="38" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600" text-anchor="middle">Your Website</text>
-                <line x1="106" y1="34" x2="160" y2="34" stroke="#f37021" stroke-width="2" stroke-dasharray="4 4"/>
-                <rect x="160" y="14" width="100" height="40" rx="8" fill="#101f4d" stroke="#2f8fd6"/>
-                <text x="210" y="38" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600" text-anchor="middle">Instant Bridge</text>
-                <line x1="260" y1="34" x2="314" y2="34" stroke="#2f8fd6" stroke-width="2" stroke-dasharray="4 4"/>
-                <rect x="314" y="14" width="100" height="40" rx="8" fill="#101f4d" stroke="#16a34a"/>
-                <text x="364" y="38" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600" text-anchor="middle">Sheets &amp; CRM</text>
+                <!-- Connection Conduits from 7 Nodes to Center (320, 250) -->
+                <path class="c-link c-link--s1" d="M125 110 C210 155, 255 205, 320 250" />
+                <path class="c-link c-link--s1" d="M320 68 L320 250" />
+                <path class="c-link c-link--s2" d="M515 110 C430 155, 385 205, 320 250" />
+                <path class="c-link c-link--s2" d="M538 282 C445 275, 390 262, 320 250" />
+                <path class="c-link c-link--s3" d="M445 426 C395 360, 360 305, 320 250" />
+                <path class="c-link c-link--s3" d="M195 426 C245 360, 280 305, 320 250" />
+                <path class="c-link c-link--s4" d="M102 282 C195 275, 250 262, 320 250" />
               </svg>
-              <pre class="mini-json" id="bento-api-json">✓ New customer enquiry saved directly to Google Sheets &amp; your CRM</pre>
-            </div>
-          </article>
 
-          <!-- Card 5: Communication Integrations -->
-          <article class="bento-card bento-card--span6">
-            <div>
-              <div class="bento-card__meta"><span>05 · AUTOMATIC REPLIES</span><span>WhatsApp · Email · SMS</span></div>
-              <h3>Reply to Customers Within Seconds</h3>
-              <p>Send WhatsApp welcome messages, invoice emails, and quick SMS alerts automatically as soon as someone reaches out.</p>
-            </div>
-            <div class="demo-box">
-              <div class="demo-toolbar">
-                <div class="mini-tabs">
-                  <button type="button" class="mini-btn is-active" data-comm-tab="whatsapp">WhatsApp</button>
-                  <button type="button" class="mini-btn" data-comm-tab="email">Email</button>
-                  <button type="button" class="mini-btn" data-comm-tab="sms">SMS</button>
-                </div>
+              <div class="constellation-core">
+                <span class="constellation-core__ring" aria-hidden="true"></span>
+                <strong>TWINFOLD</strong>
+                <span>INTELLIGENT CORE</span>
               </div>
-              <pre class="mini-json" id="bento-comm-preview">WhatsApp Sent ✓ — "Hi Aarav! Thanks for booking with us. Your confirmation is ready."</pre>
+
+              <div class="c-node c-node--1 is-lit" data-pillar="websites"><span>01</span>Websites</div>
+              <div class="c-node c-node--2 is-lit" data-pillar="forms"><span>02</span>Customer Forms</div>
+              <div class="c-node c-node--3" data-pillar="payments"><span>03</span>Payments</div>
+              <div class="c-node c-node--4" data-pillar="communication"><span>04</span>Communication</div>
+              <div class="c-node c-node--5" data-pillar="records"><span>05</span>Business Records</div>
+              <div class="c-node c-node--6" data-pillar="automation"><span>06</span>Automated Flows</div>
+              <div class="c-node c-node--7" data-pillar="dashboards"><span>07</span>Dashboards</div>
             </div>
-          </article>
-
-          <!-- Card 6: Business Automation -->
-          <article class="bento-card bento-card--span6">
-            <div>
-              <div class="bento-card__meta"><span>06 · HANDS-FREE AUTOMATION</span><span>Save Daily Hours</span></div>
-              <h3>No More Manual Copy-Pasting</h3>
-              <p>Every ad lead, enquiry form, or payment triggers follow-ups and alerts on autopilot—even after hours.</p>
-            </div>
-            <div class="demo-box">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-                <span style="font-family:var(--font-mono);font-size:12px">Form Fill &rarr; Sheet &rarr; WhatsApp</span>
-                <button type="button" class="btn btn--secondary btn--sm" id="bento-auto-btn">Test Auto-Flow</button>
-              </div>
-              <p id="bento-auto-readout" style="margin:12px 0 0;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">Click above to watch everything happen automatically...</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 05 — LIVE CUSTOMER JOURNEY SIMULATOR
-         ================================================================== -->
-    <section class="section section--navy" id="playground" data-h3d-tone="dark" aria-labelledby="pg-h">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">02 · Live Customer Journey</p>
-          <h2 id="pg-h">Everything Connected. Zero Manual Work.</h2>
-          <p>Click "See Live Flow" to watch how one customer enquiry moves automatically from your website to payment, saved records, WhatsApp, email, and SMS.</p>
-        </div>
-
-        <div class="playground-shell">
-          <div class="playground-head">
-            <span class="demo-badge">INTERACTIVE WALKTHROUGH (DEMO ONLY)</span>
-            <div style="display:flex;gap:10px">
-              <button type="button" class="btn btn--primary" id="run-workflow-btn">See Live Flow</button>
-              <button type="button" class="btn btn--secondary" id="reset-workflow-btn">Reset</button>
-            </div>
-          </div>
-
-          <div class="workflow-nodes">
-            <div class="wf-node" data-wf-index="0"><span class="wf-node__step">01</span><strong>Website</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="1"><span class="wf-node__step">02</span><strong>Quote Form</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="2"><span class="wf-node__step">03</span><strong>Payment</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="3"><span class="wf-node__step">04</span><strong>Auto-Sync</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="4"><span class="wf-node__step">05</span><strong>Saved Lead</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="5"><span class="wf-node__step">06</span><strong>WhatsApp</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="6"><span class="wf-node__step">07</span><strong>Email</strong><span class="wf-node__status">ready</span></div>
-            <div class="wf-node" data-wf-index="7"><span class="wf-node__step">08</span><strong>SMS Alert</strong><span class="wf-node__status">ready</span></div>
-          </div>
-
-          <div class="playground-output">
-            <pre class="console-pane" id="wf-log-pane">Click "See Live Flow" above to watch step-by-step how every tool responds automatically.</pre>
-            <pre class="console-pane" id="wf-json-pane">Customer Journey Summary
-────────────────────────
-Status: Waiting to start
-Payments &amp; Messages: Safe demo preview only</pre>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         SECTION 06 — 5-STAGE BUSINESS UPGRADE PATH
+         SECTION 04 — ASYMMETRIC BESPOKE CAPABILITIES SHOWCASE
          ================================================================== -->
-    <section class="section" id="story" aria-labelledby="story-h">
+    <section class="section section--capabilities" id="services" aria-labelledby="services-h">
       <div class="wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">03 · Complete System</p>
-          <h2 id="story-h">From a simple website to hands-free business growth.</h2>
-          <p>Start with a high-converting website or connect payments, leads, and automatic messages step by step.</p>
-        </div>
-
-        <div class="story-stages">
-          <article class="story-step is-active" data-stage="1">
-            <span class="story-step__num">STEP 01</span>
-            <h3>Launch Your Site</h3>
-            <p>A fast, modern website or 3D showcase built to look trustworthy on phones and laptops.</p>
-          </article>
-          <article class="story-step" data-stage="2">
-            <span class="story-step__num">STEP 02</span>
-            <h3>Accept Payments</h3>
-            <p>Connect Razorpay, UPI, Stripe, or PayPal so clients can book appointments or pay right away.</p>
-          </article>
-          <article class="story-step" data-stage="3">
-            <span class="story-step__num">STEP 03</span>
-            <h3>Save Every Lead</h3>
-            <p>Every enquiry form and paid order flows neatly into Google Sheets, CRM, or your billing tool.</p>
-          </article>
-          <article class="story-step" data-stage="4">
-            <span class="story-step__num">STEP 04</span>
-            <h3>Instant Replies</h3>
-            <p>Customers get automatic WhatsApp confirmations and email receipts while your team gets SMS alerts.</p>
-          </article>
-          <article class="story-step" data-stage="5">
-            <span class="story-step__num">STEP 05</span>
-            <h3>Run On Autopilot</h3>
-            <p>Meta Ads traffic, online payments, customer chat, and order tracking work together 24/7.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 07 — SAMPLE SOLUTION SHOWCASES
-         ================================================================== -->
-    <section class="section" id="work" aria-labelledby="work-h">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">04 · What We Can Build For You</p>
-          <h2 id="work-h">Example website, software &amp; payment setups.</h2>
-          <p>Sample solutions showing how we combine high-converting websites, 3D visuals, payments, and WhatsApp automation.</p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card">
-            <div>
-              <div class="project-card__media">
-                <img src="assets/img/showcase-3d-web.jpg" alt="Interactive 3D animated website and store preview" width="1280" height="720" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <span class="project-tag">SAMPLE SETUP · 3D WEBSITES &amp; STORES</span>
-                <h3>3D Animated Product Website &amp; Checkout</h3>
-                <dl class="project-dl">
-                  <div><dt>Includes</dt><dd>Interactive 3D Showcase · Custom Design · Razorpay · WhatsApp</dd></div>
-                  <div><dt>Problem Solved</dt><dd>Visitors scrolling past plain product pages without trusting or buying.</dd></div>
-                  <div><dt>What It Does</dt><dd>Lets shoppers inspect products in smooth 3D, pay via 1-tap UPI, and get instant WhatsApp receipts.</dd></div>
-                </dl>
-              </div>
-            </div>
-            <div style="padding:0 24px 24px">
-              <button type="button" class="btn btn--secondary btn--sm" data-case-study data-case-title="3D Animated Website & Store (Sample)" data-case-detail="Combines a fast interactive 3D hero showcase, mobile-ready product pages, Razorpay/Stripe UPI checkout, and instant WhatsApp order confirmations.">Preview Details</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-card__media">
-                <img src="assets/img/showcase-wordpress.jpg" alt="WordPress e-commerce and multi-step booking form preview" width="1280" height="720" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <span class="project-tag">SAMPLE SETUP · WORDPRESS &amp; COMPLEX FORMS</span>
-                <h3>WordPress Business Site &amp; Booking Wizard</h3>
-                <dl class="project-dl">
-                  <div><dt>Includes</dt><dd>Custom WordPress Design · Multi-Step Form · PayU / Razorpay</dd></div>
-                  <div><dt>Problem Solved</dt><dd>Generic WordPress templates you can't customize and messy enquiry forms.</dd></div>
-                  <div><dt>What It Does</dt><dd>Gives your team easy content control plus a guided booking &amp; deposit form connected cleanly to payments.</dd></div>
-                </dl>
-              </div>
-            </div>
-            <div style="padding:0 24px 24px">
-              <button type="button" class="btn btn--secondary btn--sm" data-case-study data-case-title="WordPress & Booking Wizard (Sample)" data-case-detail="Custom-branded WordPress storefront paired with a conditional multi-step quote/booking form, instant payment deposit link, and email confirmation.">Preview Details</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-card__media">
-                <img src="assets/img/showcase-gis.jpg" alt="Custom map-based portal and business software interface" width="1280" height="720" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <span class="project-tag">SAMPLE SETUP · SOFTWARE &amp; GIS MAPS</span>
-                <h3>Custom Portal &amp; Location Service Tool</h3>
-                <dl class="project-dl">
-                  <div><dt>Includes</dt><dd>Custom Web Software · Interactive Map · Automated Quote Form</dd></div>
-                  <div><dt>Problem Solved</dt><dd>Disorganized spreadsheets and slow manual area or delivery checks.</dd></div>
-                  <div><dt>What It Does</dt><dd>Customers check coverage directly on a live map, pick plans, and submit clean verified requests.</dd></div>
-                </dl>
-              </div>
-            </div>
-            <div style="padding:0 24px 24px">
-              <button type="button" class="btn btn--secondary btn--sm" data-case-study data-case-title="Custom Portal & Location Service Tool (Sample)" data-case-detail="Interactive map area lookup linked directly to customer dashboards, quotation rules, CRM tracking, and instant team SMS alerts.">Preview Details</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-card__media">
-                <img src="assets/img/showcase-automation.jpg" alt="Razorpay payment confirmation, WhatsApp notification, and analytics dashboard" width="1280" height="720" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <span class="project-tag">SAMPLE SETUP · PAYMENTS &amp; AUTOMATION</span>
-                <h3>Ad Lead-to-Payment &amp; WhatsApp Pipeline</h3>
-                <dl class="project-dl">
-                  <div><dt>Includes</dt><dd>Meta Ads Funnel · Razorpay / PayU · WhatsApp &amp; Email Auto-Sync</dd></div>
-                  <div><dt>Problem Solved</dt><dd>Losing paid Meta Ads leads because replies take hours instead of seconds.</dd></div>
-                  <div><dt>What It Does</dt><dd>Responds automatically on WhatsApp &amp; email with payment links and updates your business trackers immediately.</dd></div>
-                </dl>
-              </div>
-            </div>
-            <div style="padding:0 24px 24px">
-              <button type="button" class="btn btn--secondary btn--sm" data-case-study data-case-title="Ad Lead-to-Payment & WhatsApp Pipeline (Sample)" data-case-detail="Connects high-converting Meta Ads landing pages straight to Razorpay/PayU payment links, invoice emails, Google Sheets, and WhatsApp Business follow-ups.">Preview Details</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 08 — WHY CHOOSE US
-         ================================================================== -->
-    <section class="section section--white" id="about" aria-labelledby="why-h">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">05 · Why Work With Us</p>
-          <h2 id="why-h">Built for real business growth, not tech jargon.</h2>
-          <p>Direct collaboration from design to launch—focused on bringing you more leads and saving your team manual hours.</p>
-        </div>
-
-        <div class="outcomes-grid">
-          <article class="outcome-card">
-            <div class="outcome-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <span class="project-tag">01 · TAILOR-MADE</span>
-            <h3>Built Around Your Business</h3>
-            <p>Custom-designed pages, calculators, and enquiry forms matched cleanly to what your customers want—no generic templates.</p>
-          </article>
-          <article class="outcome-card">
-            <div class="outcome-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </div>
-            <span class="project-tag">02 · RELIABLE PAYMENTS</span>
-            <h3>Smooth Razorpay &amp; Gateways</h3>
-            <p>Tested payment links, UPI checkouts, and booking confirmations that work cleanly every time a customer pays.</p>
-          </article>
-          <article class="outcome-card">
-            <div class="outcome-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <span class="project-tag">03 · SAFE &amp; FAST</span>
-            <h3>Safe Data &amp; Fast Speeds</h3>
-            <p>Mobile-first pages that open rapidly from Meta Ads while keeping every customer detail and checkout private and secure.</p>
-          </article>
-          <article class="outcome-card">
-            <div class="outcome-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <span class="project-tag">04 · INSTANT ALERTS</span>
-            <h3>WhatsApp &amp; SMS On Every Lead</h3>
-            <p>Every enquiry triggers automatic WhatsApp replies for your client and instant alerts for your sales phone.</p>
-          </article>
-          <article class="outcome-card">
-            <div class="outcome-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <span class="project-tag">05 · DIRECT TEAM</span>
-            <h3>Talk Directly To Builders</h3>
-            <p>Work directly with the developer and ads specialist handling your project—clear daily updates, zero runaround.</p>
-          </article>
-          <article class="outcome-card">
-            <div class="outcome-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            </div>
-            <span class="project-tag">06 · 100% YOURS</span>
-            <h3>You Own Everything</h3>
-            <p>Clean setup with full handover of your website, domains, and payment accounts so you are never locked in.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 09 — OUR PROCESS (5-STAGE TIMELINE)
-         ================================================================== -->
-    <section class="section" id="process" aria-labelledby="proc-h">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">06 · Delivery Process</p>
-          <h2 id="proc-h">Five structured stages from brief to launch.</h2>
-          <p>Every stage produces clear deliverables before moving forward.</p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline__rail" aria-hidden="true"><div class="timeline__fill"></div></div>
-          <article class="timeline-item">
-            <span class="timeline-item__num">01 · DISCOVER</span>
-            <h3>Discover</h3>
-            <p>Deliverable: Written scope map, conversion goals, payment/API requirements, and fixed milestone plan.</p>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-item__num">02 · DESIGN</span>
-            <h3>Design</h3>
-            <p>Deliverable: Interactive layout direction, responsive typography system, and 3D/motion choreography spec.</p>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-item__num">03 · DEVELOP</span>
-            <h3>Develop</h3>
-            <p>Deliverable: Production-grade responsive frontend, Three.js scenes, accessible forms, and performance tuning.</p>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-item__num">04 · INTEGRATE</span>
-            <h3>Integrate</h3>
-            <p>Deliverable: Sandbox-tested payment gateways, WhatsApp/Email/SMS dispatch, and CRM webhook verification.</p>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-item__num">05 · LAUNCH &amp; OPTIMIZE</span>
-            <h3>Launch &amp; Optimize</h3>
-            <p>Deliverable: Production deployment, SEO metadata, analytics conversion hooks, and post-launch QA pass.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 10 — INTERACTIVE 5-STEP PROJECT ENQUIRY (FRONTEND ONLY)
-         ================================================================== -->
-    <section class="section" id="enquiry" aria-labelledby="eq-h">
-      <div class="wrap enquiry-layout">
-        <div>
-          <p class="section-eyebrow">07 · Start Your Project</p>
-          <h2 id="eq-h" style="font-family:var(--font-display);font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin:0 0 14px">Configure your project brief.</h2>
-          <p style="color:var(--muted);margin:0 0 20px">
-            Complete the 5 steps to validate your requirements and generate a structured brief for direct email or WhatsApp handoff.
-          </p>
-          <p style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:0">
-            Static frontend mode: no backend server is required; your brief is prepared locally for direct handoff.
+        <div class="cap-header">
+          <div>
+            <p class="section__eyebrow">02 · DIGITAL ARCHITECTURE</p>
+            <h2 id="services-h" class="section__title">Digital capabilities.<br>Limitless possibilities.</h2>
+          </div>
+          <p class="cap-header__lead">
+            Each capability below runs its own live miniature interactive demonstration. Explore how interface engineering, APIs, payments, messaging, and dashboards come together.
           </p>
         </div>
 
-        <div class="enquiry-card">
-          <div class="progress-5" aria-label="Enquiry progress">
-            <div class="p5-step is-active" data-p5="1"></div>
-            <div class="p5-step" data-p5="2"></div>
-            <div class="p5-step" data-p5="3"></div>
-            <div class="p5-step" data-p5="4"></div>
-            <div class="p5-step" data-p5="5"></div>
+        <div class="cap-grid">
+          <!-- 01. Website Development — Progressive Assembly Demo (Full-width Feature) -->
+          <article class="cap-panel cap-panel--wide cap-panel--website">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>01 · WEBSITE DEVELOPMENT</span><span>ASSEMBLING INTERFACE</span></div>
+              <h3>Custom websites that assemble speed, narrative, and conversion.</h3>
+              <p>Watch a raw structural grid progressively assemble with brand typography, interactive layout zones, and live deployment status.</p>
+              <div class="cap-controls" role="group" aria-label="Website assembly stages">
+                <button type="button" class="seg-btn is-active" data-web-step="1">1. Grid</button>
+                <button type="button" class="seg-btn" data-web-step="2">2. Brand UI</button>
+                <button type="button" class="seg-btn" data-web-step="3">3. Connected Live</button>
+              </div>
+            </div>
+
+            <div class="cap-stage">
+              <div class="site-assembler" id="site-assembler" data-build-step="1">
+                <div class="site-assembler__chrome">
+                  <span class="chrome-dots"><i></i><i></i><i></i></span>
+                  <span class="eyebrow-mono">build.twinfold.studio</span>
+                  <span class="site-assembler__badge" id="web-build-badge">STAGE 01 · STRUCTURE</span>
+                </div>
+                <div class="site-assembler__canvas">
+                  <div class="sa-nav"><span></span><i></i></div>
+                  <div class="sa-hero">
+                    <div class="sa-headline">
+                      <span class="sa-line sa-line--lg"></span>
+                      <span class="sa-line sa-line--md"></span>
+                      <div class="sa-cta-row"><span class="sa-cta"></span><span class="sa-cta-ghost"></span></div>
+                    </div>
+                    <div class="sa-visual-box">
+                      <div class="sa-visual-orb"></div>
+                      <span class="sa-tag-live">3D · READY</span>
+                    </div>
+                  </div>
+                  <div class="sa-cards">
+                    <div></div><div></div><div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. Payment Integration — Flowing Transaction System -->
+          <article class="cap-panel cap-panel--half cap-panel--payments">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>02 · PAYMENT INTEGRATION</span><span>RAZORPAY · PAYU · STRIPE · UPI</span></div>
+              <h3>Animated transaction rails. Instant settlement.</h3>
+              <p>Test a simulated checkout flow to trace authorization packets from payment method through gateway settlement to verified receipt.</p>
+            </div>
+            <div class="cap-stage">
+              <div class="pay-rail" id="pay-rail-demo">
+                <div class="pay-rail__top">
+                  <div>
+                    <span class="eyebrow-mono">DEMO CHECKOUT · #INV-209</span>
+                    <strong class="pay-rail__amount">&#8377;24,000</strong>
+                  </div>
+                  <button type="button" class="btn btn--primary btn--sm" id="pay-rail-btn">Run Transaction</button>
+                </div>
+                <div class="pay-rail__track">
+                  <div class="pay-node is-done" data-pay-node="0">Card / UPI</div>
+                  <div class="pay-wire"><span class="pay-spark" id="pay-spark-1"></span></div>
+                  <div class="pay-node" data-pay-node="1">Gateway</div>
+                  <div class="pay-wire"><span class="pay-spark" id="pay-spark-2"></span></div>
+                  <div class="pay-node" data-pay-node="2">Ledger</div>
+                </div>
+                <p class="pay-rail__status" id="pay-rail-status">Idle — Click Run Transaction to trace safe simulation</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. Dynamic Forms — Input to Structured Data Transformer -->
+          <article class="cap-panel cap-panel--half cap-panel--forms">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>03 · DYNAMIC FORMS</span><span>INTAKE TO RECORD</span></div>
+              <h3>Capture nuance. Output structured business data.</h3>
+              <p>Type a name or pick a scope below to watch unstructured input organize cleanly into ready-to-route business fields.</p>
+            </div>
+            <div class="cap-stage">
+              <div class="form-transform">
+                <div class="form-transform__inputs">
+                  <input class="dark-input" id="cap-form-name" type="text" value="Meera Kulkarni" aria-label="Sample client name">
+                  <select class="dark-input" id="cap-form-scope" aria-label="Sample project type">
+                    <option value="Custom Site + Razorpay">Custom Site + Razorpay</option>
+                    <option value="Operations Dashboard">Operations Dashboard</option>
+                    <option value="Full WhatsApp + API Flow">Full WhatsApp + API Flow</option>
+                  </select>
+                </div>
+                <div class="form-transform__arrow" aria-hidden="true">→ TRANSFORMED RECORD →</div>
+                <div class="form-transform__record" id="cap-form-output">
+                  <div><span>Client</span><strong id="out-client">Meera Kulkarni</strong></div>
+                  <div><span>Pipeline</span><strong id="out-scope">Custom Site + Razorpay</strong></div>
+                  <div><span>Routing</span><strong id="out-status">Verified · Priority Lead</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. API Integrations — Dual System Exchange -->
+          <article class="cap-panel cap-panel--span5 cap-panel--api">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>04 · API INTEGRATIONS</span><span>SYSTEM BRIDGE</span></div>
+              <h3>Independent platforms exchanging real-time events.</h3>
+              <p>Keep inventory, storefronts, CRMs, and accounting platforms synchronized cleanly along fault-tolerant data lanes.</p>
+            </div>
+            <div class="cap-stage">
+              <div class="api-bridge">
+                <div class="api-bridge__actions">
+                  <button type="button" class="seg-btn is-active" data-api-mode="order">Paid Order Event</button>
+                  <button type="button" class="seg-btn" data-api-mode="inventory">Inventory Sync</button>
+                </div>
+                <div class="api-bridge__nodes">
+                  <div class="bridge-box"><span>Storefront</span><small>Checkout</small></div>
+                  <div class="bridge-conduit" id="bridge-conduit"><i></i><i></i></div>
+                  <div class="bridge-box bridge-box--alt"><span>ERP &amp; CRM</span><small>Updated</small></div>
+                </div>
+                <p class="eyebrow-mono api-bridge__log" id="api-bridge-log">✓ Webhook simulated: Order synced to CRM &amp; stock ledger</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. Communication Integration — Unified WhatsApp, Email & SMS -->
+          <article class="cap-panel cap-panel--span7 cap-panel--comms">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>05 · COMMUNICATION INTEGRATION</span><span>WHATSAPP · EMAIL · SMS</span></div>
+              <h3>One customer event. Every channel answers in sync.</h3>
+              <p>Trigger instant WhatsApp confirmations, formatted email invoices, and urgent team SMS alerts from a single dispatch layer.</p>
+              <div class="cap-controls">
+                <button type="button" class="btn btn--secondary btn--sm" id="comms-dispatch-btn">Trigger Dispatch Preview</button>
+              </div>
+            </div>
+            <div class="cap-stage">
+              <div class="comms-lanes" id="comms-lanes">
+                <div class="comms-lane is-active" data-lane="wa">
+                  <span class="comms-lane__tag">WHATSAPP</span>
+                  <p>"Hi Meera, your booking #TF-409 is confirmed."</p>
+                  <em>Delivered · 0.3s</em>
+                </div>
+                <div class="comms-lane" data-lane="em">
+                  <span class="comms-lane__tag">EMAIL</span>
+                  <p>Subject: Tax Invoice &amp; Onboarding Checklist</p>
+                  <em>Delivered · 0.6s</em>
+                </div>
+                <div class="comms-lane" data-lane="sm">
+                  <span class="comms-lane__tag">SMS ALERT</span>
+                  <p>Team Alert: New high-value paid lead ready.</p>
+                  <em>Delivered · 0.4s</em>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06. Business Automation — Chaos to Clarity Transformation -->
+          <article class="cap-panel cap-panel--half cap-panel--auto">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>06 · BUSINESS AUTOMATION</span><span>ZERO MANUAL HANDOFFS</span></div>
+              <h3>Turn scattered busywork into one silent pipeline.</h3>
+              <p>Toggle below to watch fragmented manual copy-pasting collapse cleanly into automated execution.</p>
+              <div class="cap-controls">
+                <button type="button" class="seg-btn is-active" data-auto-mode="manual">Manual Chaos</button>
+                <button type="button" class="seg-btn" data-auto-mode="automated">Automated Flow</button>
+              </div>
+            </div>
+            <div class="cap-stage">
+              <div class="auto-morph" id="auto-morph" data-state="manual">
+                <div class="auto-chip auto-chip--1">CSV Export</div>
+                <div class="auto-chip auto-chip--2">Manual Invoice</div>
+                <div class="auto-chip auto-chip--3">Missed Follow-up</div>
+                <div class="auto-chip auto-chip--4">Slack Copy-Paste</div>
+                <div class="auto-unified">
+                  <span>Trigger</span>
+                  <i>→</i>
+                  <span>Sync &amp; Pay</span>
+                  <i>→</i>
+                  <strong>Notify &amp; Track</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07. Custom Applications — Executive Management Interface -->
+          <article class="cap-panel cap-panel--half cap-panel--apps">
+            <div class="cap-panel__info">
+              <div class="cap-meta"><span>07 · CUSTOM APPLICATIONS</span><span>PORTALS &amp; DASHBOARDS</span></div>
+              <h3>Custom dashboards engineered around how your team operates.</h3>
+              <p>Interactive views for pipeline control, territory/GIS mapping, client portals, and operational visibility.</p>
+            </div>
+            <div class="cap-stage">
+              <div class="app-console">
+                <div class="app-console__tabs">
+                  <button type="button" class="seg-btn is-active" data-app-view="ops">Operations</button>
+                  <button type="button" class="seg-btn" data-app-view="zones">Coverage Zones</button>
+                </div>
+                <div class="app-console__body" id="app-console-body">
+                  <div class="app-kpis">
+                    <div><span>Active Pipelines</span><strong>14</strong></div>
+                    <div><span>Sync Uptime</span><strong>99.9%</strong></div>
+                    <div><span>Auto Replies</span><strong>Live</strong></div>
+                  </div>
+                  <svg class="app-sparkline" viewBox="0 0 320 64" aria-hidden="true">
+                    <path d="M4 52 C42 48, 68 22, 108 32 C148 42, 184 12, 232 18 C268 22, 290 8, 316 10" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="316" cy="10" r="4" fill="#f37021"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 05 — INTERACTIVE BUSINESS ECOSYSTEM LABORATORY
+         "See everything work together."
+         ================================================================== -->
+    <section class="section section--ecosystem" id="ecosystem" aria-labelledby="eco-h">
+      <div class="wrap">
+        <div class="eco-header">
+          <div>
+            <p class="section__eyebrow">03 · SIGNATURE SIMULATION</p>
+            <h2 id="eco-h" class="section__title">See everything<br>work together.</h2>
+            <p class="eco-lead">Run a live end-to-end simulation to watch how one customer action ripples across leads, payments, messages, and live analytics—using safe simulated data only.</p>
+          </div>
+          <div class="eco-actions">
+            <button type="button" class="btn btn--primary" id="eco-run-btn" data-magnetic>Trigger Workflow</button>
+            <button type="button" class="btn btn--ghost" id="eco-replay-btn">Replay / Reset</button>
+          </div>
+        </div>
+
+        <div class="eco-lab" id="eco-lab">
+          <div class="eco-ribbon">
+            <span class="demo-tag">SIMULATED DEMONSTRATION · NO REAL CHARGES OR MESSAGES SENT</span>
+            <span class="eyebrow-mono" id="eco-progress-text">Stage 0 / 5 Ready</span>
           </div>
 
-          <form id="enquiry-form" novalidate>
-            <!-- Honeypot spam trap -->
-            <input type="text" id="eq-company-trap" name="company_trap" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+          <div class="eco-pipeline">
+            <button type="button" class="eco-node" data-eco-step="0">
+              <span class="eco-node__num">01</span>
+              <strong>Customer Submits Form</strong>
+              <small>Enquiry &amp; service intent captured</small>
+              <em class="eco-node__state">standby</em>
+            </button>
 
-            <!-- Step 1: Services -->
-            <div class="form-panel is-active" data-eq-panel="1">
-              <span class="project-tag">STEP 1 OF 5 · SELECT REQUIRED SERVICES</span>
-              <div class="choice-grid">
-                <button type="button" class="choice-btn is-selected" data-eq-service="Custom Website Development">Custom Website</button>
-                <button type="button" class="choice-btn" data-eq-service="3D Animated Website">3D Animated Website</button>
-                <button type="button" class="choice-btn" data-eq-service="WordPress Website">WordPress Website</button>
-                <button type="button" class="choice-btn" data-eq-service="Complex Dynamic Forms">Complex Dynamic Forms</button>
-                <button type="button" class="choice-btn" data-eq-service="Custom Software / GIS">Custom Software</button>
-                <button type="button" class="choice-btn" data-eq-service="Business Automation">Automation</button>
-                <button type="button" class="choice-btn is-selected" data-eq-service="Razorpay / PayU / Payment Gateway">Razorpay / PayU Payments</button>
-                <button type="button" class="choice-btn" data-eq-service="WhatsApp & Email Integration">WhatsApp &amp; Email</button>
-                <button type="button" class="choice-btn" data-eq-service="Third-Party Integration">Third-Party Integrations</button>
-              </div>
-              <div class="step-controls">
-                <span style="font-size:13px;color:var(--muted)">Multi-select enabled</span>
-                <button type="button" class="btn btn--primary" data-eq-next="2">Next: Budget</button>
-              </div>
+            <button type="button" class="eco-node" data-eco-step="1">
+              <span class="eco-node__num">02</span>
+              <strong>Lead Is Created</strong>
+              <small>Validated &amp; logged to CRM</small>
+              <em class="eco-node__state">standby</em>
+            </button>
+
+            <button type="button" class="eco-node" data-eco-step="2">
+              <span class="eco-node__num">03</span>
+              <strong>Payment Is Processed</strong>
+              <small>Gateway deposit confirmed</small>
+              <em class="eco-node__state">standby</em>
+            </button>
+
+            <button type="button" class="eco-node" data-eco-step="3">
+              <span class="eco-node__num">04</span>
+              <strong>Confirmation Delivered</strong>
+              <small>WhatsApp, Email &amp; SMS dispatched</small>
+              <em class="eco-node__state">standby</em>
+            </button>
+
+            <button type="button" class="eco-node" data-eco-step="4">
+              <span class="eco-node__num">05</span>
+              <strong>Dashboard Updates</strong>
+              <small>Metrics &amp; ledger reflect live state</small>
+              <em class="eco-node__state">standby</em>
+            </button>
+          </div>
+
+          <div class="eco-telemetry">
+            <div class="eco-feed" id="eco-log-feed">
+              Click <strong>Trigger Workflow</strong> above or tap any stage to inspect live event payloads.
             </div>
-
-            <!-- Step 2: Budget -->
-            <div class="form-panel" data-eq-panel="2">
-              <span class="project-tag">STEP 2 OF 5 · ESTIMATED BUDGET</span>
-              <div class="choice-grid">
-                <button type="button" class="choice-btn" data-eq-budget="$1,000 – $3,000">$1,000 – $3,000</button>
-                <button type="button" class="choice-btn is-selected" data-eq-budget="$3,000 – $7,500">$3,000 – $7,500</button>
-                <button type="button" class="choice-btn" data-eq-budget="$7,500 – $15,000">$7,500 – $15,000</button>
-                <button type="button" class="choice-btn" data-eq-budget="$15,000+">$15,000+</button>
+            <div class="eco-live-cards">
+              <div class="eco-mini-card">
+                <span>LEAD RECORD</span>
+                <strong id="eco-lead-val">Waiting for form...</strong>
               </div>
-              <div class="step-controls">
-                <button type="button" class="btn btn--secondary" data-eq-prev="1">Back</button>
-                <button type="button" class="btn btn--primary" data-eq-next="3">Next: Timeline</button>
+              <div class="eco-mini-card">
+                <span>PAYMENT STATE</span>
+                <strong id="eco-pay-val">Unpaid (Demo)</strong>
               </div>
-            </div>
-
-            <!-- Step 3: Timeline -->
-            <div class="form-panel" data-eq-panel="3">
-              <span class="project-tag">STEP 3 OF 5 · PROJECT TIMELINE</span>
-              <div class="choice-grid">
-                <button type="button" class="choice-btn" data-eq-timeline="2 – 3 Weeks">2 – 3 Weeks</button>
-                <button type="button" class="choice-btn is-selected" data-eq-timeline="4 – 6 Weeks">4 – 6 Weeks</button>
-                <button type="button" class="choice-btn" data-eq-timeline="2 – 3 Months">2 – 3 Months</button>
-                <button type="button" class="choice-btn" data-eq-timeline="Flexible">Flexible</button>
+              <div class="eco-mini-card">
+                <span>DASHBOARD COUNTER</span>
+                <strong id="eco-dash-val">0 Active Events</strong>
               </div>
-              <div class="step-controls">
-                <button type="button" class="btn btn--secondary" data-eq-prev="2">Back</button>
-                <button type="button" class="btn btn--primary" data-eq-next="4">Next: Project Brief</button>
-              </div>
-            </div>
-
-            <!-- Step 4: Project Description -->
-            <div class="form-panel" data-eq-panel="4">
-              <span class="project-tag">STEP 4 OF 5 · DESCRIBE YOUR PROJECT</span>
-              <div class="field" style="margin:14px 0 18px">
-                <label for="eq-description">Goals, required integrations, or reference links</label>
-                <textarea id="eq-description" placeholder="Example: Need a 3D product website connected to Razorpay checkout and automated WhatsApp confirmations."></textarea>
-              </div>
-              <div class="step-controls">
-                <button type="button" class="btn btn--secondary" data-eq-prev="3">Back</button>
-                <button type="button" class="btn btn--primary" data-eq-next="5">Next: Contact Details</button>
-              </div>
-            </div>
-
-            <!-- Step 5: Contact Details -->
-            <div class="form-panel" data-eq-panel="5">
-              <span class="project-tag">STEP 5 OF 5 · CONTACT DETAILS</span>
-              <div class="field-grid" style="margin-top:14px">
-                <div class="field">
-                  <label for="eq-name">Your Name</label>
-                  <input id="eq-name" type="text" required placeholder="Full name">
-                </div>
-                <div class="field">
-                  <label for="eq-phone">WhatsApp / Phone (Optional)</label>
-                  <input id="eq-phone" type="tel" placeholder="WhatsApp number">
-                </div>
-                <div class="field field-full">
-                  <label for="eq-email">Work Email</label>
-                  <input id="eq-email" type="email" required placeholder="you@company.example">
-                </div>
-              </div>
-              <div class="step-controls">
-                <button type="button" class="btn btn--secondary" data-eq-prev="4">Back</button>
-                <button type="submit" class="btn btn--primary">Prepare Project Brief</button>
-              </div>
-            </div>
-
-            <p class="form-error" id="eq-error" role="alert"></p>
-          </form>
-
-          <div class="enquiry-summary-box" id="eq-summary-box" role="status" aria-live="polite">
-            <h3 style="margin:0 0 8px;font-family:var(--font-display);color:var(--teal)">Brief Formatted Locally</h3>
-            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted)">Since no backend server is attached, choose how you want to send your validated brief:</p>
-            <pre class="mini-json" id="eq-summary-text" style="margin-bottom:16px"></pre>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <a class="btn btn--primary btn--sm" id="eq-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
-              <a class="btn btn--secondary btn--sm" id="eq-mailto" href="mailto:hello@twinfold.example">Send via Email</a>
-              <button type="button" class="btn btn--secondary btn--sm" id="eq-copy">Copy Brief</button>
             </div>
           </div>
         </div>
@@ -918,74 +534,371 @@ Payments &amp; Messages: Safe demo preview only</pre>
     </section>
 
     <!-- ==================================================================
-         SECTION 11 — FINAL CTA WITH 3D OBJECT
+         SECTION 06 — PURE TYPOGRAPHY ARCHITECTURAL INTERLUDE
          ================================================================== -->
-    <section class="final-cta" data-h3d-tone="dark" aria-labelledby="cta-h">
-      <canvas class="final-cta__canvas" aria-hidden="true"></canvas>
+    <section class="section section--statement" aria-label="Studio thesis statement">
       <div class="wrap">
-        <div class="final-cta__inner">
-          <p class="section-eyebrow">Ready When You Are</p>
-          <h2 id="cta-h">Your Next Digital Advantage Starts Here.</h2>
-          <p class="final-cta__sub">
-            From a single website to a fully connected business ecosystem, we engineer solutions that work together.
+        <p class="statement-track" id="statement-parallax">
+          Disconnected tools slow growth. <span>Connected systems compound it.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 07 — EDITORIAL PORTFOLIO & DEMONSTRATION ARCHITECTURES
+         "Built to solve. Designed to stand out."
+         ================================================================== -->
+    <section class="section section--work" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="cap-header">
+          <div>
+            <p class="section__eyebrow">04 · SELECTED WORK &amp; ARCHITECTURE</p>
+            <h2 id="work-h" class="section__title">Built to solve.<br>Designed to stand out.</h2>
+          </div>
+          <p class="cap-header__lead">
+            Full-scale architecture demonstrations built around real operational bottlenecks—combining 3D web design, custom portals, payments, and automated follow-ups.
           </p>
-          <a class="btn btn--primary" href="#enquiry" data-magnetic>Let&rsquo;s Build Something</a>
+        </div>
+
+        <div class="editorial-work">
+          <!-- Work Item 01 -->
+          <article class="work-row">
+            <div class="work-row__media" data-curtain>
+              <img src="assets/img/showcase-3d-web.jpg" alt="3D animated flagship website & checkout demonstration interface" width="1280" height="720" decoding="async">
+            </div>
+            <div class="work-row__content">
+              <div class="work-row__badge">DEMONSTRATION ARCHITECTURE · 01</div>
+              <h3>3D Interactive Product Website &amp; Instant Checkout</h3>
+              <dl class="work-row__specs">
+                <div><dt>Problem</dt><dd>Static storefronts fail to demonstrate product build quality and lose buyers across slow external redirects.</dd></div>
+                <div><dt>Solution</dt><dd>Interactive 3D showcase paired with native Razorpay/Stripe UPI checkout and instant WhatsApp order confirmation.</dd></div>
+                <div><dt>Capabilities</dt><dd>WebGL / Three.js · Custom Checkout · Automated Order Receipt</dd></div>
+              </dl>
+              <button type="button" class="btn btn--ghost btn--sm" data-case-study data-case-title="3D Interactive Product Website & Checkout (Demonstration)" data-case-detail="Built to show how an interactive WebGL product showcase integrates directly with Razorpay/Stripe UPI checkout and triggers immediate WhatsApp confirmation messages without third-party clutter.">Explore Architecture &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Work Item 02 -->
+          <article class="work-row work-row--reverse">
+            <div class="work-row__media" data-curtain>
+              <img src="assets/img/showcase-wordpress.jpg" alt="WordPress service platform & guided multi-step booking demonstration" width="1280" height="720" decoding="async">
+            </div>
+            <div class="work-row__content">
+              <div class="work-row__badge">DEMONSTRATION ARCHITECTURE · 02</div>
+              <h3>Editorial Service Platform &amp; Guided Booking Flow</h3>
+              <dl class="work-row__specs">
+                <div><dt>Problem</dt><dd>Rigid templates prevent custom quoting, forcing sales teams to clarify requirements manually over phone calls.</dd></div>
+                <div><dt>Solution</dt><dd>Editorial frontend paired with dynamic conditional intake steps, live price scoping, and direct booking deposits.</dd></div>
+                <div><dt>Capabilities</dt><dd>Custom CMS · Conditional Quote Wizard · PayU &amp; Calendar Sync</dd></div>
+              </dl>
+              <button type="button" class="btn btn--ghost btn--sm" data-case-study data-case-title="Editorial Service Platform & Booking Flow (Demonstration)" data-case-detail="Combines flexible content publishing for non-technical teams with dynamic quote forms that collect deposits via PayU/Razorpay and automatically block calendar slots.">Explore Architecture &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Work Item 03 -->
+          <article class="work-row">
+            <div class="work-row__media" data-curtain>
+              <img src="assets/img/showcase-gis.jpg" alt="Custom geospatial map and business operations portal demonstration" width="1280" height="720" decoding="async">
+            </div>
+            <div class="work-row__content">
+              <div class="work-row__badge">DEMONSTRATION ARCHITECTURE · 03</div>
+              <h3>Location-Aware Client Portal &amp; Operations Hub</h3>
+              <dl class="work-row__specs">
+                <div><dt>Problem</dt><dd>Manual service-area verification and scattered spreadsheets slow response times for regional operations teams.</dd></div>
+                <div><dt>Solution</dt><dd>Interactive GIS boundary lookup integrated directly into a unified admin portal with automated CRM lead dispatch.</dd></div>
+                <div><dt>Capabilities</dt><dd>Custom Web App · Interactive Spatial Lookup · Role Dashboards</dd></div>
+              </dl>
+              <button type="button" class="btn btn--ghost btn--sm" data-case-study data-case-title="Location-Aware Client Portal & Operations Hub (Demonstration)" data-case-detail="Demonstrates real-time coverage polygon checks, dynamic service quoting, live record storage, and automated field-team alerts inside a clean custom browser portal.">Explore Architecture &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Work Item 04 -->
+          <article class="work-row work-row--reverse">
+            <div class="work-row__media" data-curtain>
+              <img src="assets/img/showcase-automation.jpg" alt="Ad campaign lead-to-payment and WhatsApp automation system demonstration" width="1280" height="720" decoding="async">
+            </div>
+            <div class="work-row__content">
+              <div class="work-row__badge">DEMONSTRATION ARCHITECTURE · 04</div>
+              <h3>Lead-to-Payment &amp; Automated WhatsApp Pipeline</h3>
+              <dl class="work-row__specs">
+                <div><dt>Problem</dt><dd>Paid campaign leads cool off within minutes when teams rely on delayed manual emails or spreadsheet exports.</dd></div>
+                <div><dt>Solution</dt><dd>High-speed landing funnel wired straight into WhatsApp Business confirmations, payment links, and CRM status tracking.</dd></div>
+                <div><dt>Capabilities</dt><dd>API Orchestration · WhatsApp / Email / SMS · Real-Time Analytics</dd></div>
+              </dl>
+              <button type="button" class="btn btn--ghost btn--sm" data-case-study data-case-title="Lead-to-Payment & WhatsApp Automation Pipeline (Demonstration)" data-case-detail="Full automation architecture turning landing page submissions into instant structured CRM records, payment links, PDF invoices, and real-time WhatsApp follow-ups.">Explore Architecture &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 08 — DEVELOPMENT PROCESS TIMELINE
+         "From complexity to clarity."
+         ================================================================== -->
+    <section class="section section--process" id="process" aria-labelledby="proc-h">
+      <div class="wrap">
+        <div class="section__eyebrow">05 · DELIVERY METHOD</div>
+        <h2 id="proc-h" class="section__title">From complexity<br>to clarity.</h2>
+
+        <div class="process-rail" id="process-rail">
+          <div class="process-rail__track" aria-hidden="true"><div class="process-rail__fill" id="process-rail-fill"></div></div>
+
+          <article class="process-stage">
+            <span class="process-stage__num">01</span>
+            <div class="process-stage__body">
+              <span class="eyebrow-mono">STAGE 01 — DISCOVER</span>
+              <h3>Discover</h3>
+              <p>Map business bottlenecks, conversion targets, required third-party APIs, and exact operational scope.</p>
+            </div>
+          </article>
+
+          <article class="process-stage">
+            <span class="process-stage__num">02</span>
+            <div class="process-stage__body">
+              <span class="eyebrow-mono">STAGE 02 — DESIGN</span>
+              <h3>Design</h3>
+              <p>Establish expressive typography, asymmetric visual hierarchy, interactive UX flows, and 3D motion direction.</p>
+            </div>
+          </article>
+
+          <article class="process-stage">
+            <span class="process-stage__num">03</span>
+            <div class="process-stage__body">
+              <span class="eyebrow-mono">STAGE 03 — DEVELOP</span>
+              <h3>Develop</h3>
+              <p>Engineer responsive interfaces, Three.js installations, custom dashboards, and validated dynamic forms.</p>
+            </div>
+          </article>
+
+          <article class="process-stage">
+            <span class="process-stage__num">04</span>
+            <div class="process-stage__body">
+              <span class="eyebrow-mono">STAGE 04 — CONNECT</span>
+              <h3>Connect</h3>
+              <p>Wire Razorpay, PayU, Stripe, WhatsApp, Email, SMS, and CRM webhooks with end-to-end verification.</p>
+            </div>
+          </article>
+
+          <article class="process-stage">
+            <span class="process-stage__num">05</span>
+            <div class="process-stage__body">
+              <span class="eyebrow-mono">STAGE 05 — LAUNCH</span>
+              <h3>Launch</h3>
+              <p>Deploy cleanly with performance optimization, telemetry readiness, full source handover, and launch QA.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 09 — CLOSING CONTACT & PROJECT DESK
+         "Let's build what's next."
+         ================================================================== -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-h">
+      <canvas class="contact__canvas" id="contact-canvas" aria-hidden="true"></canvas>
+      <div class="contact__scrim" aria-hidden="true"></div>
+
+      <div class="wrap contact__wrap">
+        <!-- Editorial Kinetic Cropped Display Echo (inspired by luxury print/copper motif) -->
+        <div class="kinetic-banner" aria-hidden="true">
+          <div class="kinetic-banner__echo kinetic-banner__echo--1">LET&rsquo;S BUILD</div>
+          <div class="kinetic-banner__echo kinetic-banner__echo--2">LET&rsquo;S BUILD</div>
+          <div class="kinetic-banner__echo kinetic-banner__echo--3">WHAT&rsquo;S NEXT</div>
+        </div>
+
+        <div class="contact-split">
+          <div class="contact-left">
+            <p class="section__eyebrow">06 · START A PROJECT</p>
+            <h2 id="contact-h" class="contact-left__title">Let&rsquo;s build what&rsquo;s next.</h2>
+            <p class="contact-left__sub">
+              From bespoke websites and 3D flagships to full payment, API, and WhatsApp automation—configure your brief right here for instant email or WhatsApp handoff.
+            </p>
+
+            <div class="contact-actions">
+              <a class="btn btn--primary" href="#enquiry-form" id="focus-enquiry-btn" data-magnetic>Start a Project</a>
+              <a class="btn btn--ghost" href="mailto:hello@twinfold.example?subject=New%20Project%20Enquiry">Quick Enquiry</a>
+            </div>
+
+            <div class="contact-direct">
+              <div>
+                <span>DIRECT EMAIL</span>
+                <a href="mailto:hello@twinfold.example">hello@twinfold.example</a>
+              </div>
+              <div>
+                <span>DIRECT DESK</span>
+                <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp Desk &rarr;</a>
+              </div>
+              <div>
+                <span>WORK SCOPE</span>
+                <strong>Web · 3D · APIs · Automation</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preserved & Refined 5-Step Project Enquiry Builder (Static Frontend Only) -->
+          <div class="enquiry-desk" id="enquiry">
+            <div class="progress-5" aria-label="Enquiry step progress">
+              <div class="p5-step is-active" data-p5="1"></div>
+              <div class="p5-step" data-p5="2"></div>
+              <div class="p5-step" data-p5="3"></div>
+              <div class="p5-step" data-p5="4"></div>
+              <div class="p5-step" data-p5="5"></div>
+            </div>
+
+            <form id="enquiry-form" novalidate>
+              <input type="text" id="eq-company-trap" name="company_trap" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+              <div class="form-panel is-active" data-eq-panel="1">
+                <span class="eyebrow-mono">STEP 01 / 05 · SELECT CAPABILITIES</span>
+                <div class="choice-grid">
+                  <button type="button" class="choice-btn is-selected" data-eq-service="Custom Website Development">Custom Website</button>
+                  <button type="button" class="choice-btn" data-eq-service="Web Application & Dashboard">Web Application</button>
+                  <button type="button" class="choice-btn" data-eq-service="3D Web Experience">3D Experience</button>
+                  <button type="button" class="choice-btn" data-eq-service="Dynamic Forms">Dynamic Forms</button>
+                  <button type="button" class="choice-btn is-selected" data-eq-service="Payment Gateway Integrations">Payment Gateways</button>
+                  <button type="button" class="choice-btn" data-eq-service="Third-Party API Integrations">API Integrations</button>
+                  <button type="button" class="choice-btn" data-eq-service="WhatsApp, Email & SMS Integration">WhatsApp / Email / SMS</button>
+                  <button type="button" class="choice-btn" data-eq-service="Business Automation">Business Automation</button>
+                </div>
+                <div class="step-controls">
+                  <span class="eyebrow-mono">Multi-select enabled</span>
+                  <button type="button" class="btn btn--primary btn--sm" data-eq-next="2">Next: Budget &rarr;</button>
+                </div>
+              </div>
+
+              <div class="form-panel" data-eq-panel="2">
+                <span class="eyebrow-mono">STEP 02 / 05 · ESTIMATED INVESTMENT</span>
+                <div class="choice-grid">
+                  <button type="button" class="choice-btn" data-eq-budget="$1,000 – $3,000">$1,000 – $3,000</button>
+                  <button type="button" class="choice-btn is-selected" data-eq-budget="$3,000 – $7,500">$3,000 – $7,500</button>
+                  <button type="button" class="choice-btn" data-eq-budget="$7,500 – $15,000">$7,500 – $15,000</button>
+                  <button type="button" class="choice-btn" data-eq-budget="$15,000+">$15,000+</button>
+                </div>
+                <div class="step-controls">
+                  <button type="button" class="btn btn--ghost btn--sm" data-eq-prev="1">&larr; Back</button>
+                  <button type="button" class="btn btn--primary btn--sm" data-eq-next="3">Next: Timeline &rarr;</button>
+                </div>
+              </div>
+
+              <div class="form-panel" data-eq-panel="3">
+                <span class="eyebrow-mono">STEP 03 / 05 · TARGET TIMELINE</span>
+                <div class="choice-grid">
+                  <button type="button" class="choice-btn" data-eq-timeline="2 – 3 Weeks">2 – 3 Weeks</button>
+                  <button type="button" class="choice-btn is-selected" data-eq-timeline="4 – 6 Weeks">4 – 6 Weeks</button>
+                  <button type="button" class="choice-btn" data-eq-timeline="2 – 3 Months">2 – 3 Months</button>
+                  <button type="button" class="choice-btn" data-eq-timeline="Flexible">Flexible</button>
+                </div>
+                <div class="step-controls">
+                  <button type="button" class="btn btn--ghost btn--sm" data-eq-prev="2">&larr; Back</button>
+                  <button type="button" class="btn btn--primary btn--sm" data-eq-next="4">Next: Project Scope &rarr;</button>
+                </div>
+              </div>
+
+              <div class="form-panel" data-eq-panel="4">
+                <span class="eyebrow-mono">STEP 04 / 05 · PROJECT GOALS &amp; SYSTEMS</span>
+                <div class="field-box">
+                  <label for="eq-description">Outline what you want built or connected</label>
+                  <textarea id="eq-description" placeholder="Example: We want a custom 3D website wired into Razorpay checkout, CRM records, and automated WhatsApp confirmations."></textarea>
+                </div>
+                <div class="step-controls">
+                  <button type="button" class="btn btn--ghost btn--sm" data-eq-prev="3">&larr; Back</button>
+                  <button type="button" class="btn btn--primary btn--sm" data-eq-next="5">Next: Contact Details &rarr;</button>
+                </div>
+              </div>
+
+              <div class="form-panel" data-eq-panel="5">
+                <span class="eyebrow-mono">STEP 05 / 05 · YOUR DETAILS</span>
+                <div class="field-grid">
+                  <div class="field-box">
+                    <label for="eq-name">Your Name</label>
+                    <input id="eq-name" type="text" required placeholder="Full name">
+                  </div>
+                  <div class="field-box">
+                    <label for="eq-phone">WhatsApp / Phone (Optional)</label>
+                    <input id="eq-phone" type="tel" placeholder="Optional phone number">
+                  </div>
+                  <div class="field-box field-box--full">
+                    <label for="eq-email">Work Email</label>
+                    <input id="eq-email" type="email" required placeholder="you@company.example">
+                  </div>
+                </div>
+                <div class="step-controls">
+                  <button type="button" class="btn btn--ghost btn--sm" data-eq-prev="4">&larr; Back</button>
+                  <button type="submit" class="btn btn--primary btn--sm">Prepare Project Brief</button>
+                </div>
+              </div>
+
+              <p class="form-error" id="eq-error" role="alert"></p>
+            </form>
+
+            <div class="enquiry-summary-box" id="eq-summary-box" role="status" aria-live="polite">
+              <span class="eyebrow-mono" style="color:#38bdf8">BRIEF PREPARED LOCALLY</span>
+              <p>Choose how you want to send your structured brief (static frontend mode—no server submission):</p>
+              <pre class="mini-console" id="eq-summary-text"></pre>
+              <div class="summary-actions">
+                <a class="btn btn--primary btn--sm" id="eq-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+                <a class="btn btn--ghost btn--sm" id="eq-mailto" href="mailto:hello@twinfold.example">Send via Email</a>
+                <button type="button" class="btn btn--ghost btn--sm" id="eq-copy">Copy Brief</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ==================================================================
-       SECTION 12 — FOOTER
+       SECTION 10 — EDITORIAL FOOTER
        ================================================================== -->
   <footer class="footer">
     <div class="wrap">
-      <div class="footer__grid">
+      <div class="footer__top">
         <div>
-          <a class="nav__logo" href="#top" style="margin-bottom:12px">
-            <span class="brand-core" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+          <a class="nav__logo" href="#top">
+            <span class="nav__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 22 7.5 22 16.5 12 22 2 16.5 2 7.5 12 2"/>
               </svg>
             </span>
-            Twinfold
+            <span class="nav__brand">Twinfold Studio</span>
           </a>
-          <p style="margin:0;font-size:14px;max-width:34ch">Digital engineering studio building custom websites, 3D web experiences, payment systems, and business automation.</p>
+          <p class="footer__tagline">Digital experiences and intelligent systems that connect businesses, simplify operations and accelerate growth.</p>
         </div>
 
-        <div>
-          <h4>Services</h4>
-          <ul>
-            <li><a href="#services">Website Development</a></li>
-            <li><a href="#services">Smart Forms &amp; Workflows</a></li>
-            <li><a href="#services">Payment Gateways</a></li>
-            <li><a href="#services">API &amp; Messaging Integrations</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#playground">Integration Playground</a></li>
-            <li><a href="#story">Ecosystem Architecture</a></li>
-            <li><a href="#work">Selected Projects</a></li>
-            <li><a href="#process">Our Process</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:hello@twinfold.example">Email Studio</a></li>
-            <li><a href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a></li>
-            <li><a href="#enquiry">Start a Project</a></li>
-          </ul>
+        <div class="footer__cols">
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#work">Our Work</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ecosystem</h4>
+            <ul>
+              <li><a href="#story">Connected System</a></li>
+              <li><a href="#ecosystem">Live Workflow Lab</a></li>
+              <li><a href="#enquiry-form">Project Builder</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:hello@twinfold.example">hello@twinfold.example</a></li>
+              <li><a href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a></li>
+              <li><a href="https://github.com/suprithgowda19/website-development" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="footer__bottom">
         <span>&copy; 2026 Twinfold Studio &middot; <a href="#" data-legal="privacy">Privacy Policy</a> &middot; <a href="#" data-legal="terms">Terms</a></span>
-        <span>Photographs via Unsplash and Wikimedia Commons &middot; <a href="#top">Back to top &uarr;</a></span>
+        <span>Visual demonstrations labeled clearly · Studio portfolio renders · <a href="#top">Back to top &uarr;</a></span>
       </div>
     </div>
   </footer>
@@ -993,16 +906,16 @@ Payments &amp; Messages: Safe demo preview only</pre>
   <!-- Case Study & Legal Modal -->
   <div class="modal-backdrop" id="info-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
-        <h3 id="modal-title" style="margin:0;font-family:var(--font-display)">Details</h3>
-        <button type="button" class="btn btn--secondary btn--sm" id="modal-close">Close</button>
+      <div class="modal-panel__head">
+        <h3 id="modal-title">Details</h3>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close">Close</button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
 
-  <script src="./js/motion.min.js?v=cdu20"></script>
-  <script type="module" src="./js/motion-scroll.js?v=cdu20"></script>
-  <script type="module" src="./js/interactive.js?v=cdu20"></script>
+  <script src="./js/motion.min.js?v=twf3"></script>
+  <script type="module" src="./js/motion-scroll.js?v=twf3"></script>
+  <script type="module" src="./js/interactive.js?v=twf3"></script>
 </body>
 </html>
