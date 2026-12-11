@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-// Architectural Obsidian-Chrome Ring, Liquid Core & Volumetric Chiaroscuro Shader (#top)
+// Twinfold Signature Hero Sculpture: Two Physically Interlocked Metallic Forms + Fold Light Plane
 export function initHeroSculpture(canvas, heroEl) {
   if (!canvas || !heroEl) return null;
 
@@ -22,9 +22,9 @@ export function initHeroSculpture(canvas, heroEl) {
     return null;
   }
 
-  const maxDpr = isCompact ? 1.3 : 1.75;
+  const maxDpr = isCompact ? 1.35 : 1.75;
   const camera = new THREE.PerspectiveCamera(34, heroEl.clientWidth / Math.max(1, heroEl.clientHeight), 0.1, 60);
-  camera.position.set(0, 0, 9.2);
+  camera.position.set(0, 0, 9.4);
 
   const updateSize = () => {
     const w = Math.max(1, heroEl.clientWidth);
@@ -37,7 +37,7 @@ export function initHeroSculpture(canvas, heroEl) {
   updateSize();
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.36;
+  renderer.toneMappingExposure = 1.34;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -45,24 +45,24 @@ export function initHeroSculpture(canvas, heroEl) {
   const scene = new THREE.Scene();
   scene.environment = envTex;
 
-  // Dramatic Gallery Chiaroscuro Lighting
-  scene.add(new THREE.HemisphereLight(0xf6f5f1, 0x040406, 0.28));
+  // Sculptural Chiaroscuro Studio Lighting
+  scene.add(new THREE.HemisphereLight(0xf6f5f1, 0x040406, 0.32));
 
-  const crispTopLight = new THREE.DirectionalLight(0xffffff, 2.8);
-  crispTopLight.position.set(4.5, 7.2, 5.0);
+  const crispTopLight = new THREE.DirectionalLight(0xffffff, 2.6);
+  crispTopLight.position.set(4.5, 7.2, 5.2);
 
-  const warmKeyLight = new THREE.PointLight(0xf2b872, 24, 26);
-  warmKeyLight.position.set(4.6, 2.2, 4.2);
+  const warmKeyLight = new THREE.PointLight(0xf2b872, 26, 26);
+  warmKeyLight.position.set(4.4, 2.2, 4.4);
 
-  const champagneUnder = new THREE.PointLight(0xd4a359, 14, 22);
-  champagneUnder.position.set(1.2, -3.8, 3.0);
+  const champagneUnder = new THREE.PointLight(0xd4a359, 16, 22);
+  champagneUnder.position.set(0.8, -3.6, 3.2);
 
-  const coolRimLight = new THREE.DirectionalLight(0xbdd0f8, 1.85);
+  const coolRimLight = new THREE.DirectionalLight(0xbdd0f8, 2.0);
   coolRimLight.position.set(-6.5, 4.0, -3.5);
 
   scene.add(crispTopLight, warmKeyLight, champagneUnder, coolRimLight);
 
-  // Subtle Diagonal Volumetric Light Shaft Shader (Chiaroscuro atmosphere)
+  // Subtle Volumetric Fold Light Beam along the Interlocking Axis
   const rayUniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
@@ -86,90 +86,77 @@ export function initHeroSculpture(canvas, heroEl) {
       void main() {
         vec2 uv = vUv;
         float diag = uv.x * 0.72 + uv.y * 0.56;
-        float beam1 = exp(-pow((diag - 0.76 + sin(uTime * 0.25) * 0.025) * 6.5, 2.0));
-        float beam2 = exp(-pow((diag - 0.94) * 9.5, 2.0)) * 0.65;
-        float beam3 = exp(-pow((diag - 0.58) * 8.0, 2.0)) * 0.4;
+        float beam1 = exp(-pow((diag - 0.76 + sin(uTime * 0.25) * 0.02) * 6.5, 2.0));
+        float beam2 = exp(-pow((diag - 0.94) * 9.5, 2.0)) * 0.55;
         float edgeFade = smoothstep(0.0, 0.26, uv.x) * smoothstep(0.0, 0.3, uv.y) * smoothstep(1.0, 0.62, uv.y);
-        float intensity = (beam1 + beam2 + beam3) * edgeFade * (0.28 - uScroll * 0.14);
-        vec3 col = mix(vec3(0.92, 0.93, 0.97), vec3(0.92, 0.76, 0.52), uv.x * 0.42);
+        float intensity = (beam1 + beam2) * edgeFade * (0.24 - uScroll * 0.12);
+        vec3 col = mix(vec3(0.92, 0.93, 0.97), vec3(0.92, 0.76, 0.52), uv.x * 0.45);
         gl_FragColor = vec4(col, max(0.0, intensity));
       }
     `,
   });
   const rayPlane = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), rayMat);
-  rayPlane.position.set(1.6, 0.9, -3.2);
+  rayPlane.position.set(1.5, 0.9, -3.4);
   scene.add(rayPlane);
 
+  // Spatial Placement: Upper canvas on Tablet/Phone so hero copy reads sharply on clean obsidian
   const rig = new THREE.Group();
   const basePos = isPhone
-    ? new THREE.Vector3(0.45, -1.05, -1.4)
+    ? new THREE.Vector3(0.08, 1.38, -1.35)
     : isCompact
-      ? new THREE.Vector3(1.0, 0.95, -1.1)
-      : new THREE.Vector3(2.15, 0.02, -0.4);
+      ? new THREE.Vector3(0.55, 1.15, -1.2)
+      : new THREE.Vector3(2.15, 0.08, -0.35);
   rig.position.copy(basePos);
-  rig.scale.setScalar(isPhone ? 0.56 : isCompact ? 0.74 : 1.05);
+  rig.scale.setScalar(isPhone ? 0.56 : isCompact ? 0.72 : 1.06);
   scene.add(rig);
 
-  // Primary Obsidian-Chrome Architectural Ring (tilted spatial frame)
-  const outerRingMat = new THREE.MeshPhysicalMaterial({
-    color: '#1b1d22',
+  // Centered Clasp Container for the Two Physically Chained Rings
+  const twinfoldClasp = new THREE.Group();
+  twinfoldClasp.rotation.set(0.32, -0.38, 0.18);
+  rig.add(twinfoldClasp);
+
+  // Form I: Dark Obsidian-Chrome Iridescent Structural Ribbon Ring
+  const obsidianChromeMat = new THREE.MeshPhysicalMaterial({
+    color: '#1f2229',
     metalness: 0.99,
-    roughness: 0.042,
+    roughness: 0.045,
     clearcoat: 1,
     clearcoatRoughness: 0.02,
+    iridescence: 0.36,
+    iridescenceIOR: 1.38,
     envMapIntensity: 2.9,
   });
-  const outerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(2.05, 0.14, isPhone ? 24 : 40, isPhone ? 96 : 160),
-    outerRingMat
+  const ringObsidian = new THREE.Mesh(
+    new THREE.TorusGeometry(1.65, 0.22, isPhone ? 28 : 48, isPhone ? 110 : 200),
+    obsidianChromeMat
   );
-  outerRing.rotation.set(0.95, -0.52, 0.32);
-  rig.add(outerRing);
+  ringObsidian.position.set(-0.46, 0, 0);
+  twinfoldClasp.add(ringObsidian);
 
-  // Inner Liquid Obsidian-Metal Core with indexed geometry for mirror-smooth normals
-  const coreGeo = isPhone
-    ? new THREE.SphereGeometry(0.96, 64, 64)
-    : new THREE.SphereGeometry(1.02, 96, 96);
-  const posAttr = coreGeo.attributes.position;
-  const normAttr = coreGeo.attributes.normal;
-  const basePositions = new Float32Array(posAttr.array.length);
-  const baseNormals = new Float32Array(normAttr.array.length);
-  basePositions.set(posAttr.array);
-  baseNormals.set(normAttr.array);
-
-  const coreMat = new THREE.MeshPhysicalMaterial({
-    color: '#23262e',
-    metalness: 0.98,
-    roughness: 0.052,
-    clearcoat: 1,
-    clearcoatRoughness: 0.025,
-    envMapIntensity: 2.7,
-  });
-  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-  rig.add(coreMesh);
-
-  // Razor-thin Champagne Gold Calibration Filament + 3 Orbital Data Satellites
-  const arcA = new THREE.Mesh(
-    new THREE.TorusGeometry(2.58, 0.0055, 8, 140),
-    new THREE.MeshBasicMaterial({ color: '#d4a359', transparent: true, opacity: 0.48 })
-  );
-  arcA.rotation.set(-0.78, 0.54, 0.15);
-  rig.add(arcA);
-
-  const nodeGeo = new THREE.SphereGeometry(0.055, 16, 16);
-  const nodeMat = new THREE.MeshPhysicalMaterial({
-    color: '#ebd0a0',
-    metalness: 0.92,
+  // Form II: Burnished Champagne-Gold Architectural Ring Chained Cleanly Through Form I
+  const bronzeGoldMat = new THREE.MeshPhysicalMaterial({
+    color: '#d4a359',
+    metalness: 0.94,
     roughness: 0.14,
-    emissive: '#593b14',
-    emissiveIntensity: 0.55,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 2.5,
   });
-  for (let i = 0; i < 3; i++) {
-    const sat = new THREE.Mesh(nodeGeo, nodeMat);
-    const angle = (i / 3) * Math.PI * 2 + 0.4;
-    sat.position.set(Math.cos(angle) * 2.58, Math.sin(angle) * 2.58, 0);
-    arcA.add(sat);
-  }
+  const ringGold = new THREE.Mesh(
+    new THREE.TorusGeometry(1.42, 0.16, isPhone ? 24 : 42, isPhone ? 96 : 180),
+    bronzeGoldMat
+  );
+  ringGold.position.set(0.47, 0, 0);
+  ringGold.rotation.set(Math.PI * 0.5, 0.18, 0.24);
+  twinfoldClasp.add(ringGold);
+
+  // Hairline Perimeter Orbital Trace Framing the Clasp
+  const orbitHalo = new THREE.Mesh(
+    new THREE.TorusGeometry(2.62, 0.005, 8, 150),
+    new THREE.MeshBasicMaterial({ color: '#ebd0a0', transparent: true, opacity: 0.26 })
+  );
+  orbitHalo.rotation.set(-0.72, 0.45, 0);
+  rig.add(orbitHalo);
 
   let scrollProgress = 0;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -209,38 +196,20 @@ export function initHeroSculpture(canvas, heroEl) {
     rayUniforms.uTime.value = t;
     rayUniforms.uScroll.value = scrollProgress;
 
-    camera.position.x = pointer.x * 1.15;
-    camera.position.y = -pointer.y * 0.72 - scrollProgress * 0.9;
-    camera.position.z = 9.2 - scrollProgress * 2.1;
-    camera.lookAt(isCompact ? 0 : 0.45 * (1 - scrollProgress * 0.5), 0.02, 0);
+    camera.position.x = pointer.x * 1.1;
+    camera.position.y = -pointer.y * 0.72 - scrollProgress * 0.85;
+    camera.position.z = 9.4 - scrollProgress * 2.0;
+    camera.lookAt(isCompact ? 0 : 0.42 * (1 - scrollProgress * 0.45), 0.04, 0);
 
     if (!reduceMotion) {
-      const count = posAttr.count;
-      for (let i = 0; i < count; i++) {
-        const ix = i * 3;
-        const bx = basePositions[ix];
-        const by = basePositions[ix + 1];
-        const bz = basePositions[ix + 2];
-        const nx = baseNormals[ix];
-        const ny = baseNormals[ix + 1];
-        const nz = baseNormals[ix + 2];
-        const swell =
-          Math.sin(bx * 2.4 + t * 0.82) * 0.11 +
-          Math.cos(by * 2.1 - t * 0.65) * Math.sin(bz * 2.2 + t * 0.5) * 0.09;
-        posAttr.array[ix] = bx + nx * swell;
-        posAttr.array[ix + 1] = by + ny * swell;
-        posAttr.array[ix + 2] = bz + nz * swell;
-      }
-      posAttr.needsUpdate = true;
-      coreGeo.computeVertexNormals();
-
-      outerRing.rotation.z += dt * 0.08;
-      outerRing.rotation.x = 0.95 + pointer.y * 0.28 + scrollProgress * 0.45;
-      outerRing.rotation.y = -0.52 + pointer.x * 0.36 + scrollProgress * 0.55;
-      coreMesh.rotation.y += dt * 0.14;
-      rig.rotation.y = pointer.x * 0.3 + scrollProgress * 0.35;
-      rig.position.y = basePos.y + Math.sin(t * 0.68) * 0.06;
-      arcA.rotation.z -= dt * 0.075;
+      // Counter-poised breathing motion preserving non-clipping interlock clearance
+      twinfoldClasp.rotation.y = -0.38 + pointer.x * 0.42 + scrollProgress * 0.72 + Math.sin(t * 0.38) * 0.14;
+      twinfoldClasp.rotation.x = 0.32 + pointer.y * 0.28 + scrollProgress * 0.34 + Math.cos(t * 0.32) * 0.1;
+      twinfoldClasp.rotation.z = 0.18 + dt * 0 + Math.sin(t * 0.28) * 0.08;
+      ringObsidian.rotation.z += dt * 0.09;
+      ringGold.rotation.z -= dt * 0.12;
+      rig.position.y = basePos.y + Math.sin(t * 0.7) * 0.06;
+      orbitHalo.rotation.z += dt * 0.045;
     }
 
     renderer.render(scene, camera);

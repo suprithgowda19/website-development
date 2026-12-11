@@ -1,7 +1,7 @@
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm';
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
 import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js';
-import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux6';
+import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux8';
 
 (function initMotionAndScroll() {
   const reduceMotion = Boolean(window.__reduceMotion || document.documentElement.dataset.motion === 'reduced');

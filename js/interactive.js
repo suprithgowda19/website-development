@@ -22,6 +22,7 @@
   const stageCode = document.getElementById('exp-stage-code');
   const stageTitle = document.getElementById('exp-stage-title');
   const stageGhost = document.getElementById('exp-stage-ghost');
+  const stageBar = document.getElementById('exp-stage-bar');
   const stageViewport = document.getElementById('exp-stage-viewport');
   const stageSummary = document.getElementById('exp-stage-summary');
   const svcRows = Array.from(document.querySelectorAll('[data-svc]'));
@@ -231,9 +232,18 @@
     });
     if (stageCode) stageCode.textContent = cap.code;
     if (stageGhost) stageGhost.textContent = cap.code.slice(0, 2);
+    if (stageBar) {
+      const idx = Number(cap.code.slice(0, 2)) || 1;
+      stageBar.style.width = `${((idx / 7) * 100).toFixed(1)}%`;
+    }
     if (stageTitle) stageTitle.textContent = cap.title;
     if (stageSummary) stageSummary.textContent = cap.summary;
-    if (stageViewport) cap.render(stageViewport);
+    if (stageViewport) {
+      stageViewport.classList.remove('is-switching');
+      void stageViewport.offsetWidth;
+      stageViewport.classList.add('is-switching');
+      cap.render(stageViewport);
+    }
   }
 
   svcRows.forEach((row) => {

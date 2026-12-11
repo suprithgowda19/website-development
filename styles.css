@@ -320,15 +320,11 @@ textarea {
   white-space: nowrap;
 }
 .nav__mark {
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--gold);
+  width: 28px;
+  height: 28px;
   color: var(--gold);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
 }
 
 .nav__descriptor {
@@ -745,11 +741,33 @@ textarea {
 .exp-stage {
   position: sticky;
   top: 94px;
-  border-top: 1px solid var(--gold);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: 1px solid var(--line-dark);
-  background: radial-gradient(circle at 88% 12%, rgba(212, 163, 89, 0.06) 0%, transparent 58%);
+  background: radial-gradient(circle at 88% 12%, rgba(212, 163, 89, 0.07) 0%, transparent 58%);
   padding: clamp(24px, 3vw, 34px) 0;
   overflow: hidden;
+}
+.exp-stage__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.exp-stage__progress span {
+  display: block;
+  height: 100%;
+  width: 14.3%;
+  background: var(--gold);
+  transition: width 420ms var(--ease);
+}
+.exp-stage__viewport.is-switching {
+  animation: stageSwap 320ms var(--ease);
+}
+@keyframes stageSwap {
+  0% { opacity: 0.35; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 .exp-stage__ghost-num {
   position: absolute;
@@ -984,26 +1002,18 @@ textarea {
   gap: clamp(72px, 9.5vw, 136px);
 }
 
-/* Layout 01 — Editorial Typographic Overlap across Frame Top */
-.gallery-item--overlap {
-  position: relative;
-}
+/* Layout 01 — Full-Bleed Dominant Architecture + Clean Editorial Title */
 .gallery-item__overlap-head {
   position: relative;
-  display: inline-block;
-  z-index: 2;
-  background: var(--bg-paper);
-  padding: 6px clamp(20px, 3vw, 40px) clamp(12px, 1.8vw, 20px) 0;
-  margin-bottom: clamp(-26px, -3vw, -44px);
-  pointer-events: none;
+  margin-bottom: 18px;
 }
 .overlap-title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 4.6vw, 64px);
+  font-size: clamp(32px, 4.8vw, 66px);
   line-height: 0.96;
   font-weight: 500;
   letter-spacing: -0.04em;
-  margin: 8px 0 0;
+  margin: 0;
   color: var(--ink-dark);
 }
 .overlap-title em {
@@ -1052,6 +1062,7 @@ textarea {
   overflow: hidden;
   border-radius: 4px;
   background: #141417;
+  border: 1px solid rgba(16, 16, 18, 0.08);
   aspect-ratio: 16 / 9;
 }
 .gallery-item--tall .gallery-item__media { aspect-ratio: 4 / 3; }
@@ -1060,7 +1071,8 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 800ms var(--ease-cinematic);
+  filter: contrast(1.03) saturate(0.95);
+  transition: transform 850ms var(--ease-cinematic);
 }
 .gallery-item:hover .gallery-item__media img {
   transform: scale(1.03);
@@ -1577,9 +1589,9 @@ textarea {
 }
 
 @media (max-width: 768px) {
-  .hero { padding: 112px 0 32px; }
+  .hero { padding: 108px 0 30px; }
   .hero__scrim {
-    background: linear-gradient(180deg, rgba(5, 5, 7, 0.85) 0%, rgba(5, 5, 7, 0.7) 50%, rgba(5, 5, 7, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(5, 5, 7, 0.22) 0%, rgba(5, 5, 7, 0.56) 44%, rgba(5, 5, 7, 0.96) 100%);
   }
   .hero__row { white-space: normal; }
   .hero__title { font-size: clamp(38px, 10.5vw, 56px); }
