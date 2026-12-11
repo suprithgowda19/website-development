@@ -1,5 +1,5 @@
-(function initTwinfoldInteractions() {
-  // 1. Mobile Full-Screen Navigation Drawer
+(function initTwinfoldStudio() {
+  // 1. Mobile Full-Screen Editorial Drawer
   const navToggle = document.querySelector('.nav__toggle');
   const drawer = document.getElementById('mobile-drawer');
   const setDrawer = (open) => {
@@ -9,180 +9,228 @@
     drawer.setAttribute('aria-hidden', String(!open));
   };
   if (navToggle && drawer) {
-    navToggle.addEventListener('click', () => {
-      setDrawer(!drawer.classList.contains('is-open'));
-    });
-    drawer.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => setDrawer(false));
-    });
+    navToggle.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-open')));
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false);
     });
   }
 
   // =========================================================================
-  // 2. Section 04: 7 Bespoke Capability Demonstrations
+  // 2. Section 03: Consolidated Experimental Services Stage (7 Capabilities)
   // =========================================================================
+  const stageCode = document.getElementById('exp-stage-code');
+  const stageTitle = document.getElementById('exp-stage-title');
+  const stageViewport = document.getElementById('exp-stage-viewport');
+  const stageSummary = document.getElementById('exp-stage-summary');
+  const svcRows = Array.from(document.querySelectorAll('[data-svc]'));
 
-  // 01. Website Development — Progressive Assembly Stages
-  const siteAssembler = document.getElementById('site-assembler');
-  const webBadge = document.getElementById('web-build-badge');
-  const WEB_LABELS = {
-    1: 'STAGE 01 · STRUCTURE',
-    2: 'STAGE 02 · BRAND TYPOGRAPHY',
-    3: 'STAGE 03 · CONNECTED & LIVE',
+  const CAPABILITIES = {
+    website: {
+      code: 'CAPABILITY 01 / 07',
+      title: 'Website Development',
+      summary: 'Editorial web architecture progressively assembling clean structure, responsive typography, and custom interactive motion.',
+      render(root) {
+        let step = 2;
+        const draw = () => {
+          root.innerHTML = `
+            <div class="stage-tabs">
+              <button type="button" class="stage-tab ${step === 1 ? 'is-active' : ''}" data-ws="1">1. Structure</button>
+              <button type="button" class="stage-tab ${step === 2 ? 'is-active' : ''}" data-ws="2">2. Typography</button>
+              <button type="button" class="stage-tab ${step === 3 ? 'is-active' : ''}" data-ws="3">3. Connected Live</button>
+            </div>
+            <div class="stage-wireframe">
+              <div class="sw-bar" style="width:${step === 1 ? '45%' : '82%'};background:${step >= 2 ? 'var(--ink-light)' : ''}"></div>
+              <div class="sw-bar" style="width:${step >= 2 ? '58%' : '35%'}"></div>
+              <div class="sw-grid">
+                <div class="sw-box ${step >= 2 ? 'is-lit' : ''}">${step === 1 ? 'GRID FRAME' : step === 2 ? 'TYPOGRAPHY SYSTEM' : 'LIVE STOREFRONT READY'}</div>
+                <div class="sw-box ${step === 3 ? 'is-lit' : ''}">${step === 3 ? '3D CORE ACTIVE' : 'MEDIA SLOT'}</div>
+              </div>
+            </div>`;
+          root.querySelectorAll('[data-ws]').forEach((b) => {
+            b.addEventListener('click', () => {
+              step = Number(b.getAttribute('data-ws'));
+              draw();
+            });
+          });
+        };
+        draw();
+      },
+    },
+    payments: {
+      code: 'CAPABILITY 02 / 07',
+      title: 'Payment Integration',
+      summary: 'Seamless checkout orchestration across Razorpay, PayU, Stripe, PayPal, and UPI with instant receipt dispatch.',
+      render(root) {
+        let stage = 0;
+        const labels = ['Idle — Test ₹24,000 Demo Flow', 'Authorizing Payment Token...', '✓ Settled ₹24,000 · Receipt Ready (Simulated)'];
+        const draw = () => {
+          root.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:22px;font-weight:500">&#8377;24,000</strong>
+              <button type="button" class="btn btn--gold btn--sm" id="exp-pay-run">${stage === 1 ? 'Settling...' : 'Run Payment'}</button>
+            </div>
+            <div class="stage-rail">
+              <span class="sr-node is-on">UPI / Card</span>
+              <span class="sr-wire"></span>
+              <span class="sr-node ${stage >= 1 ? 'is-on' : ''}">Gateway</span>
+              <span class="sr-wire"></span>
+              <span class="sr-node ${stage === 2 ? 'is-on' : ''}">Settled</span>
+            </div>
+            <span class="mono-label" style="color:${stage === 2 ? 'var(--gold-bright)' : 'var(--ink-light-muted)'}">${labels[stage]}</span>`;
+          const btn = root.querySelector('#exp-pay-run');
+          if (btn) {
+            btn.addEventListener('click', () => {
+              stage = 1;
+              draw();
+              setTimeout(() => { stage = 2; draw(); }, 580);
+            });
+          }
+        };
+        draw();
+      },
+    },
+    forms: {
+      code: 'CAPABILITY 03 / 07',
+      title: 'Dynamic Forms',
+      summary: 'Interactive intake wizards, conditional pricing inputs, and validation pipelines converting input into clean business records.',
+      render(root) {
+        root.innerHTML = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input class="stage-input" id="exp-fm-name" type="text" value="Aarav Nair" aria-label="Demo client name">
+            <select class="stage-input" id="exp-fm-type" aria-label="Demo project type">
+              <option>Custom Site + Payments</option>
+              <option>Automation Workflow</option>
+              <option>Operations Portal</option>
+            </select>
+          </div>
+          <div class="stage-record" id="exp-fm-out"></div>`;
+        const nameEl = root.querySelector('#exp-fm-name');
+        const typeEl = root.querySelector('#exp-fm-type');
+        const outEl = root.querySelector('#exp-fm-out');
+        const sync = () => {
+          const val = nameEl.value.trim();
+          outEl.textContent = `Client: ${val || '—'} · Track: ${typeEl.value} · Status: ${val.length >= 2 ? 'Verified Record ✓' : 'Min 2 chars required'}`;
+        };
+        nameEl.addEventListener('input', sync);
+        typeEl.addEventListener('change', sync);
+        sync();
+      },
+    },
+    apis: {
+      code: 'CAPABILITY 04 / 07',
+      title: 'API Integrations',
+      summary: 'Connect storefronts directly to CRMs, inventory ledgers, billing tools, and third-party services through clean event sync.',
+      render(root) {
+        let mode = 'order';
+        const draw = () => {
+          root.innerHTML = `
+            <div class="stage-tabs">
+              <button type="button" class="stage-tab ${mode === 'order' ? 'is-active' : ''}" data-ap="order">Order Event</button>
+              <button type="button" class="stage-tab ${mode === 'stock' ? 'is-active' : ''}" data-ap="stock">Stock Delta</button>
+            </div>
+            <div class="stage-rail">
+              <span class="sr-node is-on">Website</span>
+              <span class="sr-wire"></span>
+              <span class="sr-node is-on">API Bridge</span>
+              <span class="sr-wire"></span>
+              <span class="sr-node is-on">CRM &amp; ERP</span>
+            </div>
+            <span class="mono-label" style="color:var(--gold-bright)">${mode === 'order' ? '✓ Paid order record synchronized cleanly (Demo)' : '✓ Inventory count reconciled across storefronts (Demo)'}</span>`;
+          root.querySelectorAll('[data-ap]').forEach((b) => {
+            b.addEventListener('click', () => { mode = b.getAttribute('data-ap'); draw(); });
+          });
+        };
+        draw();
+      },
+    },
+    comms: {
+      code: 'CAPABILITY 05 / 07',
+      title: 'Communication Integration',
+      summary: 'Unified WhatsApp confirmations, formatted email invoices, and team SMS lead alerts triggered automatically from one event.',
+      render(root) {
+        let ch = 'WhatsApp';
+        const copy = {
+          WhatsApp: '"Hi Aarav, your booking #TF-409 is confirmed. Payment link & schedule enclosed."',
+          Email: 'Subject: Booking Confirmation & Tax Invoice #INV-209 · Status: Dispatched',
+          SMS: 'Studio Alert: Verified priority lead submitted on Website (Demo)',
+        };
+        const draw = () => {
+          root.innerHTML = `
+            <div class="stage-tabs">
+              ${['WhatsApp', 'Email', 'SMS'].map((k) => `<button type="button" class="stage-tab ${ch === k ? 'is-active' : ''}" data-ch="${k}">${k}</button>`).join('')}
+            </div>
+            <div class="stage-record">${copy[ch]}</div>`;
+          root.querySelectorAll('[data-ch]').forEach((b) => {
+            b.addEventListener('click', () => { ch = b.getAttribute('data-ch'); draw(); });
+          });
+        };
+        draw();
+      },
+    },
+    automation: {
+      code: 'CAPABILITY 06 / 07',
+      title: 'Business Automation',
+      summary: 'Collapse manual CSV exports, delayed follow-ups, and fragmented spreadsheets into streamlined hands-free pipelines.',
+      render(root) {
+        let auto = true;
+        const draw = () => {
+          root.innerHTML = `
+            <div class="stage-tabs">
+              <button type="button" class="stage-tab ${!auto ? 'is-active' : ''}" data-au="0">Manual Tasks</button>
+              <button type="button" class="stage-tab ${auto ? 'is-active' : ''}" data-au="1">Automated Flow</button>
+            </div>
+            <div class="stage-record">${auto ? 'Form Capture → CRM Sync → Payment Link → WhatsApp Receipt (0 Manual Touchpoints)' : 'Manual Spreadsheet Copy · Delayed Email · Missed Reminder · Separate Billing'}</div>`;
+          root.querySelectorAll('[data-au]').forEach((b) => {
+            b.addEventListener('click', () => { auto = b.getAttribute('data-au') === '1'; draw(); });
+          });
+        };
+        draw();
+      },
+    },
+    apps: {
+      code: 'CAPABILITY 07 / 07',
+      title: 'Custom Applications',
+      summary: 'Tailor-made client portals, operations dashboards, booking consoles, and geospatial service trackers designed around your team.',
+      render(root) {
+        let tab = 'ops';
+        const draw = () => {
+          root.innerHTML = `
+            <div class="stage-tabs">
+              <button type="button" class="stage-tab ${tab === 'ops' ? 'is-active' : ''}" data-apv="ops">Operations View</button>
+              <button type="button" class="stage-tab ${tab === 'geo' ? 'is-active' : ''}" data-apv="geo">Service Zones</button>
+            </div>
+            <div class="stage-record">${tab === 'ops' ? 'Active Portals: 3 · Sync Latency: Real-Time · Role Permissions: Enforced' : 'Coverage Rules: 18 Regions Mapped · Auto-Dispatch: Active'}</div>`;
+          root.querySelectorAll('[data-apv]').forEach((b) => {
+            b.addEventListener('click', () => { tab = b.getAttribute('data-apv'); draw(); });
+          });
+        };
+        draw();
+      },
+    },
   };
-  document.querySelectorAll('[data-web-step]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const step = btn.getAttribute('data-web-step');
-      document.querySelectorAll('[data-web-step]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      if (siteAssembler) siteAssembler.setAttribute('data-build-step', step);
-      if (webBadge) webBadge.textContent = WEB_LABELS[step] || WEB_LABELS[1];
+
+  function selectService(key) {
+    const cap = CAPABILITIES[key] || CAPABILITIES.website;
+    svcRows.forEach((row) => {
+      const match = row.getAttribute('data-svc') === key;
+      row.classList.toggle('is-active', match);
+      row.setAttribute('aria-selected', String(match));
     });
-  });
-
-  // 02. Payment Integration — Animated Checkout Rail Simulation
-  const payBtn = document.getElementById('pay-rail-btn');
-  const payStatus = document.getElementById('pay-rail-status');
-  const spark1 = document.getElementById('pay-spark-1');
-  const spark2 = document.getElementById('pay-spark-2');
-  const payNodes = Array.from(document.querySelectorAll('[data-pay-node]'));
-  let payBusy = false;
-
-  if (payBtn && payStatus) {
-    payBtn.addEventListener('click', () => {
-      if (payBusy) return;
-      payBusy = true;
-      payBtn.disabled = true;
-      payNodes.forEach((n, idx) => n.classList.toggle('is-done', idx === 0));
-      [spark1, spark2].forEach((s) => s && s.classList.remove('is-firing'));
-      void payBtn.offsetWidth;
-
-      payStatus.textContent = 'Step 1/2: Authorizing UPI / Card token...';
-      payStatus.style.color = '#38bdf8';
-      if (spark1) spark1.classList.add('is-firing');
-
-      setTimeout(() => {
-        if (payNodes[1]) payNodes[1].classList.add('is-done');
-        payStatus.textContent = 'Step 2/2: Settling ledger & generating receipt...';
-        if (spark2) spark2.classList.add('is-firing');
-      }, 520);
-
-      setTimeout(() => {
-        if (payNodes[2]) payNodes[2].classList.add('is-done');
-        payStatus.textContent = '✓ Settled ₹24,000 · Instant Receipt Triggered (Simulated)';
-        payStatus.style.color = '#22c55e';
-        payBtn.disabled = false;
-        payBusy = false;
-      }, 1060);
-    });
+    if (stageCode) stageCode.textContent = cap.code;
+    if (stageTitle) stageTitle.textContent = cap.title;
+    if (stageSummary) stageSummary.textContent = cap.summary;
+    if (stageViewport) cap.render(stageViewport);
   }
 
-  // 03. Dynamic Forms — Live Input-to-Record Transformer
-  const capName = document.getElementById('cap-form-name');
-  const capScope = document.getElementById('cap-form-scope');
-  const outClient = document.getElementById('out-client');
-  const outScope = document.getElementById('out-scope');
-  const outStatus = document.getElementById('out-status');
-  function syncFormTransform() {
-    if (!capName || !capScope) return;
-    const val = capName.value.trim();
-    const ok = val.length >= 2;
-    if (outClient) outClient.textContent = val || 'Waiting for name...';
-    if (outScope) outScope.textContent = capScope.value;
-    if (outStatus) {
-      outStatus.textContent = ok ? 'Verified · Priority Lead' : 'Needs min 2 characters';
-      outStatus.style.color = ok ? '#22c55e' : '#f37021';
-    }
-  }
-  if (capName && capScope) {
-    capName.addEventListener('input', syncFormTransform);
-    capScope.addEventListener('change', syncFormTransform);
-  }
-
-  // 04. API Integrations — Dual System Bridge Switcher
-  const apiLog = document.getElementById('api-bridge-log');
-  document.querySelectorAll('[data-api-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-api-mode]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const mode = btn.getAttribute('data-api-mode');
-      if (apiLog) {
-        apiLog.textContent =
-          mode === 'order'
-            ? '✓ Webhook simulated: Order synced to CRM & stock ledger'
-            : '✓ Stock delta published: Storefront inventory updated live';
-      }
-    });
+  svcRows.forEach((row) => {
+    row.addEventListener('click', () => selectService(row.getAttribute('data-svc')));
+    row.addEventListener('mouseenter', () => selectService(row.getAttribute('data-svc')));
   });
-
-  // 05. Communication Integration — Unified WhatsApp, Email & SMS Dispatcher
-  const commsBtn = document.getElementById('comms-dispatch-btn');
-  const commsLanes = Array.from(document.querySelectorAll('.comms-lane'));
-  let commsTimers = [];
-  if (commsBtn && commsLanes.length) {
-    commsBtn.addEventListener('click', () => {
-      commsTimers.forEach(clearTimeout);
-      commsTimers = [];
-      commsLanes.forEach((l) => l.classList.remove('is-active'));
-      commsLanes.forEach((lane, idx) => {
-        commsTimers.push(
-          setTimeout(() => {
-            lane.classList.add('is-active');
-          }, idx * 280)
-        );
-      });
-    });
-  }
-
-  // 06. Business Automation — Chaos to Clarity Transformation
-  const autoMorph = document.getElementById('auto-morph');
-  document.querySelectorAll('[data-auto-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-auto-mode]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      if (autoMorph) autoMorph.setAttribute('data-state', btn.getAttribute('data-auto-mode'));
-    });
-  });
-
-  // 07. Custom Applications — Executive Console View Switcher
-  const appBody = document.getElementById('app-console-body');
-  document.querySelectorAll('[data-app-view]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-app-view]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const view = btn.getAttribute('data-app-view');
-      if (!appBody) return;
-      if (view === 'ops') {
-        appBody.innerHTML = `
-          <div class="app-kpis">
-            <div><span>Active Pipelines</span><strong>14</strong></div>
-            <div><span>Sync Uptime</span><strong>99.9%</strong></div>
-            <div><span>Auto Replies</span><strong>Live</strong></div>
-          </div>
-          <svg class="app-sparkline" viewBox="0 0 320 64" aria-hidden="true">
-            <path d="M4 52 C42 48, 68 22, 108 32 C148 42, 184 12, 232 18 C268 22, 290 8, 316 10" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="316" cy="10" r="4" fill="#f37021"/>
-          </svg>`;
-      } else {
-        appBody.innerHTML = `
-          <div class="app-kpis">
-            <div><span>Service Zones</span><strong>18 Cities</strong></div>
-            <div><span>Dispatch Rule</span><strong>Auto-Geo</strong></div>
-            <div><span>Active Portals</span><strong>3 Teams</strong></div>
-          </div>
-          <svg class="app-sparkline" viewBox="0 0 320 64" aria-hidden="true">
-            <path d="M8 46 L78 24 L152 38 L224 14 L310 26" fill="none" stroke="#f37021" stroke-width="2.2" stroke-dasharray="5 4"/>
-            <circle cx="78" cy="24" r="4.5" fill="#38bdf8"/>
-            <circle cx="224" cy="14" r="4.5" fill="#22c55e"/>
-          </svg>`;
-      }
-    });
-  });
+  selectService('website');
 
   // =========================================================================
-  // 3. Section 05: Signature Interactive Ecosystem Lab
+  // 3. Section 05: Consolidated Interactive Ecosystem ("See everything work together.")
   // =========================================================================
   const ecoNodes = Array.from(document.querySelectorAll('.eco-node'));
   const ecoRunBtn = document.getElementById('eco-run-btn');
@@ -192,38 +240,14 @@
   const ecoLeadVal = document.getElementById('eco-lead-val');
   const ecoPayVal = document.getElementById('eco-pay-val');
   const ecoDashVal = document.getElementById('eco-dash-val');
+  const reactorLine = document.getElementById('reactor-progress-line');
 
   const ECO_STEPS = [
-    {
-      log: '[01] Customer submits project form -> Verified fields structured cleanly.',
-      lead: 'Pending creation...',
-      pay: 'Unpaid (Demo)',
-      dash: '1 Pending Input',
-    },
-    {
-      log: '[02] Lead #TF-409 created -> Client record & priority tag saved automatically.',
-      lead: 'Lead #TF-409 Created',
-      pay: 'Payment Link Ready',
-      dash: '2 Records Synced',
-    },
-    {
-      log: '[03] Payment processed -> ₹24,000 gateway simulation verified & authorized.',
-      lead: 'Lead #TF-409 Qualified',
-      pay: 'Paid · Verified (Demo)',
-      dash: 'Revenue Logged (Demo)',
-    },
-    {
-      log: '[04] Confirmation delivered -> WhatsApp receipt, Invoice Email & Team SMS dispatched.',
-      lead: 'Client Notified',
-      pay: 'Receipt Dispatched',
-      dash: '3 Messages Sent',
-    },
-    {
-      log: '[05] Dashboard updated -> Executive metrics & operations view reflect connected state.',
-      lead: 'Active Onboarding',
-      pay: 'Settled (Demo)',
-      dash: 'All Systems Synced ✓',
-    },
+    { log: '[01] Customer submits form -> Validated intent captured cleanly.', lead: 'Drafting #TF-409', pay: 'Pending', dash: '1 New Input' },
+    { log: '[02] Lead created -> CRM entry #TF-409 stored & routed.', lead: 'Lead #TF-409 Saved', pay: 'Checkout Ready', dash: 'Lead Active' },
+    { log: '[03] Payment processed -> Gateway verification settled (Demo).', lead: 'Lead #TF-409 Paid', pay: 'Settled (Demo)', dash: 'Revenue Logged' },
+    { log: '[04] Confirmation delivered -> WhatsApp, Email & Team SMS sent.', lead: 'Client Confirmed', pay: 'Receipt Sent', dash: '3 Dispatches Sent' },
+    { log: '[05] Dashboard updated -> Live metrics reflect unified completion.', lead: 'Onboarded ✓', pay: 'Verified (Demo)', dash: 'All Systems Connected ✓' },
   ];
 
   let ecoTimers = [];
@@ -233,33 +257,27 @@
     ecoTimers.forEach(clearTimeout);
     ecoTimers = [];
     ecoRunning = false;
-    ecoNodes.forEach((n) => {
-      n.classList.remove('is-running', 'is-done');
-      const st = n.querySelector('.eco-node__state');
-      if (st) st.textContent = 'standby';
-    });
-    if (ecoProg) ecoProg.textContent = 'Stage 0 / 5 Ready';
-    if (ecoLog) ecoLog.innerHTML = 'Click <strong>Trigger Workflow</strong> above or tap any stage to inspect live event payloads.';
-    if (ecoLeadVal) ecoLeadVal.textContent = 'Waiting for form...';
-    if (ecoPayVal) ecoPayVal.textContent = 'Unpaid (Demo)';
-    if (ecoDashVal) ecoDashVal.textContent = '0 Active Events';
+    ecoNodes.forEach((n) => n.classList.remove('is-running', 'is-done'));
+    if (reactorLine) reactorLine.style.strokeDashoffset = '840';
+    if (ecoProg) ecoProg.textContent = 'STANDBY · SIMULATED FLOW';
+    if (ecoLog) ecoLog.innerHTML = 'Press <strong>Run Connected Flow</strong> or click any stage to trace live data.';
+    if (ecoLeadVal) ecoLeadVal.textContent = 'Awaiting submission';
+    if (ecoPayVal) ecoPayVal.textContent = 'Pending';
+    if (ecoDashVal) ecoDashVal.textContent = 'Standby';
     if (ecoRunBtn) ecoRunBtn.disabled = false;
   }
 
   function applyEcoStep(idx) {
     ecoNodes.forEach((n, i) => {
       n.classList.remove('is-running');
-      const st = n.querySelector('.eco-node__state');
-      if (i <= idx) {
-        n.classList.add('is-done');
-        if (st) st.textContent = 'completed ✓';
-      } else {
-        n.classList.remove('is-done');
-        if (st) st.textContent = 'standby';
-      }
+      n.classList.toggle('is-done', i <= idx);
     });
+    if (reactorLine) {
+      const pct = (idx + 1) / ECO_STEPS.length;
+      reactorLine.style.strokeDashoffset = String(Math.round(840 * (1 - pct)));
+    }
     const info = ECO_STEPS[idx];
-    if (ecoProg) ecoProg.textContent = `Stage ${idx + 1} / 5 Complete`;
+    if (ecoProg) ecoProg.textContent = `STAGE 0${idx + 1} / 05 · CONNECTED`;
     if (ecoLog) ecoLog.textContent = info.log;
     if (ecoLeadVal) ecoLeadVal.textContent = info.lead;
     if (ecoPayVal) ecoPayVal.textContent = info.pay;
@@ -273,43 +291,28 @@
       ecoRunning = true;
       ecoRunBtn.disabled = true;
 
-      ECO_STEPS.forEach((step, idx) => {
-        const startAt = idx * 650;
-        ecoTimers.push(
-          setTimeout(() => {
-            const node = ecoNodes[idx];
-            if (node) {
-              node.classList.add('is-running');
-              const st = node.querySelector('.eco-node__state');
-              if (st) st.textContent = 'processing...';
-            }
-            if (ecoProg) ecoProg.textContent = `Running Stage ${idx + 1} / 5...`;
-          }, startAt)
-        );
-        ecoTimers.push(
-          setTimeout(() => {
-            applyEcoStep(idx);
-            if (idx === ECO_STEPS.length - 1) {
-              ecoRunning = false;
-              ecoRunBtn.disabled = false;
-            }
-          }, startAt + 480)
-        );
+      ECO_STEPS.forEach((_, idx) => {
+        const t0 = idx * 620;
+        ecoTimers.push(setTimeout(() => {
+          if (ecoNodes[idx]) ecoNodes[idx].classList.add('is-running');
+          if (ecoProg) ecoProg.textContent = `RUNNING STAGE 0${idx + 1} / 05...`;
+        }, t0));
+        ecoTimers.push(setTimeout(() => {
+          applyEcoStep(idx);
+          if (idx === ECO_STEPS.length - 1) {
+            ecoRunning = false;
+            ecoRunBtn.disabled = false;
+          }
+        }, t0 + 440));
       });
     });
   }
 
   if (ecoReplayBtn) ecoReplayBtn.addEventListener('click', resetEco);
-  ecoNodes.forEach((node) => {
-    node.addEventListener('click', () => {
-      if (ecoRunning) return;
-      const idx = Number(node.getAttribute('data-eco-step'));
-      applyEcoStep(idx);
-    });
-  });
+  ecoNodes.forEach((n) => n.addEventListener('click', () => !ecoRunning && applyEcoStep(Number(n.getAttribute('data-eco-step')))));
 
   // =========================================================================
-  // 4. Case Study & Legal Modal
+  // 4. Modals & 5-Step Project Brief Builder (Preserved)
   // =========================================================================
   const modal = document.getElementById('info-modal');
   const modalTitle = document.getElementById('modal-title');
@@ -331,11 +334,9 @@
 
   document.querySelectorAll('[data-case-study]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const title = btn.getAttribute('data-case-title') || 'Architecture Overview';
-      const detail = btn.getAttribute('data-case-detail') || '';
       openModal(
-        title,
-        `<p style="color:#cbd5e1;margin:0 0 14px">${detail}</p><p style="font-family:var(--font-mono);font-size:11.5px;color:#f37021;margin:0">Note: Clear demonstration architecture prepared to illustrate capability.</p>`
+        btn.getAttribute('data-case-title') || 'Architecture Overview',
+        `<p style="color:#d4d4d8;margin:0 0 14px">${btn.getAttribute('data-case-detail') || ''}</p><p style="font-family:var(--font-mono);font-size:11px;color:var(--gold);margin:0">Demonstration architecture prepared to illustrate studio capabilities.</p>`
       );
     });
   });
@@ -344,23 +345,21 @@
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const kind = btn.getAttribute('data-legal');
-      if (kind === 'privacy') {
-        openModal('Privacy Policy', '<p style="color:#cbd5e1">This static studio showcase prepares project enquiry briefs strictly in your browser for direct Email or WhatsApp handoff. No personal details are transmitted automatically by a backend server.</p>');
-      } else {
-        openModal('Terms of Use', '<p style="color:#cbd5e1">All workflows, payment simulations, and system consoles displayed on Twinfold Studio are interactive demonstrations of architectural capabilities. Final scopes and timelines are agreed directly per client brief.</p>');
-      }
+      openModal(
+        kind === 'privacy' ? 'Privacy Policy' : 'Terms',
+        kind === 'privacy'
+          ? '<p style="color:#d4d4d8">This static studio showcase formats project briefs directly in your browser for WhatsApp or Email handoff. No automated backend storage runs.</p>'
+          : '<p style="color:#d4d4d8">Interactive simulations and demonstration architectures illustrate studio capabilities only. Client engagements are defined by written scope.</p>'
+      );
     });
   });
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
   if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-  // =========================================================================
-  // 5. Preserved 5-Step Project Enquiry Builder (Static Handoff Only)
-  // =========================================================================
   const state = {
     step: 1,
-    services: new Set(['Custom Website Development', 'Payment Gateway Integrations']),
+    services: new Set(['Custom Website Development', 'Payment Gateways']),
     budget: '$3,000 – $7,500',
     timeline: '4 – 6 Weeks',
   };
@@ -436,9 +435,7 @@
   });
 
   const focusEnquiryBtn = document.getElementById('focus-enquiry-btn');
-  if (focusEnquiryBtn) {
-    focusEnquiryBtn.addEventListener('click', () => setEnquiryStep(1));
-  }
+  if (focusEnquiryBtn) focusEnquiryBtn.addEventListener('click', () => setEnquiryStep(1));
 
   if (eqForm && eqSummary) {
     eqForm.addEventListener('submit', (e) => {
@@ -451,7 +448,7 @@
       const desc = document.getElementById('eq-description')?.value.trim() || '';
 
       if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (eqErr) eqErr.textContent = 'Please provide a valid name and work email address.';
+        if (eqErr) eqErr.textContent = 'Please enter a valid name and work email.';
         return;
       }
 
@@ -461,8 +458,8 @@
         `Email: ${email}`,
         phone ? `Phone / WhatsApp: ${phone}` : null,
         `Capabilities: ${Array.from(state.services).join(', ')}`,
-        `Estimated Investment: ${state.budget}`,
-        `Target Timeline: ${state.timeline}`,
+        `Budget: ${state.budget}`,
+        `Timeline: ${state.timeline}`,
         `Scope: ${desc}`,
       ]
         .filter(Boolean)

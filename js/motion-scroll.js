@@ -1,26 +1,26 @@
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm';
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
 import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js';
-import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js?v=twf3';
+import { initHeroSculpture, initContactCopperSurface } from './universe-scene.js?v=lux2';
 
 (function initMotionAndScroll() {
   const reduceMotion = Boolean(window.__reduceMotion || document.documentElement.dataset.motion === 'reduced');
   gsap.registerPlugin(ScrollTrigger);
 
-  // 1. Navigation Scroll Blur & Active Link Tracking
+  // 1. Minimal Navigation Scroll State & Active Section Link Tracking
   const nav = document.getElementById('site-nav');
   const navLinks = Array.from(document.querySelectorAll('.nav__link'));
-  const observedSections = ['services', 'work', 'process', 'contact']
+  const sections = ['services', 'work', 'ecosystem', 'process', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   const onScrollUI = () => {
     const y = window.scrollY || 0;
-    if (nav) nav.classList.toggle('is-scrolled', y > 32);
+    if (nav) nav.classList.toggle('is-scrolled', y > 28);
 
     const mid = window.innerHeight * 0.4;
     let activeId = '';
-    for (const sec of observedSections) {
+    for (const sec of sections) {
       const r = sec.getBoundingClientRect();
       if (r.top <= mid && r.bottom >= mid) {
         activeId = sec.id;
@@ -28,8 +28,8 @@ import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js
       }
     }
     navLinks.forEach((a) => {
-      const href = (a.getAttribute('href') || '').replace('#', '');
-      a.classList.toggle('is-active', href === activeId);
+      const target = (a.getAttribute('href') || '').replace('#', '');
+      a.classList.toggle('is-active', target === activeId);
     });
   };
   window.addEventListener('scroll', onScrollUI, { passive: true });
@@ -59,51 +59,39 @@ import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js
     const target = document.querySelector(hash);
     if (!target) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: -74 });
+    if (lenis) lenis.scrollTo(target, { offset: -70 });
     else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
-  // 3. Lazy-Mount Three.js Ecosystem & Contact Copper Surface
+  // 3. Lazy-Mount Three.js Liquid Chrome & Contact Copper Surfaces
   const heroEl = document.getElementById('top');
   const heroCanvas = document.getElementById('hero-canvas');
   let heroApi = null;
 
-  const mountScenes = () => {
+  const mount3D = () => {
     if (heroEl && heroCanvas) {
-      heroApi = initHeroEcosystem(heroCanvas, heroEl);
-      document.querySelectorAll('[data-hero-node]').forEach((btn) => {
-        const activate = () => {
-          const key = btn.getAttribute('data-hero-node');
-          document.querySelectorAll('[data-hero-node]').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          if (heroApi) heroApi.highlightNode(key);
-        };
-        btn.addEventListener('mouseenter', activate);
-        btn.addEventListener('click', activate);
-      });
+      heroApi = initHeroSculpture(heroCanvas, heroEl);
     }
-
     const contactEl = document.getElementById('contact');
     const contactCanvas = document.getElementById('contact-canvas');
     if (contactEl && contactCanvas) {
       initContactCopperSurface(contactCanvas, contactEl);
     }
   };
+  if ('requestIdleCallback' in window) requestIdleCallback(mount3D, { timeout: 600 });
+  else setTimeout(mount3D, 90);
 
-  if ('requestIdleCallback' in window) requestIdleCallback(mountScenes, { timeout: 600 });
-  else setTimeout(mountScenes, 90);
-
-  // 4. Cinematic Staggered Architectural Hero Entrance
+  // 4. Staggered Architectural Hero Entrance + Magnetic Buttons
   if (!reduceMotion) {
     const M = window.Motion;
     const reveals = Array.from(document.querySelectorAll('.hero__reveal'));
-    const metaEl = document.querySelector('.hero__meta');
+    const eyebrowEl = document.querySelector('.hero__eyebrow');
     const subEl = document.querySelector('.hero__sub');
     const actionsEl = document.querySelector('.hero__actions');
-    const inspectEl = document.querySelector('.hero__inspect');
+    const stampEl = document.querySelector('.scroll-stamp');
 
     if (M && M.animate && reveals.length) {
-      if (metaEl) M.animate(metaEl, { opacity: [0, 1], y: [-14, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
+      if (eyebrowEl) M.animate(eyebrowEl, { opacity: [0, 1], y: [-12, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
       reveals.forEach((el, idx) => {
         el.style.transform = 'translateY(112%)';
         M.animate(
@@ -112,12 +100,11 @@ import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js
           { duration: 0.72, delay: 0.08 + idx * 0.11, ease: [0.16, 1, 0.3, 1] }
         );
       });
-      if (subEl) M.animate(subEl, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] });
-      if (actionsEl) M.animate(actionsEl, { opacity: [0, 1], y: [16, 0] }, { duration: 0.52, delay: 0.48, ease: [0.22, 1, 0.36, 1] });
-      if (inspectEl) M.animate(inspectEl, { opacity: [0, 1], y: [14, 0] }, { duration: 0.52, delay: 0.55, ease: [0.22, 1, 0.36, 1] });
+      if (subEl) M.animate(subEl, { opacity: [0, 1], y: [16, 0] }, { duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] });
+      if (actionsEl) M.animate(actionsEl, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: 0.48, ease: [0.22, 1, 0.36, 1] });
+      if (stampEl) M.animate(stampEl, { opacity: [0, 1] }, { duration: 0.6, delay: 0.56, ease: 'easeOut' });
     }
 
-    // Subtle magnetic pull on primary interactive CTAs
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       document.querySelectorAll('[data-magnetic]').forEach((btn) => {
         btn.addEventListener('pointermove', (e) => {
@@ -133,7 +120,7 @@ import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js
     }
   }
 
-  // 5. Hero Scroll-Driven Ecosystem Separation
+  // 5. Hero Scroll-Driven Depth Transition
   if (heroEl && !reduceMotion) {
     ScrollTrigger.create({
       trigger: heroEl,
@@ -146,79 +133,17 @@ import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js
     });
   }
 
-  // 6. Section 03 Story Storytelling & 7-Pillar Constellation Progression
-  const chapters = Array.from(document.querySelectorAll('.story-chapter'));
-  const constellationEl = document.getElementById('constellation-viz');
-  const stageLabelEl = document.getElementById('constellation-stage-label');
-  const pillarNodes = Array.from(document.querySelectorAll('.c-node'));
-
-  const STAGE_MAP = {
-    1: { label: 'STAGE 01 · BUILD FOUNDATION', lit: ['websites', 'forms'] },
-    2: { label: 'STAGE 02 · CONNECT SYSTEMS', lit: ['websites', 'forms', 'payments', 'records'] },
-    3: { label: 'STAGE 03 · AUTOMATE EXECUTION', lit: ['websites', 'forms', 'payments', 'records', 'communication', 'automation'] },
-    4: { label: 'STAGE 04 · UNIFIED SCALE', lit: ['websites', 'forms', 'payments', 'communication', 'records', 'automation', 'dashboards'] },
-  };
-
-  function setStoryStage(stageNum) {
-    const info = STAGE_MAP[stageNum] || STAGE_MAP[1];
-    chapters.forEach((ch) => ch.classList.toggle('is-active', Number(ch.dataset.storyStage) === stageNum));
-    if (constellationEl) constellationEl.setAttribute('data-active-stage', String(stageNum));
-    if (stageLabelEl) stageLabelEl.textContent = info.label;
-    pillarNodes.forEach((node) => {
-      node.classList.toggle('is-lit', info.lit.includes(node.dataset.pillar));
-    });
-  }
-
-  chapters.forEach((ch) => {
-    const num = Number(ch.dataset.storyStage);
-    ch.addEventListener('click', () => setStoryStage(num));
-    ch.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setStoryStage(num);
-      }
-    });
-    if (!reduceMotion) {
-      ScrollTrigger.create({
-        trigger: ch,
-        start: 'top 62%',
-        end: 'bottom 42%',
-        onEnter: () => setStoryStage(num),
-        onEnterBack: () => setStoryStage(num),
-      });
-    }
-  });
-
-  // 7. Section 06 Typographic Statement Parallax Drift
-  const statementEl = document.getElementById('statement-parallax');
-  if (statementEl && !reduceMotion && window.innerWidth > 768) {
-    gsap.fromTo(
-      statementEl,
-      { xPercent: -3 },
-      {
-        xPercent: 3,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: statementEl.closest('section'),
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      }
-    );
-  }
-
-  // 8. Section 07 Portfolio Media Subtle Scroll Parallax
+  // 6. Portfolio Image Subtle Vertical Parallax (Desktop)
   if (!reduceMotion && window.innerWidth > 960) {
-    document.querySelectorAll('.work-row__media img').forEach((img) => {
+    document.querySelectorAll('[data-parallax-media] img').forEach((img) => {
       gsap.fromTo(
         img,
-        { yPercent: -4 },
+        { yPercent: -3.5 },
         {
-          yPercent: 4,
+          yPercent: 3.5,
           ease: 'none',
           scrollTrigger: {
-            trigger: img.closest('.work-row'),
+            trigger: img.closest('.gallery-item'),
             start: 'top bottom',
             end: 'bottom top',
             scrub: true,
@@ -228,33 +153,23 @@ import { initHeroEcosystem, initContactCopperSurface } from './universe-scene.js
     });
   }
 
-  // 9. Section 08 Process Spine & Illuminated Numerals
-  const railEl = document.getElementById('process-rail');
-  const railFill = document.getElementById('process-rail-fill');
-  const procStages = Array.from(document.querySelectorAll('.process-stage'));
-  if (railEl && railFill && !reduceMotion) {
+  // 7. Process Horizontal Progress Bar
+  const procRail = document.getElementById('process-rail');
+  const procFill = document.getElementById('process-rail-fill');
+  if (procRail && procFill && !reduceMotion) {
     gsap.fromTo(
-      railFill,
-      { scaleY: 0.14 },
+      procFill,
+      { scaleX: 0.2 },
       {
-        scaleY: 1,
+        scaleX: 1,
         ease: 'none',
         scrollTrigger: {
-          trigger: railEl,
-          start: 'top 72%',
-          end: 'bottom 68%',
+          trigger: procRail,
+          start: 'top 76%',
+          end: 'bottom 58%',
           scrub: true,
         },
       }
     );
-    procStages.forEach((st) => {
-      ScrollTrigger.create({
-        trigger: st,
-        start: 'top 70%',
-        onEnter: () => st.classList.add('is-lit'),
-      });
-    });
-  } else {
-    procStages.forEach((st) => st.classList.add('is-lit'));
   }
 })();
