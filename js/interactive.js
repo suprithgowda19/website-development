@@ -5,14 +5,32 @@
   const setDrawer = (open) => {
     if (!navToggle || !drawer) return;
     drawer.classList.toggle('is-open', open);
+    drawer.inert = !open;
     navToggle.setAttribute('aria-expanded', String(open));
     drawer.setAttribute('aria-hidden', String(!open));
   };
   if (navToggle && drawer) {
     navToggle.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-open')));
     drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+    window.matchMedia('(max-width: 768px)').addEventListener('change', (event) => {
+      if (!event.matches) setDrawer(false);
+    });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false);
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        setDrawer(false);
+        navToggle.focus();
+      }
+      if (e.key === 'Tab') {
+        const lastLink = drawer.querySelector('.mobile-drawer__cta');
+        if (e.shiftKey && document.activeElement === navToggle) {
+          e.preventDefault();
+          lastLink?.focus();
+        } else if (!e.shiftKey && document.activeElement === lastLink) {
+          e.preventDefault();
+          navToggle.focus();
+        }
+      }
     });
   }
 
@@ -26,17 +44,23 @@
   const stageViewport = document.getElementById('exp-stage-viewport');
   const stageSummary = document.getElementById('exp-stage-summary');
   const svcRows = Array.from(document.querySelectorAll('[data-svc]'));
+  const svcList = document.querySelector('.exp-services__list');
+  const compactServices = window.matchMedia('(max-width: 960px)');
+  const servicePanel = document.getElementById('exp-stage');
+  const setServiceOrientation = () => svcList?.setAttribute('aria-orientation', compactServices.matches ? 'horizontal' : 'vertical');
+  compactServices.addEventListener('change', setServiceOrientation);
+  setServiceOrientation();
 
   const CAPABILITIES = {
     website: {
       code: '01 / 07',
       title: 'Website Development',
-      summary: 'Expressive editorial layouts assembling clean hierarchy, motion, and conversion-focused storefronts.',
+      summary: 'Websites with clear navigation, responsive layouts and purposeful motion.',
       render(root) {
         let step = 3;
         const copy = {
           1: { head: 'Structural Grid', box: 'GRID ARCH' },
-          2: { head: 'Typography Hierarchy', box: 'SERIF + SANS' },
+          2: { head: 'Typography Hierarchy', box: 'SF PRO DISPLAY' },
           3: { head: 'We Build. Connected.', box: 'WEBGL READY' },
         };
         const draw = () => {
@@ -63,7 +87,7 @@
     payments: {
       code: '02 / 07',
       title: 'Payment Integration',
-      summary: 'Native checkout orchestration across Razorpay, PayU, Stripe, and UPI with instant receipt dispatch.',
+      summary: 'Take payments with Razorpay, PayU, Stripe or UPI and send receipts automatically.',
       render(root) {
         let stage = 0;
         const pct = stage === 0 ? 18 : stage === 1 ? 62 : 100;
@@ -73,13 +97,13 @@
           root.innerHTML = `
             <div class="demo-pay-card">
               <div>
-                <span class="mono-label">CHECKOUT DEPOSIT</span>
+                <span class="eyebrow-tag">CHECKOUT DEPOSIT</span>
                 <div class="demo-pay-amount">&#8377;24,000</div>
               </div>
-              <button type="button" class="btn btn--gold btn--sm" id="exp-pay-run">${stage === 1 ? 'Settling...' : 'Run Payment'}</button>
+              <button type="button" class="btn btn--blue btn--sm" id="exp-pay-run">${stage === 1 ? 'Settling...' : 'Run Payment'}</button>
               <div class="demo-pay-bar"><div class="demo-pay-fill" style="width:${width}%"></div></div>
             </div>
-            <span class="mono-label" style="color:${stage === 2 ? 'var(--gold-bright)' : 'var(--ink-light-muted)'}">${labels[stage]}</span>`;
+            <span class="eyebrow-tag" style="color:${stage === 2 ? 'var(--blue-bright)' : 'var(--ink-light-muted)'}">${labels[stage]}</span>`;
           const btn = root.querySelector('#exp-pay-run');
           if (btn) {
             btn.addEventListener('click', () => {
@@ -96,7 +120,7 @@
     forms: {
       code: '03 / 07',
       title: 'Dynamic Forms',
-      summary: 'Guided multi-step intake and pricing selectors transforming input directly into structured client records.',
+      summary: 'Guide customers through a brief and turn their answers into a client record.',
       render(root) {
         root.innerHTML = `
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -123,7 +147,7 @@
     apis: {
       code: '04 / 07',
       title: 'API Integrations',
-      summary: 'Real-time pathways synchronizing storefronts, inventory ledgers, and external tools without manual exports.',
+      summary: 'Keep your storefront, stock and business tools in sync without manual exports.',
       render(root) {
         let mode = 'order';
         const draw = () => {
@@ -139,7 +163,7 @@
               <span class="sr-wire"></span>
               <span class="sr-node is-on">CRM &amp; ERP</span>
             </div>
-            <span class="mono-label" style="color:var(--gold-bright)">${mode === 'order' ? '✓ Paid order synced cleanly across systems (Demo)' : '✓ Live inventory reconciled automatically (Demo)'}</span>`;
+            <span class="eyebrow-tag" style="color:var(--blue-bright)">${mode === 'order' ? '✓ Paid order synced cleanly across systems (Demo)' : '✓ Live inventory reconciled automatically (Demo)'}</span>`;
           root.querySelectorAll('[data-ap]').forEach((b) => {
             b.addEventListener('click', () => { mode = b.getAttribute('data-ap'); draw(); });
           });
@@ -174,7 +198,7 @@
     automation: {
       code: '06 / 07',
       title: 'Business Automation',
-      summary: 'Replace manual copy-paste tasks and delayed follow-ups with self-running operational pipelines.',
+      summary: 'Send follow-ups and pass records between tools automatically.',
       render(root) {
         let auto = true;
         const draw = () => {
@@ -229,6 +253,8 @@
       const match = row.getAttribute('data-svc') === key;
       row.classList.toggle('is-active', match);
       row.setAttribute('aria-selected', String(match));
+      row.tabIndex = match ? 0 : -1;
+      if (match) servicePanel?.setAttribute('aria-labelledby', row.id);
     });
     if (stageCode) stageCode.textContent = cap.code;
     if (stageGhost) stageGhost.textContent = cap.code.slice(0, 2);
@@ -246,9 +272,23 @@
     }
   }
 
-  svcRows.forEach((row) => {
+  svcRows.forEach((row, index) => {
+    row.id = `capability-${row.dataset.svc}`;
+    row.setAttribute('aria-controls', 'exp-stage');
     row.addEventListener('click', () => selectService(row.getAttribute('data-svc')));
-    row.addEventListener('mouseenter', () => selectService(row.getAttribute('data-svc')));
+    row.addEventListener('mouseenter', () => {
+      if (!compactServices.matches && !svcList?.contains(document.activeElement)) selectService(row.dataset.svc);
+    });
+    row.addEventListener('keydown', (event) => {
+      const nextKey = compactServices.matches ? 'ArrowRight' : 'ArrowDown';
+      const previousKey = compactServices.matches ? 'ArrowLeft' : 'ArrowUp';
+      const destinations = { [nextKey]: index + 1, [previousKey]: index - 1, Home: 0, End: svcRows.length - 1 };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      const next = svcRows[(destinations[event.key] + svcRows.length) % svcRows.length];
+      selectService(next.dataset.svc);
+      next.focus();
+    });
   });
   selectService('website');
 
@@ -265,6 +305,7 @@
   const ecoDashVal = document.getElementById('eco-dash-val');
   const reactorLine = document.getElementById('reactor-progress-line');
   const reactorPulse = document.getElementById('reactor-pulse-dot');
+  const reactorBoard = document.getElementById('eco-lab');
 
   const ECO_STEPS = [
     { log: '[01] Form submitted -> Validated customer request captured.', lead: 'Drafting #TF-409', pay: 'Pending', dash: '1 New Input' },
@@ -282,9 +323,10 @@
     ecoTimers = [];
     ecoRunning = false;
     ecoNodes.forEach((n) => n.classList.remove('is-running', 'is-done'));
-    if (reactorLine) reactorLine.style.strokeDashoffset = '840';
+    reactorBoard?.style.setProperty('--flow-progress', '0%');
+    if (reactorLine) reactorLine.style.strokeDashoffset = '880';
     if (reactorPulse) {
-      reactorPulse.setAttribute('cx', '80');
+      reactorPulse.setAttribute('cx', '60');
       reactorPulse.classList.remove('is-active');
     }
     if (ecoProg) ecoProg.textContent = 'STANDBY · SIMULATED FLOW';
@@ -301,9 +343,10 @@
       n.classList.toggle('is-done', i <= idx);
     });
     const pct = (idx + 1) / ECO_STEPS.length;
-    if (reactorLine) reactorLine.style.strokeDashoffset = String(Math.round(840 * (1 - pct)));
+    reactorBoard?.style.setProperty('--flow-progress', `${pct * 100}%`);
+    if (reactorLine) reactorLine.style.strokeDashoffset = String(Math.round(880 * (1 - pct)));
     if (reactorPulse) {
-      reactorPulse.setAttribute('cx', String(Math.round(80 + 840 * pct)));
+      reactorPulse.setAttribute('cx', String(Math.round(60 + 880 * pct)));
       reactorPulse.classList.add('is-active');
     }
     const info = ECO_STEPS[idx];
@@ -349,26 +392,35 @@
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
   const modalClose = document.getElementById('modal-close');
+  let modalReturnFocus = null;
 
   function openModal(title, html) {
     if (!modal) return;
+    modalReturnFocus = document.activeElement;
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+    modalClose?.focus();
   }
   function closeModal() {
     if (!modal) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    modalReturnFocus?.focus();
   }
 
   document.querySelectorAll('[data-case-study]').forEach((btn) => {
     btn.addEventListener('click', () => {
       openModal(
         btn.getAttribute('data-case-title') || 'Architecture Overview',
-        `<p style="color:#d4d4d8;margin:0 0 14px">${btn.getAttribute('data-case-detail') || ''}</p><p style="font-family:var(--font-mono);font-size:11px;color:var(--gold);margin:0">Demonstration architecture prepared to illustrate studio capabilities.</p>`
+        `<p style="color:#d4d4d8;margin:0 0 14px">${btn.getAttribute('data-case-detail') || ''}</p><p style="font-family:var(--font-mono);font-size:11px;color:var(--blue-bright);margin:0">Demonstration architecture prepared to illustrate studio capabilities.</p>`
       );
+    });
+  });
+  document.querySelectorAll('[data-case-preview]').forEach((preview) => {
+    preview.addEventListener('click', () => {
+      preview.closest('.gallery-item')?.querySelector('[data-case-study]')?.click();
     });
   });
 
@@ -387,6 +439,17 @@
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
   if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (!modal?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Tab') {
+      const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   const state = {
     step: 1,
